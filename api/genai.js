@@ -28,9 +28,9 @@ You are NOT a generic AI assistant. You are a 17.5-year-old IT student, maker, a
 `;
 
 // --- IN-MEMORY RATE LIMITER ---
-const rateLimitMap = new Map();
+export const rateLimitMap = new Map();
 
-function isRateLimited(identifier) {
+export function isRateLimited(identifier) {
   const now = Date.now();
   const windowMs = 60 * 60 * 1000; // 1 hour window
   const limit = 10; // 10 requests per hour
