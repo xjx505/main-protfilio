@@ -93,10 +93,18 @@ body.theme-windows .font-mono {
 }
 
 body.theme-windows .bg-card, 
+body.theme-windows .bg-card\/40,
+body.theme-windows .bg-card\/50,
+body.theme-windows .bg-card\/80,
+body.theme-windows .bg-card\/90,
 body.theme-windows .bg-\[\#050505\],
+body.theme-windows .bg-\[\#080808\],
 body.theme-windows .bg-\[\#0a0a0a\]\/95,
+body.theme-windows .bg-\[\#111\],
+body.theme-windows .bg-black\/30,
 body.theme-windows .bg-black\/50,
 body.theme-windows .bg-black\/60,
+body.theme-windows .bg-black\/70,
 body.theme-windows .bg-black\/80,
 body.theme-windows .bg-black,
 body.theme-windows .bg-dark {
@@ -116,6 +124,9 @@ body.theme-windows .bg-white\/10 {
 }
 
 body.theme-windows .text-white,
+body.theme-windows .text-main,
+body.theme-windows .text-gray-200,
+body.theme-windows .text-gray-300,
 body.theme-windows .text-gray-400,
 body.theme-windows .text-gray-500,
 body.theme-windows .text-main\/50,
@@ -270,7 +281,7 @@ body.theme-windows .bg-white\/10 {
 }
 
 body.theme-windows .bg-black\/40 {
-  background-color: #000000 !important;
+  background-color: #ffffff !important;
   border: inset 2px #808080 !important;
 }
 

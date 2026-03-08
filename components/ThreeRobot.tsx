@@ -27,6 +27,13 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
   const expressionRef = useRef(expression);
   const mouseRef = useRef({ x: 0, y: 0 });
   const lastMoveTimeRef = useRef(Date.now());
+  
+  const clickCountRef = useRef(0);
+  const clickTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const spinVelocityRef = useRef(0);
+  const lastMouseXRef = useRef(0);
+  const internalExpressionRef = useRef<'neutral' | 'angry' | 'dizzy' | null>(null);
+  const expressionTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const { setMode, activeMode, unlockAchievement } = useEasterEgg();
   const { currentTheme } = useTheme();
@@ -72,6 +79,22 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
       if (!containerRef.current || !cameraRef.current || !eyesRef.current) return;
       
       if (e.stopPropagation) e.stopPropagation(); 
+
+      // Easter egg: Angry on multiple clicks
+      clickCountRef.current += 1;
+      if (clickTimerRef.current) clearTimeout(clickTimerRef.current);
+      clickTimerRef.current = setTimeout(() => {
+          clickCountRef.current = 0;
+      }, 2000);
+
+      if (clickCountRef.current >= 5) {
+          internalExpressionRef.current = 'angry';
+          if (expressionTimeoutRef.current) clearTimeout(expressionTimeoutRef.current);
+          expressionTimeoutRef.current = setTimeout(() => {
+              internalExpressionRef.current = null;
+              clickCountRef.current = 0;
+          }, 3000);
+      }
 
       const rect = containerRef.current.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -185,41 +208,45 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
       return texture;
     };
 
-    const generatePixelTexture = (color: string, isEye: boolean = false) => {
+    const generatePixelTexture = (color1: string, color2: string, size: number = 4) => {
       const canvas = document.createElement('canvas');
-      canvas.width = 16; 
-      canvas.height = 16;
+      canvas.width = size; 
+      canvas.height = size;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = color;
-        ctx.fillRect(0, 0, 16, 16);
-        if (!isEye) {
-            for (let i = 0; i < 100; i++) {
-               const x = Math.floor(Math.random() * 16);
-               const y = Math.floor(Math.random() * 16);
-               ctx.fillStyle = Math.random() > 0.5 ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
-               ctx.fillRect(x, y, 1, 1);
+        ctx.fillStyle = color1;
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = color2;
+        for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+                if ((x + y) % 2 === 0) {
+                    ctx.fillRect(x, y, 1, 1);
+                }
             }
         }
       }
       const texture = new THREE.CanvasTexture(canvas);
       texture.magFilter = THREE.NearestFilter;
       texture.minFilter = THREE.NearestFilter;
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(8, 8);
       return texture;
     };
 
     const grungeTexture = generateTexture();
     const isWindows = currentTheme.id === 'windows-os';
-    const pixelBodyTex = generatePixelTexture('#c0c0c0');
-    const pixelGoldTex = generatePixelTexture('#0000FF'); // Bright blue instead of navy
-    const pixelEyeTex = generatePixelTexture('#0000FF', true); // Use bright blue for eyes too to match
+    const pixelBodyTex = generatePixelTexture('#c0c0c0', '#a0a0a0', 4);
+    const pixelGoldTex = generatePixelTexture(accentRef.current, '#0000ff', 4);
+    const pixelEyeTex = generatePixelTexture('#00FFFF', '#ffffff', 2);
+    const pixelGlassTex = generatePixelTexture('#000000', '#004040', 4);
 
     // Materials using Initial Theme Colors
     const isLight = currentTheme.type === 'light';
-    const matBody = isWindows ? new THREE.MeshStandardMaterial({ 
+    
+    // Windows 95 3D style: Basic material with pixel texture for that retro software rendering look
+    const matBody = isWindows ? new THREE.MeshBasicMaterial({ 
       map: pixelBodyTex,
-      roughness: 1.0,
-      metalness: 0.0,
     }) : new THREE.MeshStandardMaterial({
       color: isLight ? 0x222222 : 0x151515, // Always dark body for contrast
       roughness: 0.6,
@@ -229,10 +256,8 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
       roughnessMap: grungeTexture,
     });
 
-    const matGold = isWindows ? new THREE.MeshStandardMaterial({ 
+    const matGold = isWindows ? new THREE.MeshBasicMaterial({ 
       map: pixelGoldTex,
-      roughness: 1.0,
-      metalness: 0.0,
     }) : new THREE.MeshStandardMaterial({
       color: accentRef.current,
       roughness: 0.35, 
@@ -242,12 +267,15 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
       roughnessMap: grungeTexture,
     });
 
-    const matGlass = isWindows ? new THREE.MeshBasicMaterial({ color: 0x000000 }) : new THREE.MeshStandardMaterial({
+    const matGlass = isWindows ? new THREE.MeshBasicMaterial({ 
+      map: pixelGlassTex,
+    }) : new THREE.MeshStandardMaterial({
       color: 0x000000,
       roughness: 0.1,
       metalness: 0.9,
     });
 
+    // Neon blue eyes for Windows OS for high visibility against black faceplate
     const matEyeGlow = isWindows ? new THREE.MeshBasicMaterial({ map: pixelEyeTex }) : new THREE.MeshBasicMaterial({ color: accentRef.current });
 
     // Store refs for dynamic updating
@@ -265,11 +293,20 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
 
     const Y_OFFSET = 1.2;
 
+    const addWireframe = (mesh: THREE.Mesh, geo: THREE.BufferGeometry) => {
+        if (isWindows) {
+            const edges = new THREE.EdgesGeometry(geo);
+            const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x000000, linewidth: 1 }));
+            mesh.add(line);
+        }
+    };
+
     const headGeo = isWindows ? new THREE.BoxGeometry(2.5, 2.2, 2.2) : new RoundedBoxGeometry(2.5, 2.2, 2.2, 4, 0.2);
     const head = new THREE.Mesh(headGeo, matBody);
     head.position.y = Y_OFFSET;
     head.castShadow = true;
     head.receiveShadow = true;
+    addWireframe(head, headGeo);
     robotGroup.add(head);
 
     const faceGeo = isWindows ? new THREE.BoxGeometry(2.1, 1.3, 0.2) : new RoundedBoxGeometry(2.1, 1.3, 0.2, 4, 0.05);
@@ -277,15 +314,47 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
     faceplate.position.set(0, 0.1 + Y_OFFSET, 1.15); 
     faceplate.castShadow = true;
     faceplate.receiveShadow = true;
+    addWireframe(faceplate, faceGeo);
     robotGroup.add(faceplate);
+
+    if (isWindows) {
+        const btnGeo = new THREE.BoxGeometry(0.15, 0.15, 0.05);
+        const btnMat = new THREE.MeshBasicMaterial({ color: 0xc0c0c0 });
+        
+        const closeBtn = new THREE.Mesh(btnGeo, btnMat);
+        closeBtn.position.set(0.95, 0.55, 0.1);
+        addWireframe(closeBtn, btnGeo);
+        faceplate.add(closeBtn);
+
+        const xGeo = new THREE.BoxGeometry(0.08, 0.02, 0.06);
+        const xMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        const x1 = new THREE.Mesh(xGeo, xMat);
+        x1.rotation.z = Math.PI / 4;
+        closeBtn.add(x1);
+        const x2 = new THREE.Mesh(xGeo, xMat);
+        x2.rotation.z = -Math.PI / 4;
+        closeBtn.add(x2);
+
+        const minBtn = new THREE.Mesh(btnGeo, btnMat);
+        minBtn.position.set(0.75, 0.55, 0.1);
+        addWireframe(minBtn, btnGeo);
+        faceplate.add(minBtn);
+
+        const minLineGeo = new THREE.BoxGeometry(0.08, 0.02, 0.06);
+        const minLine = new THREE.Mesh(minLineGeo, xMat);
+        minLine.position.set(0, -0.04, 0);
+        minBtn.add(minLine);
+    }
 
     const eyeGeo = isWindows ? new THREE.BoxGeometry(0.6, 0.28, 0.05) : new RoundedBoxGeometry(0.6, 0.28, 0.05, 4, 0.05);
     const leftEye = new THREE.Mesh(eyeGeo, matEyeGlow);
     leftEye.position.set(-0.6, 0.1 + Y_OFFSET, 1.28); 
+    addWireframe(leftEye, eyeGeo);
     robotGroup.add(leftEye);
 
     const rightEye = new THREE.Mesh(eyeGeo, matEyeGlow);
     rightEye.position.set(0.6, 0.1 + Y_OFFSET, 1.28);
+    addWireframe(rightEye, eyeGeo);
     robotGroup.add(rightEye);
     
     eyesRef.current = { left: leftEye, right: rightEye, mat: matEyeGlow };
@@ -295,7 +364,70 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
     jaw.position.set(0, -1.3 + Y_OFFSET, 0);
     jaw.castShadow = true;
     jaw.receiveShadow = true;
+    addWireframe(jaw, jawGeo);
     robotGroup.add(jaw);
+
+    if (isWindows) {
+        // CD-ROM drive
+        const cdGeo = new THREE.BoxGeometry(1.4, 0.15, 0.1);
+        const cdMat = new THREE.MeshBasicMaterial({ color: 0xc0c0c0 });
+        const cdDrive = new THREE.Mesh(cdGeo, cdMat);
+        cdDrive.position.set(0, 0.15, 0.51);
+        addWireframe(cdDrive, cdGeo);
+        jaw.add(cdDrive);
+
+        const trayGeo = new THREE.BoxGeometry(1.2, 0.02, 0.11);
+        const trayMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        const tray = new THREE.Mesh(trayGeo, trayMat);
+        tray.position.set(0, 0.02, 0);
+        cdDrive.add(tray);
+
+        const cdBtnGeo = new THREE.BoxGeometry(0.1, 0.04, 0.11);
+        const cdBtn = new THREE.Mesh(cdBtnGeo, trayMat);
+        cdBtn.position.set(0.5, -0.04, 0);
+        cdDrive.add(cdBtn);
+
+        // Floppy drive slot
+        const slotGeo = new THREE.BoxGeometry(0.8, 0.05, 0.1);
+        const slotMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        const slot = new THREE.Mesh(slotGeo, slotMat);
+        slot.position.set(0.2, -0.15, 0.51);
+        jaw.add(slot);
+
+        // Floppy drive eject button
+        const ejectGeo = new THREE.BoxGeometry(0.1, 0.03, 0.05);
+        const ejectMat = new THREE.MeshBasicMaterial({ color: 0x808080 });
+        const eject = new THREE.Mesh(ejectGeo, ejectMat);
+        eject.position.set(0.5, -0.22, 0.51);
+        jaw.add(eject);
+
+        // Floppy drive LED
+        const ledGeo = new THREE.BoxGeometry(0.04, 0.04, 0.05);
+        const ledMat = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+        const led = new THREE.Mesh(ledGeo, ledMat);
+        led.position.set(0.35, -0.22, 0.51);
+        jaw.add(led);
+
+        // Turbo Button
+        const turboBtnGeo = new THREE.BoxGeometry(0.15, 0.1, 0.1);
+        const turboBtnMat = new THREE.MeshBasicMaterial({ color: 0x808080 });
+        const turboBtn = new THREE.Mesh(turboBtnGeo, turboBtnMat);
+        turboBtn.position.set(-0.6, -0.15, 0.51);
+        addWireframe(turboBtn, turboBtnGeo);
+        jaw.add(turboBtn);
+
+        // Turbo LED (Digital display "66")
+        const displayGeo = new THREE.BoxGeometry(0.2, 0.1, 0.1);
+        const displayMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        const display = new THREE.Mesh(displayGeo, displayMat);
+        display.position.set(-0.35, -0.15, 0.51);
+        jaw.add(display);
+
+        const textGeo = new THREE.BoxGeometry(0.12, 0.06, 0.11);
+        const textMat = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+        const text = new THREE.Mesh(textGeo, textMat);
+        display.add(text);
+    }
 
     const earGroup = new THREE.Group();
     robotGroup.add(earGroup);
@@ -308,20 +440,69 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
     const leOuter = new THREE.Mesh(earGeo, matGold);
     leOuter.position.set(-1.45, Y_OFFSET, 0); 
     leOuter.castShadow = true;
+    addWireframe(leOuter, earGeo);
     earGroup.add(leOuter);
     
     const leInner = new THREE.Mesh(earInnerGeo, matBody);
     leInner.position.set(-1.45, Y_OFFSET, 0);
+    addWireframe(leInner, earInnerGeo);
     earGroup.add(leInner);
 
     const reOuter = new THREE.Mesh(earGeo, matGold);
     reOuter.position.set(1.45, Y_OFFSET, 0);
     reOuter.castShadow = true;
+    addWireframe(reOuter, earGeo);
     earGroup.add(reOuter);
 
     const reInner = new THREE.Mesh(earInnerGeo, matBody);
     reInner.position.set(1.45, Y_OFFSET, 0);
+    addWireframe(reInner, earInnerGeo);
     earGroup.add(reInner);
+
+    if (isWindows) {
+        const logoGroup = new THREE.Group();
+        const sqGeo = new THREE.BoxGeometry(0.2, 0.2, 0.05);
+        const redMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+        const greenMat = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+        const blueMat = new THREE.MeshBasicMaterial({ color: 0x0000ff });
+        const yellowMat = new THREE.MeshBasicMaterial({ color: 0xffff00 });
+
+        const rSq = new THREE.Mesh(sqGeo, redMat); rSq.position.set(-0.12, 0.12, 0.03); logoGroup.add(rSq);
+        const gSq = new THREE.Mesh(sqGeo, greenMat); gSq.position.set(0.12, 0.12, 0.03); logoGroup.add(gSq);
+        const bSq = new THREE.Mesh(sqGeo, blueMat); bSq.position.set(-0.12, -0.12, 0.03); logoGroup.add(bSq);
+        const ySq = new THREE.Mesh(sqGeo, yellowMat); ySq.position.set(0.12, -0.12, 0.03); logoGroup.add(ySq);
+
+        const leftLogo = logoGroup.clone();
+        leftLogo.position.set(-1.86, Y_OFFSET, 0);
+        leftLogo.rotation.y = -Math.PI / 2;
+        earGroup.add(leftLogo);
+
+        const rightLogo = logoGroup.clone();
+        rightLogo.position.set(1.86, Y_OFFSET, 0);
+        rightLogo.rotation.y = Math.PI / 2;
+        earGroup.add(rightLogo);
+
+        // Vents on the side of the head
+        const ventGroup = new THREE.Group();
+        const ventGeo = new THREE.BoxGeometry(0.6, 0.05, 0.05);
+        const ventMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        
+        for (let i = 0; i < 5; i++) {
+            const vent = new THREE.Mesh(ventGeo, ventMat);
+            vent.position.set(0, i * 0.15 - 0.3, 0);
+            ventGroup.add(vent);
+        }
+
+        const leftVents = ventGroup.clone();
+        leftVents.position.set(-1.26, Y_OFFSET, -0.5);
+        leftVents.rotation.y = -Math.PI / 2;
+        robotGroup.add(leftVents);
+
+        const rightVents = ventGroup.clone();
+        rightVents.position.set(1.26, Y_OFFSET, -0.5);
+        rightVents.rotation.y = Math.PI / 2;
+        robotGroup.add(rightVents);
+    }
 
     const antennaGroup = new THREE.Group();
     antennaGroup.position.set(0.8, 1.1 + Y_OFFSET, 0);
@@ -330,10 +511,27 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
     const stemGeo = isWindows ? new THREE.BoxGeometry(0.1, 0.8, 0.1) : new THREE.CylinderGeometry(0.05, 0.05, 0.8);
     const stem = new THREE.Mesh(stemGeo, matBody);
     stem.position.set(0, 0.4, 0);
+    addWireframe(stem, stemGeo);
     antennaGroup.add(stem);
 
-    const bulbGeo = isWindows ? new THREE.BoxGeometry(0.3, 0.3, 0.3) : new THREE.SphereGeometry(0.15);
-    const bulb = new THREE.Mesh(bulbGeo, matGold);
+    let bulb;
+    if (isWindows) {
+        bulb = new THREE.Group();
+        const coneGeo = new THREE.CylinderGeometry(0.01, 0.15, 0.2, 4);
+        const hgMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const topCone = new THREE.Mesh(coneGeo, hgMat);
+        topCone.position.y = 0.1;
+        const bottomCone = new THREE.Mesh(coneGeo, hgMat);
+        bottomCone.rotation.x = Math.PI;
+        bottomCone.position.y = -0.1;
+        addWireframe(topCone, coneGeo);
+        addWireframe(bottomCone, coneGeo);
+        bulb.add(topCone);
+        bulb.add(bottomCone);
+    } else {
+        const bulbGeo = new THREE.SphereGeometry(0.15);
+        bulb = new THREE.Mesh(bulbGeo, matGold);
+    }
     bulb.position.set(0, 0.8, 0);
     antennaGroup.add(bulb);
 
@@ -343,6 +541,23 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
     let prevExpression = 'neutral';
 
     const onMouseMove = (event: MouseEvent) => {
+      const deltaX = event.clientX - lastMouseXRef.current;
+      if (Math.abs(deltaX) > 50) {
+          spinVelocityRef.current += Math.abs(deltaX);
+      } else {
+          spinVelocityRef.current *= 0.9; // decay
+      }
+      lastMouseXRef.current = event.clientX;
+
+      if (spinVelocityRef.current > 3000) {
+          internalExpressionRef.current = 'dizzy';
+          spinVelocityRef.current = 0;
+          if (expressionTimeoutRef.current) clearTimeout(expressionTimeoutRef.current);
+          expressionTimeoutRef.current = setTimeout(() => {
+              internalExpressionRef.current = null;
+          }, 4000);
+      }
+
       mouseRef.current = { x: event.clientX, y: event.clientY };
       lastMoveTimeRef.current = Date.now();
     };
@@ -354,7 +569,7 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
       if (!isVisibleRef.current || !rendererRef.current) return;
 
       const time = clock.getElapsedTime();
-      const currentExpression = expressionRef.current;
+      const currentExpression = internalExpressionRef.current || expressionRef.current;
       const now = Date.now();
       
       if (currentExpression === 'happy' && prevExpression !== 'happy') {
@@ -390,6 +605,9 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
 
       // Ensure color is correct using the live ref (handles theme changes)
       let eyeColor = new THREE.Color(accentRef.current); 
+      if (currentTheme.id === 'windows-os') {
+        eyeColor = new THREE.Color(0x00FFFF); // Force neon blue for Windows OS
+      }
 
       if (currentExpression === 'happy') {
         const animTime = time - happyAnimStart;
@@ -467,14 +685,22 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
       if (['angry', 'surprised', 'dizzy'].includes(currentExpression)) isBlinking = false;
 
       if (eyesRef.current) {
-        if (isBlinking) {
-           eyesRef.current.left.scale.y = 0.1;
-           eyesRef.current.right.scale.y = 0.1;
+        if (isWindows) {
+            // Retro blocky blink
+            eyesRef.current.left.visible = !isBlinking;
+            eyesRef.current.right.visible = !isBlinking;
+            eyesRef.current.left.scale.set(1, 1, 1);
+            eyesRef.current.right.scale.set(1, 1, 1);
         } else {
-           eyesRef.current.left.scale.y += (targetLeftEyeScale - eyesRef.current.left.scale.y) * 0.2;
-           eyesRef.current.right.scale.y += (targetRightEyeScale - eyesRef.current.right.scale.y) * 0.2;
-           eyesRef.current.left.scale.x = 1;
-           eyesRef.current.right.scale.x = 1;
+            if (isBlinking) {
+               eyesRef.current.left.scale.y = 0.1;
+               eyesRef.current.right.scale.y = 0.1;
+            } else {
+               eyesRef.current.left.scale.y += (targetLeftEyeScale - eyesRef.current.left.scale.y) * 0.2;
+               eyesRef.current.right.scale.y += (targetRightEyeScale - eyesRef.current.right.scale.y) * 0.2;
+               eyesRef.current.left.scale.x = 1;
+               eyesRef.current.right.scale.x = 1;
+            }
         }
       }
 
@@ -538,6 +764,7 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
       ref={containerRef} 
       className="w-full h-full touch-none"
       aria-label="3D Interactive Robot Avatar"
+      onClick={handleRobotClick as any}
     />
   );
 });
