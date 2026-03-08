@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Menu, X, Settings } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Suckable from './ui/Suckable';
 import { useEasterEgg } from '../contexts/EasterEggContext';
