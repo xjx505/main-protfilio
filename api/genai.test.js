@@ -2,9 +2,39 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert';
 import { isRateLimited, rateLimitMap } from './genai.js';
+import handler from './genai.js';
 
 beforeEach(() => {
   rateLimitMap.clear();
+});
+
+test('handler securely handles missing API Key', async () => {
+  const originalApiKey = process.env.API_KEY;
+  const originalGeminiApiKey = process.env.GEMINI_API_KEY;
+  delete process.env.API_KEY;
+  delete process.env.GEMINI_API_KEY;
+
+  const req = {
+    method: 'POST',
+    headers: {},
+    socket: {},
+    body: { input: 'hello' }
+  };
+  const res = {
+    status: (code) => {
+      assert.strictEqual(code, 500, 'Should return 500 if API key missing');
+      return {
+        json: (data) => {
+          assert.strictEqual(data.error, 'Missing API Key configuration.');
+        }
+      };
+    }
+  };
+
+  await handler(req, res);
+
+  process.env.API_KEY = originalApiKey;
+  process.env.GEMINI_API_KEY = originalGeminiApiKey;
 });
 
 test('isRateLimited should allow requests within the limit', () => {
