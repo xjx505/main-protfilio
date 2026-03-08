@@ -64,7 +64,9 @@ export const GuidanceProvider: React.FC<{ children: ReactNode }> = ({ children }
             try { 
               const parsed = JSON.parse(saved);
               return { ...parsed, presentationMode: false };
-            } catch(e) {}
+            } catch(e) {
+              console.error('Failed to parse robot preferences from sessionStorage:', e);
+            }
         }
     }
     return DEFAULT_PREFS;

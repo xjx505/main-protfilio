@@ -93,8 +93,11 @@ export default async function handler(req, res) {
     });
 
     if (!response.ok) {
-      const errData = await response.json().catch(() => ({}));
-      throw new Error(`REST Error ${response.status}: ${errData.error?.message || response.statusText}`);
+      const errData = await response.json().catch((err) => {
+        console.error('Failed to parse error response:', err);
+        return {};
+      });
+      throw new Error(`Gemini API error: ${response.status} ${errData.error?.message || response.statusText}`);
     }
 
     const data = await response.json();
