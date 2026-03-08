@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abedalraheem Alagha - CV</title>
+    <meta name="description" content="Curriculum Vitae of Abedalraheem Alagha - IT Student, Researcher, and Developer.">
+    <style>
+        :root {
+            --primary-color: #000;
+            --secondary-color: #444;
+            --accent-color: #C59401;
+            --border-color: #ddd;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        body {
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #333;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .page {
+            background: #fff;
+            padding: 40px 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            min-height: 1050px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+        h1 {
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+        }
+        .contact-info {
+            font-size: 14px;
+            color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-weight: 500;
+        }
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .contact-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        .contact-info a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Sections */
+        h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .item {
+            margin-bottom: 15px;
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+        .title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #000;
+        }
+        .date {
+            font-weight: 600;
+            font-size: 14px;
+            color: #000;
+        }
+        .subtitle {
+            font-style: italic;
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 4px;
+            display: block;
+        }
+        ul {
+            margin: 5px 0;
+            padding-left: 18px;
+        }
+        li {
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: #333;
+        }
+        
+        /* Floating Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(197, 148, 1, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(197, 148, 1, 0.6);
+        }
+        .print-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+            }
+            .page {
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            a {
+                text-decoration: none;
+                color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        Save as PDF
+    </button>
+
+    <div class="page">
+        <header>
+            <h1>Abedalraheem Alagha</h1>
+            <div class="contact-info">
+                <span><a href="mailto:60321021@udst.edu.qa">60321021@udst.edu.qa</a></span>
+                <span>•</span>
+                <span>+974 66637880</span>
+                <span>•</span>
+                <span>Doha, Qatar</span>
+                <span>•</span>
+                <span><a href="https://abed.page">abed.page</a></span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Education</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="title">University of Doha for Science and Technology (UDST) | Doha, Qatar</span>
+                    <span class="date">Expected 2030</span>
+                </div>
+                <span class="subtitle">Bachelor of Science in Information Technology (In Progress)</span>
+                <ul>
+                    <li><strong>Merit:</strong> Grade 12 Cumulative Score: 91.8% University GPA pending first-term (Jan 2026).</li>
+                    <li><strong>Current Academic Focus:</strong> Calculus I/II, Discrete Math, DSA, OOP (C++/Python), Data-Oriented System Design.</li>
+                    <li><strong>Honors:</strong> Published Technical Researcher (QRDI InnoLite); Specialized in Sustainable Systems/ML.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Research & Publications</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="title">“Building Autonomous Vehicles for a Sustainable Future” | Lead Researcher</span>
+                    <span class="date">2023 – 2024</span>
+                </div>
+                <span class="subtitle">Peer-reviewed Manuscript published via QRDI InnoLight | Co-authored with Professor Zeina Rihawi</span>
+                <ul>
+                    <li><strong>Optimization:</strong> Accelerated YOLOv8 on Jetson Nano hardware via C++ inference engines; reduced latency for real-time edge processing via strategic model pruning to operate within strict processing constraints.</li>
+                    <li><strong>Architecture:</strong> Designed a reliable system to synchronize laser and camera sensors, fixing data errors to improve accuracy in difficult high-glare environments for the autonomous vehicle while ensuring more consistent performance.</li>
+                    <li><strong>Output:</strong> Authored 28-page manuscript detailing research framework, state-machine logic, and schematics.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Systems & Projects</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="title">Social Robotics & Computer Vision | Lead Developer</span>
+                    <span class="date">2023 – Present</span>
+                </div>
+                <ul>
+                    <li><strong>Hardware Reconstruction:</strong> Salvaged parts from 5 broken laptops to build 1 functional unit; honored with a school-wide technical achievement award for sustainable engineering and resourcefulness.</li>
+                    <li><strong>Autonomous Prototype:</strong> Developed a Jetson Nano-based vehicle for research; integrated LiDAR and Depth Cameras for navigation and obstacle detection using custom middleware for sensor fusion.</li>
+                    <li><strong>Embedded Systems:</strong> Programmed ESP32 and Arduino for IoT; built internet-controlled cars from AliExpress and custom motor driver tools in a personal home-lab focused on rapid prototyping.</li>
+                    <li><strong>Web Development:</strong> Launched and maintained personal portfolio site (abed.page) using HTML, CSS, and JS.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Strategic Leadership</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="title">Science Research Group | Research Department Head</span>
+                    <span class="date">04/2024 – 05/2025</span>
+                </div>
+                <ul>
+                    <li><strong>Operational Scale:</strong> Led a 50-student research team; organized the project management process, resulting in 19 regional science fair acceptances and 70% success rate across multiple academic competitions.</li>
+                    <li><strong>Technical Integrity:</strong> Directed technical workshops and bridged faculty-student communication to ensure data integrity across 15+ concurrent projects preparing teams for external review.</li>
+                </ul>
+            </div>
+            <div class="item">
+                <div class="item-header">
+                    <span class="title">Robotics Instructor | Qatar Foundation School</span>
+                    <span class="date">09/2025 – 12/2025</span>
+                </div>
+                <ul>
+                    <li><strong>Mentorship:</strong> Educated children in robotics using Lego to students (ages 6-10) in Education City as part of an internship.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Skills & Global Competencies</h2>
+            <ul>
+                <li><strong>Technical Stack:</strong> Python (NumPy/Pandas), C++(surface), Linux (Bash), YOLO (v5/v8), SQL, Git, ROS, LiDAR.</li>
+                <li><strong>Global Agility:</strong> Trilingual (EN, AR, TR); adapted to 6 academic systems (UK, PS, TR, QA, LB, US); demonstrating rapid adaptability to diverse educational frameworks and environments.</li>
+                <li><strong>Interests:</strong> Cybersecurity (CTF Participant), Spatial Modeling (Origami), Sustainable Tech, Assemblage Art, Building Functional Art, Technical Process Automation, PC Assembly.</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

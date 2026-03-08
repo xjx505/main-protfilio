@@ -1,0 +1,388 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-accent: #C59401;
+  --color-accent-rgb: 197 148 1;
+  --color-bg: #000000;
+  --color-bg-rgb: 0 0 0;
+  --color-card: #0a0a0a;
+  --color-card-rgb: 10 10 10;
+  --color-border: #262626;
+  --color-border-rgb: 38 38 38;
+  --color-text-main: #ffffff;
+  --color-text-main-rgb: 255 255 255;
+  --color-text-muted: #d1d5db;
+  --color-text-muted-rgb: 209 213 219;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+h1, h2, h3, h4, p, span, a {
+  font-display: swap;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+.text-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Windows OS Theme Overrides */
+body.theme-windows {
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+  background-image: url('https://wallpapercave.com/wp/wp9532787.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #008080;
+}
+
+body.theme-windows .pixel-foam-border {
+  border: 4px solid #c0c0c0 !important;
+  border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><rect width="4" height="4" fill="%23ffffff"/><rect x="8" width="4" height="4" fill="%23ffffff"/><rect y="8" width="4" height="4" fill="%23ffffff"/><rect x="8" y="8" width="4" height="4" fill="%23ffffff"/><rect x="4" width="4" height="4" fill="%23808080"/><rect y="4" width="4" height="4" fill="%23808080"/><rect x="8" y="4" width="4" height="4" fill="%23808080"/><rect x="4" y="8" width="4" height="4" fill="%23808080"/></svg>') 4 repeat !important;
+  background-color: #c0c0c0 !important;
+  color: #000000 !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0px #000000 !important;
+}
+
+body.theme-windows ::selection {
+  background-color: #000080 !important;
+  color: #ffffff !important;
+}
+
+body.theme-windows .pixelated-image {
+  image-rendering: pixelated !important;
+  filter: contrast(1.2) grayscale(0.2) !important;
+}
+
+body.theme-windows h1, 
+body.theme-windows h2, 
+body.theme-windows h3, 
+body.theme-windows .font-display {
+  font-family: 'VT323', monospace;
+  letter-spacing: normal;
+}
+
+body.theme-windows .font-mono {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+body.theme-windows .bg-card, 
+body.theme-windows .bg-\[\#050505\],
+body.theme-windows .bg-\[\#0a0a0a\]\/95,
+body.theme-windows .bg-black\/50,
+body.theme-windows .bg-black\/60,
+body.theme-windows .bg-black\/80,
+body.theme-windows .bg-black,
+body.theme-windows .bg-dark {
+  background-color: #c0c0c0 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #808080 #808080 #ffffff !important;
+  color: #000000 !important;
+  box-shadow: 2px 2px 0px #000000 !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+}
+
+body.theme-windows .bg-white\/5,
+body.theme-windows .bg-white\/10 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+body.theme-windows .text-white,
+body.theme-windows .text-gray-400,
+body.theme-windows .text-gray-500,
+body.theme-windows .text-main\/50,
+body.theme-windows .text-main\/70 {
+  color: #000000 !important;
+}
+
+body.theme-windows .border-white\/10,
+body.theme-windows .border-white\/20,
+body.theme-windows .border-white\/5 {
+  border-color: #808080 !important;
+}
+
+body.theme-windows .rounded-full,
+body.theme-windows .rounded-xl,
+body.theme-windows .rounded-2xl,
+body.theme-windows .rounded-lg,
+body.theme-windows .rounded-md {
+  border-radius: 0 !important;
+}
+
+/* Windows 95 Buttons */
+body.theme-windows button,
+body.theme-windows .hover\:bg-accent:hover,
+body.theme-windows .bg-white\/5,
+body.theme-windows .bg-white\/10 {
+  background-color: #c0c0c0 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #808080 #808080 #ffffff !important;
+  color: #000000 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.theme-windows button:active {
+  border-color: #808080 #ffffff #ffffff #808080 !important;
+}
+
+/* Mac Window Controls -> Windows Controls */
+body.theme-windows .bg-\[\#FF5F56\],
+body.theme-windows .bg-\[\#FFBD2E\],
+body.theme-windows .bg-\[\#27C93F\] {
+  background-color: #c0c0c0 !important;
+  border: 1px solid #000000 !important;
+  border-radius: 0 !important;
+  color: #000000 !important;
+  width: 16px !important;
+  height: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: 'Tahoma', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: bold !important;
+  box-shadow: inset -1px -1px #000, inset 1px 1px #fff !important;
+}
+
+body.theme-windows .bg-\[\#FF5F56\]::after { content: 'x'; position: relative; top: -1px; }
+body.theme-windows .bg-\[\#FFBD2E\]::after { content: '_'; position: relative; top: -4px; }
+body.theme-windows .bg-\[\#27C93F\]::after { content: '□'; font-size: 12px; position: relative; top: -1px; }
+
+body.theme-windows .bg-\[\#FF5F56\] svg,
+body.theme-windows .bg-\[\#FFBD2E\] svg,
+body.theme-windows .bg-\[\#27C93F\] svg {
+  display: none !important;
+}
+
+/* Terminal Title Bar */
+body.theme-windows .bg-\[\#1a1a1a\],
+body.theme-windows .bg-gray-900\/50 {
+  background-color: #000080 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+body.theme-windows .bg-\[\#1a1a1a\] .text-gray-500,
+body.theme-windows .bg-\[\#1a1a1a\] .text-gray-400 {
+  color: #ffffff !important;
+}
+
+/* Terminal Body (MS-DOS Prompt style) */
+body.theme-windows .bg-\[\#0a0a0a\] {
+  background-color: #c0c0c0 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #808080 #808080 #ffffff !important;
+  border-radius: 0 !important;
+}
+
+body.theme-windows .bg-black\/90 {
+  background-color: #000000 !important;
+  color: #c0c0c0 !important;
+  border: inset 2px #808080 !important;
+}
+
+body.theme-windows .bg-black\/90 .text-gray-300,
+body.theme-windows .bg-black\/90 .text-accent,
+body.theme-windows .bg-black\/90 .text-blue-400 {
+  color: #c0c0c0 !important;
+}
+
+/* Marquee Overrides */
+body.theme-windows .bg-accent {
+  background-color: #000080 !important;
+  color: #ffffff !important;
+}
+
+body.theme-windows .text-accent {
+  color: #000080 !important;
+}
+
+body.theme-windows .border-accent {
+  border-color: #000080 !important;
+}
+
+body.theme-windows .bg-accent\/10,
+body.theme-windows .bg-accent\/20,
+body.theme-windows .bg-accent\/5 {
+  background-color: #c0c0c0 !important;
+  border: 2px solid #ffffff !important;
+  border-right-color: #808080 !important;
+  border-bottom-color: #808080 !important;
+}
+
+body.theme-windows .bg-accent\/80 {
+  background-color: #000080 !important;
+  box-shadow: none !important;
+}
+
+body.theme-windows .text-dark {
+  color: #ffffff !important;
+}
+
+/* SkillTree Bubbles and Metaballs */
+body.theme-windows .rounded-\[60\%\_40\%\_30\%\_70\%\_\/\_60\%\_30\%\_70\%\_40\%\] {
+  border-radius: 0 !important;
+}
+
+body.theme-windows [style*="border-radius: 60%"] {
+  border-radius: 0 !important;
+}
+
+/* Identity Panel */
+body.theme-windows .bg-white\/5 {
+  background-color: #c0c0c0 !important;
+  border-color: #808080 !important;
+  color: #000000 !important;
+}
+
+body.theme-windows .bg-white\/10 {
+  background-color: #ffffff !important;
+  border: inset 2px #808080 !important;
+}
+
+body.theme-windows .bg-black\/40 {
+  background-color: #000000 !important;
+  border: inset 2px #808080 !important;
+}
+
+body.theme-windows .text-gray-600,
+body.theme-windows .text-gray-700 {
+  color: #000000 !important;
+}
+
+/* Contact Component */
+body.theme-windows footer#contact {
+  background-color: #008080 !important;
+}
+
+body.theme-windows footer#contact .bg-\[\#080808\] {
+  background-color: #c0c0c0 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #808080 #808080 #ffffff !important;
+  border-radius: 0 !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+body.theme-windows footer#contact .text-white {
+  color: #000000 !important;
+}
+
+body.theme-windows footer#contact .text-gray-600,
+body.theme-windows footer#contact .text-gray-500,
+body.theme-windows footer#contact .text-gray-400,
+body.theme-windows footer#contact .text-gray-300 {
+  color: #000000 !important;
+}
+
+body.theme-windows footer#contact .bg-white\/5 {
+  background-color: #c0c0c0 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #808080 #808080 #ffffff !important;
+  border-radius: 0 !important;
+}
+
+body.theme-windows footer#contact .bg-white\/10 {
+  background-color: #ffffff !important;
+  border: inset 2px #808080 !important;
+  border-radius: 0 !important;
+}
+
+body.theme-windows footer#contact .bg-black\/80 {
+  background-color: #c0c0c0 !important;
+}
+
+body.theme-windows footer#contact .border-white\/10,
+body.theme-windows footer#contact .border-white\/5 {
+  border-color: #808080 !important;
+}
+
+/* Settings Modal and Navbar */
+body.theme-windows .bg-\[\#0a0a0a\],
+body.theme-windows .bg-\[\#0a0a0a\]\/95 {
+  background-color: #c0c0c0 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #808080 #808080 #ffffff !important;
+  border-radius: 0 !important;
+  color: #000000 !important;
+  box-shadow: 2px 2px 0px #000000 !important;
+}
+
+body.theme-windows .bg-black\/20 {
+  background-color: #ffffff !important;
+  border: inset 2px #808080 !important;
+  border-radius: 0 !important;
+}
+
+body.theme-windows .bg-accent\/10 {
+  background-color: #000080 !important;
+  color: #ffffff !important;
+  border: inset 2px #808080 !important;
+  border-radius: 0 !important;
+}
+
+body.theme-windows .text-gray-400,
+body.theme-windows .text-gray-500 {
+  color: #000000 !important;
+}
+
+body.theme-windows .bg-white\/5 {
+  background-color: #c0c0c0 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #808080 #808080 #ffffff !important;
+  border-radius: 0 !important;
+}
+
+/* SpotlightCard Overrides */
+body.theme-windows .pointer-events-none.absolute.-inset-px {
+  display: none !important;
+}
+
+body.theme-windows .bg-gradient-to-t,
+body.theme-windows .bg-gradient-to-b,
+body.theme-windows .bg-gradient-to-r,
+body.theme-windows .bg-gradient-to-l {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* Hide decorative blurs */
+body.theme-windows .blur-3xl,
+body.theme-windows .blur-xl,
+body.theme-windows .blur-2xl {
+  display: none !important;
+}
+
+body.theme-windows .backdrop-blur-sm,
+body.theme-windows .backdrop-blur-md {
+  backdrop-filter: none !important;
+}

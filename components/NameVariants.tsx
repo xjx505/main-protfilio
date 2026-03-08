@@ -1,0 +1,58 @@
+import React, { useEffect } from 'react';
+import Navbar from './Navbar';
+import Contact from './Contact';
+
+const NameVariants: React.FC = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = "Abedalraheem Alagha | Name Variations & FAQ";
+  }, []);
+
+  return (
+    <div className="bg-dark min-h-screen text-gray-200 font-sans selection:bg-accent selection:text-dark relative overflow-hidden">
+      <Navbar />
+      <main className="flex flex-col pt-32 px-6 md:px-16 max-w-4xl mx-auto min-h-[80vh]">
+        <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-8">
+          Name <span className="text-accent">Variations</span>
+        </h1>
+        
+        <div className="space-y-8 text-gray-300 leading-relaxed">
+          <section className="bg-card border border-white/10 p-6 md:p-8 rounded-2xl">
+            <h2 className="text-2xl font-display font-semibold text-white mb-4">About My Name</h2>
+            <p className="mb-4">
+              The Arabic name <strong>عبد الرحيم</strong> (Abd al-Raheem) can be spelled in many ways when transliterated into English. 
+            </p>
+            <p>
+              Common variants include <strong>Abdul Rahim</strong>, <strong>Abdulrahim</strong>, <strong>Abdel Rahim</strong>, <strong>Abdelrahim</strong>, <strong>Abdur Rahim</strong>, <strong>Abdurrahim</strong>, <strong>Abd al-Rahim</strong>, <strong>Abd ar-Raheem</strong>, <strong>Abd el-Rahim</strong>, and <strong>Abdulraheem</strong>. All of these refer to the same person.
+            </p>
+          </section>
+
+          <section className="bg-card border border-white/10 p-6 md:p-8 rounded-2xl">
+            <h2 className="text-2xl font-display font-semibold text-white mb-6">Frequently Asked Questions</h2>
+            
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-white mb-2">Q: Is "Abdul Rahim Alagha" the same person as "Abdelrahim Alagha"?</h3>
+                <p className="text-gray-400">A: Yes. "Abdelrahim" and "Abdul Rahim" are simply different English spellings of the Arabic name عبد الرحيم (Abd al-Raheem). They refer to the same individual.</p>
+              </div>
+              
+              <div>
+                <h3 className="text-lg font-bold text-white mb-2">Q: What is the correct spelling?</h3>
+                <p className="text-gray-400">A: My official preferred spelling is <strong>Abedalraheem Alagha</strong>, but I respond to and use many of the common variations interchangeably.</p>
+              </div>
+            </div>
+          </section>
+          
+          <div className="pt-8">
+            <a href="/" className="inline-flex items-center gap-2 text-accent hover:text-white transition-colors font-mono uppercase tracking-widest text-sm">
+              &larr; Return to Main Portfolio
+            </a>
+          </div>
+        </div>
+      </main>
+      <Contact />
+    </div>
+  );
+};
+
+export default NameVariants;

@@ -1,0 +1,25 @@
+
+# Abedalraheem Alagha - Official Portfolio
+
+Abedalraheem "Abed" Alagha is a 17.5-year-old Information Technology student, maker, and researcher currently based in Qatar. He specializes in bridging the gap between hardware and software through innovative engineering and creative fabrication.
+
+## Key Skills
+- **Programming**: Python (AI/ML, YOLO), C++ (Embedded Systems), React/TypeScript (Interactive Web Development), Linux Automation.
+- **Hardware**: Robotics, PCB Design, Arduino/ESP32 Architecture, E-waste upcycling/Recycling.
+- **Research**: Autonomous Vehicle Integration (Published 28-page research paper at QRDI InnoLite), Sustainable Urban Mobility.
+- **Art**: Professional Origami Artist, Assemblage Art (Trash to Treasure).
+
+## Featured Projects
+- **Autonomous RC Car**: A vision-based self-driving prototype using Jetson Nano, Python, and OpenCV.
+- **Zombie PC**: A high-performance laptop built 100% from scavenged parts from five dead computers.
+- **USB Rubber Ducky**: DIY penetration testing tool for keystroke injection.
+- **Scrap Robot Art**: Assemblage robotics that react to environment sensors.
+
+## Professional Bio
+Abed is originally from Gaza, Palestine. He is an IT Undergraduate at UDST Doha. He has a history of leadership as the Head of Science Research and a mentor for youth robotics. He is driven by the philosophy that hardware and software are two sides of the same coin.
+
+## Contact & Links
+- **LinkedIn**: https://www.linkedin.com/in/abed505
+- **Official Website**: https://abed.page
+- **Email**: 60321021@udst.edu.qa
+- **Phone/WhatsApp**: +974 6663 7880
