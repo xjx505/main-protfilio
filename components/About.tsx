@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import Section from './ui/Section';
 import { RevealText } from './ui/RevealText';
@@ -67,7 +68,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
             <Suckable>
               <RevealText delay={0.1}>
                 <p className="text-sm md:text-xl text-white font-display font-medium leading-relaxed">
-                  I’m Abedalraheem Alagha, a 17.7-year-old Information Technology student at the University of Doha for Science and Technology.
+                  I’m Abedalraheem Alagha, a 17.5-year-old Information Technology student at the University of Doha for Science and Technology.
                 </p>
               </RevealText>
             </Suckable>
@@ -175,7 +176,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
                         <SteppedImage 
                             src={imgSrc} 
                             alt="Abedalraheem Alagha" 
-                            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 block \\${currentTheme.id === 'windows-os' ? 'pixelated-image' : ''}`}
+                            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 block ${currentTheme.id === 'windows-os' ? 'pixelated-image' : ''}`}
                         />
                         
                         {/* 
