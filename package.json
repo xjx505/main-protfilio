@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "seo:check": "lighthouse http://localhost:4173/ --form-factor=mobile --output=html --output-path=./reports/final/lh-mobile.html"
+    "seo:check": "lighthouse http://localhost:4173/ --form-factor=mobile --output=html --output-path=./reports/final/lh-mobile.html",
+    "test:api": "node --test api/**/*.test.js"
   },
   "dependencies": {
     "@google/genai": "^1.44.0",
