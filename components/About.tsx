@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import Section from './ui/Section';
 import { RevealText } from './ui/RevealText';
@@ -68,7 +67,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
             <Suckable>
               <RevealText delay={0.1}>
                 <p className="text-sm md:text-xl text-white font-display font-medium leading-relaxed">
-                  I’m Abedalraheem Alagha, a 17.5-year-old Information Technology student at the University of Doha for Science and Technology.
+                  I’m Abedalraheem Alagha, a 17.6-year-old Information Technology student at the University of Doha for Science and Technology.
                 </p>
               </RevealText>
             </Suckable>
@@ -161,7 +160,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
         {/* RIGHT COLUMN: Profile Picture - REFINED */}
         <div className="relative z-10 order-1 lg:order-2 w-full flex flex-col justify-end items-center lg:items-start pl-0 h-full pb-0">
              {/* REDUCED WIDTH ON MOBILE: max-w-[180px] */}
-             <Suckable className="w-full max-w-[180px] lg:max-w-[400px] relative">
+             <Suckable className="w-full max-w-[180px] lg:max-w-[400px] relative"> 
                 <div 
                     onClick={handleImageClick}
                     className="relative w-full group cursor-pointer"
@@ -176,7 +175,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
                         <SteppedImage 
                             src={imgSrc} 
                             alt="Abedalraheem Alagha" 
-                            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 block ${currentTheme.id === 'windows-os' ? 'pixelated-image' : ''}`}
+                            className={\`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 block \\${currentTheme.id === 'windows-os' ? 'pixelated-image' : ''}\`}
                         />
                         
                         {/* 
