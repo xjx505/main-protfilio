@@ -132,7 +132,7 @@ const TREE_DATA: Category[] = [
         name: "Author", 
         level: 32, 
         icon: <FileText size={24} />, 
-        desc: "28-page paper at QRDI InnoLight on AV infrastructure." 
+        desc: "28-page paper at QRDI InnoLite on AV infrastructure."
       },
       { 
         id: "leadership", 
