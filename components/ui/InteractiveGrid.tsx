@@ -59,11 +59,9 @@ const InteractiveGrid: React.FC<InteractiveGridProps> = ({ className = "" }) => 
 
     // Helper to get current accent color from CSS variable
     // FIX: Canvas requires comma-separated RGB (e.g., 255, 0, 0) unlike Tailwind which uses space-separated (255 0 0)
-    const getAccentColor = (opacity = 1) => {
-        const style = getComputedStyle(document.body);
-        const rgbRaw = style.getPropertyValue('--color-accent-rgb').trim();
-        // Replace spaces with commas for Canvas API compatibility
-        const rgb = rgbRaw.replace(/\s+/g, ',');
+    const getAccentColor = (rgbRaw: string, opacity = 1) => {
+        // Replace spaces/commas with commas for Canvas API compatibility and better robustness
+        const rgb = rgbRaw.split(/[,\s]+/).filter(Boolean).join(', ');
         return rgb ? `rgba(${rgb}, ${opacity})` : `rgba(197, 148, 1, ${opacity})`;
     };
 
@@ -76,6 +74,10 @@ const InteractiveGrid: React.FC<InteractiveGridProps> = ({ className = "" }) => 
 
       const width = canvas.width;
       const height = canvas.height;
+
+      // Get current accent color once per frame to avoid layout thrashing
+      const style = getComputedStyle(document.body);
+      const rgbRaw = style.getPropertyValue('--color-accent-rgb').trim();
       
       ctx.clearRect(0, 0, width, height);
 
@@ -105,10 +107,10 @@ const InteractiveGrid: React.FC<InteractiveGridProps> = ({ className = "" }) => 
           
           // Use dynamic theme colors with corrected format
           try {
-            gradient.addColorStop(0, getAccentColor(0.8)); 
-            gradient.addColorStop(0.2, getAccentColor(0.4)); 
-            gradient.addColorStop(0.5, getAccentColor(0.1)); 
-            gradient.addColorStop(1, getAccentColor(0)); 
+            gradient.addColorStop(0, getAccentColor(rgbRaw, 0.8));
+            gradient.addColorStop(0.2, getAccentColor(rgbRaw, 0.4));
+            gradient.addColorStop(0.5, getAccentColor(rgbRaw, 0.1));
+            gradient.addColorStop(1, getAccentColor(rgbRaw, 0));
           } catch (e) {
             // Fallback if color parsing fails
             gradient.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
