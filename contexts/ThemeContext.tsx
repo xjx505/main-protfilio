@@ -14,7 +14,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   // Load from local storage on mount
   useEffect(() => {
-    const saved = localStorage.getItem('abed_portfolio_theme');
+    const saved = localStorage.getItem('abed-theme');
     if (saved) {
       const found = THEMES.find(t => t.id === saved);
       if (found) setCurrentTheme(found);
@@ -25,7 +25,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     const found = THEMES.find(t => t.id === id);
     if (found) {
       setCurrentTheme(found);
-      localStorage.setItem('abed_portfolio_theme', id);
+      localStorage.setItem('abed-theme', id);
     }
   };
 
