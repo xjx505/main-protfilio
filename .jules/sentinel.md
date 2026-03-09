@@ -1,0 +1,4 @@
+## 2024-05-18 - [Critical Vulnerability Fix: Hardcoded API Key]
+**Vulnerability:** A hardcoded Google Gemini API key (`AIzaSyAFaEgh5keyOrfcKvW3kwzsFkBSjydoOyo`) was present in `api/genai.js`.
+**Learning:** Hardcoded credentials in source code (even server-side files) represent a critical security risk. If the repository is ever made public or source code is leaked, the key is immediately compromised.
+**Prevention:** Always rely entirely on environment variables (e.g., `process.env.API_KEY`) for sensitive credentials. If a key is missing, throw an error or handle it gracefully rather than falling back to a hardcoded string.
