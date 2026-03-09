@@ -1,8 +1,6 @@
-// FIX: Replaced manual process variable declaration with interface merging and NodeJS namespace augmentation 
-// to avoid "Cannot redeclare block-scoped variable 'process'" errors while ensuring process.env.API_KEY is typed.
+// Replaced manual process variable declaration with interface merging and NodeJS namespace augmentation
 declare namespace NodeJS {
   interface ProcessEnv {
-    API_KEY: string;
     [key: string]: string | undefined;
   }
   interface Process {
@@ -13,7 +11,6 @@ declare namespace NodeJS {
 
 // Augment the global Process and ProcessEnv interfaces in case they are defined outside of NodeJS namespace
 interface ProcessEnv {
-  API_KEY: string;
   [key: string]: string | undefined;
 }
 
