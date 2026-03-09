@@ -31,3 +31,35 @@ test('sendMessageToGemini handles connection errors correctly', async () => {
     delete process.env.GEMINI_API_KEY;
   }
 });
+
+test('sendMessageToGemini handles non-200 responses correctly', async () => {
+  // Mock console.error to keep logs clean
+  mock.method(console, 'error', () => {});
+
+  // Temporarily backup and set environment variables
+  const originalApiKey = process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY = 'invalid_key';
+
+  // Mock the global fetch API to return a non-200 status,
+  // testing the error path inside sendMessageToGemini.
+  mock.method(global, 'fetch', () => Promise.resolve({
+    ok: false,
+    status: 500
+  } as Response));
+
+  const result = await sendMessageToGemini('hello');
+
+  assert.strictEqual(
+    result,
+    'Connection Fault: Unable to reach the AI core. Please check your internet connection.',
+    'It should return the correct error fallback message for non-200 responses'
+  );
+
+  // Restore everything
+  mock.restoreAll();
+  if (originalApiKey !== undefined) {
+    process.env.GEMINI_API_KEY = originalApiKey;
+  } else {
+    delete process.env.GEMINI_API_KEY;
+  }
+});
