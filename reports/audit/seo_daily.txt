@@ -1,0 +1,23 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- manual search visibility checks for approved variants
+- stale identity wording (age) in public LLMs.md and services/gemini.ts
+- existing variants in index.html schema and metadata
+
+3. Today’s Decision
+Remove fragile copy related to age in public/LLMs.md and services/gemini.ts and make wording evergreen to avoid harming snippet durability.
+
+4. Changes Made
+- public/LLMs.md
+- services/gemini.ts
+
+5. Why This Was Worth Doing
+Removing specific age references ensures that the entity description remains evergreen and accurate over time, avoiding snippet fragility while preserving identity consistency.
+
+6. Anti-Repetition Check
+Did not modify the list of aliases in index.html as coverage is already adequate. Did not rewrite meta descriptions.
+
+7. Next Best Opportunity
+Review internal link clarity for important pages or check the quality of structured data for projects.
