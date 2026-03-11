@@ -69,7 +69,7 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
           // If dark mode, keep it dark grey/black as well (standard look).
           // Essentially, the robot body should always be dark to contrast with lights/gold.
           const isLight = currentTheme.type === 'light';
-          materialsRef.current.body.color.set(isLight ? 0x222222 : 0x151515);
+          materialsRef.current.body.color.set(isLight ? 0x000000 : 0x151515);
       }
   }, [currentTheme]);
 
@@ -248,7 +248,7 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
     const matBody = isWindows ? new THREE.MeshBasicMaterial({ 
       map: pixelBodyTex,
     }) : new THREE.MeshStandardMaterial({
-      color: isLight ? 0x222222 : 0x151515, // Always dark body for contrast
+      color: isLight ? 0x000000 : 0x151515, // Always dark body for contrast
       roughness: 0.6,
       metalness: 0.7,
       bumpMap: grungeTexture,
