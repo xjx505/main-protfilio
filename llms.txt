@@ -1,7 +1,7 @@
 
 # Abedalraheem Alagha - Official Portfolio
 
-Abedalraheem "Abed" Alagha is a 17.5-year-old Information Technology student, maker, and researcher currently based in Qatar. He specializes in bridging the gap between hardware and software through innovative engineering and creative fabrication.
+Abedalraheem "Abed" Alagha is an Information Technology student, maker, and researcher currently based in Qatar. He specializes in bridging the gap between hardware and software through innovative engineering and creative fabrication.
 
 ## Key Skills
 - **Programming**: Python (AI/ML, YOLO), C++ (Embedded Systems), React/TypeScript (Interactive Web Development), Linux Automation.
