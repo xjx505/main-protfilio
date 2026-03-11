@@ -16,25 +16,6 @@
     
     <!-- Primary SEO Metadata -->
     <title>Abedalraheem Alagha | IT Student, Robotics Researcher & Maker</title>
-    <script>
-      // Fix for "Uncaught TypeError: Cannot set property fetch of #<Window> which has only a getter"
-      // This happens when a library tries to overwrite window.fetch in an environment where it's a getter-only property.
-      (function() {
-        try {
-          const originalFetch = window.fetch;
-          if (originalFetch) {
-            Object.defineProperty(window, 'fetch', {
-              value: originalFetch,
-              writable: true,
-              configurable: true,
-              enumerable: true
-            });
-          }
-        } catch (e) {
-          console.warn('Fetch protection script failed:', e);
-        }
-      })();
-    </script>
     <meta name="description" content="Explore the official portfolio of Abedalraheem Alagha, an IT student and robotics researcher in Qatar specializing in autonomous systems, Python, and creative fabrication." />
     <meta name="keywords" content="Abedalraheem Alagha, Abedalraheem, Alagha, Abed Alagha, IT Student Qatar, Autonomous Vehicles Research, QRDI InnoLite, UDST, Gaza Programmer, React Developer, Cybersecurity Student, Robotics, Origami Artist Qatar, Abdul Rahim, Abdulrahim, Abdel Rahim, Abdelrahim, Abdur Rahim, Abdurrahim, Abd al-Rahim, Abd ar-Raheem, Abd el-Rahim, Abdulraheem" />
     <meta name="author" content="Abedalraheem Alagha" />

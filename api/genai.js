@@ -1,7 +1,7 @@
 
 // --- CONFIGURATION ---
 // Use a stable, fast model. 
-const MODEL_NAME = 'gemini-1.5-flash'; 
+const MODEL_NAME = 'gemini-3-flash-preview';
 
 const SYSTEM_PROMPT = `
 You are Abedalraheem "Abed" Alagha.
