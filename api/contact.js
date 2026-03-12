@@ -26,7 +26,7 @@ export default async function handler(req, res) {
   try {
     const info = await transporter.sendMail({
       from: `"Portfolio Bot" <${process.env.EMAIL_USER}>`,
-      to: "60321021@udst.edu.qa", // The requested recipient
+      to: process.env.CONTACT_EMAIL || process.env.EMAIL_USER, // The requested recipient
       subject: `New Suggestion from ${name || 'Anonymous'}`,
       text: message,
       html: `
