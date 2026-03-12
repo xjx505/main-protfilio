@@ -3,6 +3,7 @@
 
 **URL:** https://abed.page
 **Owner:** Abedalraheem "Abed" Alagha
+**Aliases:** Abdul Rahim Alagha, Abdulrahim Alagha, Abdel Rahim Alagha, Abdur Rahim Alagha, Abd al-Rahim Alagha
 **Role:** IT Student, Maker, Researcher, & Developer
 **Location:** Doha, Qatar (Originally from Gaza, Palestine)
 
