@@ -1,0 +1,4 @@
+## 2024-05-24 - [HTML Injection in Contact Email]
+**Vulnerability:** The contact form backend (`api/contact.js`) directly interpolated unsanitized user inputs (`name` and `message`) into an HTML email template. This created an HTML injection (XSS) vulnerability, allowing an attacker to execute arbitrary HTML or manipulate the email client's interface. Additionally, the recipient's email was hardcoded in the source code.
+**Learning:** Even internal backend endpoints that send emails rather than returning HTML responses can be susceptible to XSS if they build HTML dynamically using unsanitized user inputs. Relying on hardcoded secrets/information decreases maintainability and security.
+**Prevention:** Always sanitize/escape user inputs before incorporating them into an HTML context, even within server-side templates like emails. Use environment variables (e.g., `process.env`) to securely manage configuration values like email addresses.
