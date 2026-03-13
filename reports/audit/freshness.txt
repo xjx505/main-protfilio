@@ -2,30 +2,28 @@
 Possible stale info detected. Review recommended.
 
 2. Top Findings
-- Item: Age (17.5 years old)
-  - Why it may be outdated: Age changes; stated as "17.5-year-old" which suggests a specific point in time and easily becomes stale.
+- Item: Specific Age Stated ("17 years old")
+  - Why it may be outdated: Time-sensitive age claims quickly become inaccurate. Based on the 2008 birthdate in the codebase, the subject is approaching 18.
   - Confidence: High
-  - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
-- Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
+  - Evidence location(s): `components/guidance/GlobalRobot.tsx`
+- Item: University Application Status ("Applying to CMU-Q")
+  - Why it may be outdated: Application cycles are seasonal. The AI instructions still say "I am applying to CMU-Q" which typically implies an active application rather than an admitted, attending, or rejected status.
   - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
-- Item: School Application Status
-  - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
-  - Confidence: High
   - Evidence location(s): `api/genai.js`, `services/gemini.ts`
+- Item: Timeline and Dates (2025/2030)
+  - Why it may be outdated: There are dates like "Sep 2025 - Present" for UDST in `constants.ts` and "09/2025 - 12/2025" for a Robotics Instructor role in `public/cv.html`. Additionally, "Expected 2030" is listed in the CV. Given the recurring nature of these audits, these future or recently past dates might need review for accuracy.
+  - Confidence: Medium
+  - Evidence location(s): `constants.ts`, `public/cv.html`
 
 3. Questions for Owner
-- Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
-- Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
-- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
+- Should the explicit "17 years old" reference in the GlobalRobot script be removed or replaced with date-stable phrasing?
+- Is your university application to CMU-Q still pending, or should the AI persona instructions be updated to reflect the outcome?
+- The CV and timeline list "Sep 2025" for both starting at UDST and a Robotics Instructor role. Are these dates correct, and if so, should the completed 2025 internship be marked as past experience rather than current/recent depending on the actual year?
 
 4. Recommended Non-Visual Next Actions
-- Replace age with birth year or date-stable phrasing.
-- Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
-- Refresh the status of "Present" / "ongoing" projects.
+- Replace the age string in `components/guidance/GlobalRobot.tsx` with evergreen text (e.g., removing age entirely).
+- Update the system prompts in `api/genai.js` and `services/gemini.ts` regarding the CMU-Q application status.
+- Review and correct the chronological consistency of the 2025/2030 dates in `public/cv.html` and `constants.ts`.
 
 5. Change Status
 Only internal non-deployed audit notes changed; no user-facing files changed.
