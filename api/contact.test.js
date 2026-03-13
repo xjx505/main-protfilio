@@ -85,14 +85,17 @@ describe('Contact API Handler', () => {
     // Mock process.env
     const originalEmailUser = process.env.EMAIL_USER;
     const originalEmailPass = process.env.EMAIL_PASS;
+    const originalContactEmail = process.env.CONTACT_EMAIL;
     process.env.EMAIL_USER = 'test@example.com';
     process.env.EMAIL_PASS = 'testpass';
+    process.env.CONTACT_EMAIL = 'contact@example.com';
 
     await handler(req, res);
 
     // Restore process.env
     process.env.EMAIL_USER = originalEmailUser;
     process.env.EMAIL_PASS = originalEmailPass;
+    process.env.CONTACT_EMAIL = originalContactEmail;
 
     assert.strictEqual(statusCode, 200);
     assert.deepStrictEqual(responseData, { success: true });
@@ -100,7 +103,7 @@ describe('Contact API Handler', () => {
     // Verify email was sent with correct data
     assert.ok(mailOptionsSent);
     assert.strictEqual(mailOptionsSent.text, 'Hello from test');
-    assert.strictEqual(mailOptionsSent.to, '60321021@udst.edu.qa');
+    assert.strictEqual(mailOptionsSent.to, 'contact@example.com');
   });
 
   it('should return 500 if email sending fails', async () => {
