@@ -6,7 +6,22 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
+
+// Basic HTML escape function to prevent injection
+function escapeHtml(unsafe) {
+  if (!unsafe) return '';
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
   const { name, message } = req.body;
+
+  const safeName = escapeHtml(name);
+  const safeMessage = escapeHtml(message);
 
   if (!message) {
     return res.status(400).json({ error: 'Message is required' });
@@ -32,9 +47,9 @@ export default async function handler(req, res) {
       html: `
         <div style="font-family: monospace; padding: 20px; background: #000; color: #fff;">
           <h2 style="color: #C59401;">INCOMING TRANSMISSION</h2>
-          <p><strong>SOURCE:</strong> ${name || 'Anonymous'}</p>
+          <p><strong>SOURCE:</strong> ${safeName || 'Anonymous'}</p>
           <hr style="border: 1px solid #333;" />
-          <p style="white-space: pre-wrap;">${message}</p>
+          <p style="white-space: pre-wrap;">${safeMessage}</p>
           <hr style="border: 1px solid #333;" />
           <p style="font-size: 10px; color: #666;">Sent from abed.page</p>
         </div>
