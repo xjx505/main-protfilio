@@ -2,30 +2,37 @@
 Possible stale info detected. Review recommended.
 
 2. Top Findings
-- Item: Age (17.5 years old)
-  - Why it may be outdated: Age changes; stated as "17.5-year-old" which suggests a specific point in time and easily becomes stale.
+- Item: Future Dates marked as 'Present' (e.g. "2025 - Present" / "Sep 2025 - Present")
+  - Why it may be outdated: Presenting future dates as current timeline achievements creates temporal inconsistencies and can seem like a typo or stale projection.
   - Confidence: High
-  - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
-- Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
+  - Evidence location(s): `public/LLMs.md`, `constants.ts`
+
+- Item: School Application Status ("I am applying to CMU-Q")
+  - Why it may be outdated: Application season is typically time-bound. A claim of currently applying could become quickly stale depending on the actual month.
   - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
-- Item: School Application Status
-  - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
-  - Confidence: High
   - Evidence location(s): `api/genai.js`, `services/gemini.ts`
 
+- Item: Resume dates for Qatar Foundation Internship ("09/2025 – 12/2025")
+  - Why it may be outdated: This appears as a past/current internship on the resume but has a future date, creating timeline confusion.
+  - Confidence: High
+  - Evidence location(s): `public/cv.html`
+
+- Item: Project "Ongoing" states and relative phrasing like "Currently"
+  - Why it may be outdated: Multiple locations use phrasing like "currently living in Qatar" or mark roles as starting in the future yet being "Present". As time progresses, checking if the "Present" and "Ongoing" markers for specific initiatives like "Social Robotics & Computer Vision" are still accurate is critical.
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`, `public/LLMs.md`, `components/About.tsx`, `api/genai.js`
+
 3. Questions for Owner
-- Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
-- Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
-- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
+- Your timeline explicitly lists "Sep 2025 - Present" for UDST and "09/2025 – 12/2025" for a Qatar Foundation internship. Are these dates meant to be 2024, or is this a future projection that should be updated?
+- Is your university application to CMU-Q still pending, or should the AI persona's claim of "I am applying to CMU-Q" be updated with a definitive result?
+- Are the "Present" and "Ongoing" markers on projects like "Social Robotics & Computer Vision" still accurate today?
+- Is there any explicit age phrasing (e.g. "17.5") remaining on the site or in the AI context that should be removed entirely to avoid becoming stale?
 
 4. Recommended Non-Visual Next Actions
-- Replace age with birth year or date-stable phrasing.
-- Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
-- Refresh the status of "Present" / "ongoing" projects.
+- Verify and correct the 2025 start dates across the CV (`public/cv.html`), `constants.ts`, and `public/LLMs.md`.
+- Refresh the application status for CMU-Q in the AI prompts (`api/genai.js`, `services/gemini.ts`).
+- Replace any remaining hardcoded age statements with birth year or date-stable phrasing.
+- Update project status strings (e.g., changing "Present" to a specific end date if a project has concluded).
 
 5. Change Status
 Only internal non-deployed audit notes changed; no user-facing files changed.
