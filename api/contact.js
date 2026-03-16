@@ -12,6 +12,18 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Message is required' });
   }
 
+  // Sanitize HTML input
+  const escapeHTML = (str) =>
+    (str || '').replace(/[&<>'"]/g,
+      tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag] || tag)
+    );
+
   // Configuration: 
   // Ensure you have EMAIL_USER and EMAIL_PASS set in your environment variables.
   // Example for Gmail: User is your address, Pass is an App Password (not your login password).
@@ -26,15 +38,15 @@ export default async function handler(req, res) {
   try {
     const info = await transporter.sendMail({
       from: `"Portfolio Bot" <${process.env.EMAIL_USER}>`,
-      to: "60321021@udst.edu.qa", // The requested recipient
+      to: process.env.CONTACT_EMAIL || process.env.EMAIL_USER, // The requested recipient
       subject: `New Suggestion from ${name || 'Anonymous'}`,
       text: message,
       html: `
         <div style="font-family: monospace; padding: 20px; background: #000; color: #fff;">
           <h2 style="color: #C59401;">INCOMING TRANSMISSION</h2>
-          <p><strong>SOURCE:</strong> ${name || 'Anonymous'}</p>
+          <p><strong>SOURCE:</strong> ${escapeHTML(name) || 'Anonymous'}</p>
           <hr style="border: 1px solid #333;" />
-          <p style="white-space: pre-wrap;">${message}</p>
+          <p style="white-space: pre-wrap;">${escapeHTML(message)}</p>
           <hr style="border: 1px solid #333;" />
           <p style="font-size: 10px; color: #666;">Sent from abed.page</p>
         </div>
