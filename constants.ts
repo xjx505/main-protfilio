@@ -35,7 +35,7 @@ export const EXPERIENCES: TimelineItem[] = [
   {
     title: "IT Student",
     meta: "UDST",
-    timeframe: "2025 - Present",
+    timeframe: "Present",
     description: "Pursuing a degree in Information Technology. Focusing on software development, cybersecurity, and AI."
   }
 ];
@@ -68,13 +68,13 @@ export const EDUCATION: TimelineItem[] = [
   {
     title: "Jassim Bin Hamad",
     meta: "Student",
-    timeframe: "Aug 2023 - June 2025",
+    timeframe: "Graduated",
     description: "Excelled academically, joined research programs, and prepared for university."
   },
   {
     title: "UDST",
     meta: "IT Undergraduate",
-    timeframe: "Sep 2025 - Present",
+    timeframe: "Expected 2030",
     description: "Studying Information Technology, specializing in cybersecurity and AI."
   }
 ];
