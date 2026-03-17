@@ -7,9 +7,9 @@ Possible stale info detected. Review recommended.
   - Confidence: High
   - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
 - Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
+  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)" and "GPA pending first-term (Jan 2026)". It's currently early/mid 2026? (The prompt indicates this is a recurring task, and the existence of "Present" connected to future or past dates often indicates a typo or stale projection).
   - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
+  - Evidence location(s): `public/cv.html`, `public/LLMs.md`, `constants.ts`
 - Item: School Application Status
   - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
   - Confidence: High
@@ -18,13 +18,13 @@ Possible stale info detected. Review recommended.
 3. Questions for Owner
 - Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
 - Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
+- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025" and GPA in "Jan 2026". Are these dates correct and still projecting into the future/current, or are they meant to be updated?
 - Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
 
 4. Recommended Non-Visual Next Actions
 - Replace age with birth year or date-stable phrasing.
 - Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
+- Verify and correct the 2025 and 2026 dates in `public/cv.html`, `constants.ts` and `public/LLMs.md`.
 - Refresh the status of "Present" / "ongoing" projects.
 
 5. Change Status
