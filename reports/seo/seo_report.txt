@@ -1,0 +1,22 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- Live site metadata and crawl files (`index.html`)
+- Missing alias coverage in JSON-LD schema.
+- Explicit prohibition against using `meta keywords`.
+
+3. Today’s Decision
+Added exact approved name variations to the JSON-LD `alternateName` array in `index.html`. Removed the `meta keywords` tag entirely to comply with modern SEO anti-spam guidelines.
+
+4. Changes Made
+- `index.html`
+
+5. Why This Was Worth Doing
+Strengthens entity association and search relevance for the exact approved full-name variations by expanding the structured data `alternateName`. Removing the `meta keywords` tag ensures we do not trigger spam filters on modern search engines, providing a cleaner metadata signal overall.
+
+6. Anti-Repetition Check
+Did not repeat recent actions from previous SEO runs. Replaced the `meta keywords` which had already been previously modified, in favor of a robust JSON-LD structured data entity reinforcement.
+
+7. Next Best Opportunity
+Update any stale or outdated phrasing in public text content (e.g. CV).
