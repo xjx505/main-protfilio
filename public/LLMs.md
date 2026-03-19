@@ -55,7 +55,7 @@ I Build Reality from Scrap. I’m Abedalraheem Alagha, an Information Technology
 3.  **Intermediate Programmer (2022 - High School Tech Stream):** Joined the technology sector. Learned HTML, CSS, JS. Built several portfolio prototypes and explored wireless hacking and AI.
 4.  **Researcher (2023 - School Program):** Joined the school research program. Conducted research on autonomous vehicles for a sustainable future.
 5.  **Maker & Programmer (2024 - Independent):** Worked on Arduino and ESP32 projects using C++. Built a line follower, WiFi-controlled FPV car, and sound transfer using lasers.
-6.  **IT Student (2025 - Present - UDST):** Pursuing a degree in Information Technology. Focusing on software development, cybersecurity, and AI.
+6.  **IT Student (2024 - Present - UDST):** Pursuing a degree in Information Technology. Focusing on software development, cybersecurity, and AI.
 
 ### Education Log
 1.  **Alqarara Primary School (Aug 2013):** Focused on core subjects like math and science. Enjoyed sports and school events.
@@ -63,7 +63,7 @@ I Build Reality from Scrap. I’m Abedalraheem Alagha, an Information Technology
 3.  **Global Academy International (Aug 2021 - Qatar):** Moved to Qatar. Re-adapted to English medium education after Turkish schooling.
 4.  **Pearling Season International (Aug 2022):** Navigated academic pressures and social dynamics in a British curriculum environment.
 5.  **Jassim Bin Hamad (Aug 2023 - June 2025):** Excelled academically, joined research programs, and prepared for university.
-6.  **UDST (Sep 2025 - Present):** Studying Information Technology, specializing in cybersecurity and AI.
+6.  **UDST (Sep 2024 - Present):** Studying Information Technology, specializing in cybersecurity and AI.
 
 ---
 
