@@ -1,0 +1,4 @@
+## 2024-11-20 - HTML Injection in Email Backend
+**Vulnerability:** HTML Injection/XSS in backend email composition (`api/contact.js`). Unsanitized `name` and `message` properties were injected directly into an HTML template to be emailed.
+**Learning:** Only the `html` payload structure in the email parameters needs HTML escaping. It is critical to keep the `text` properties unescaped, otherwise HTML entity codes will incorrectly render directly as plain text. The target email address must also be passed through environment variables rather than hardcoded.
+**Prevention:** Apply an HTML escaping function uniquely on variables rendered within the `html` attribute of automated email configurations and consistently source destination emails from securely stored environments (`process.env.CONTACT_EMAIL`).
