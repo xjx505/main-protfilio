@@ -1,0 +1,4 @@
+## 2026-03-21 - [Backend HTML Composition & Plain-Text Email Compatibility]
+**Vulnerability:** Constructing HTML emails on the backend without escaping user input (e.g., in `api/contact.js`) created an XSS/HTML injection vulnerability within the recipient's email client. Furthermore, the destination email was hardcoded, reducing configurability.
+**Learning:** HTML escaping is crucial for email bodies composed on the backend to prevent malicious scripts or broken layouts when the email is viewed. However, plain-text fields like `subject` or `text` must remain unescaped; otherwise, the email client renders literal HTML entities (e.g., `&#039;`).
+**Prevention:** Always use a helper function to sanitize user inputs specifically for HTML payloads (`html` field in nodemailer). Keep plain-text fields unescaped. Use environment variables (like `CONTACT_EMAIL`) for destination addresses instead of hardcoding them.
