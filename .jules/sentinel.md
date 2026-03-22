@@ -1,0 +1,4 @@
+## 2024-05-20 - HTML Injection in Nodemailer Payload
+**Vulnerability:** Unsanitized user inputs (`name` and `message`) were being directly interpolated into the `html` string payload of a `transporter.sendMail()` call in `api/contact.js`. This allows for XSS or HTML injection attacks within the email client of the recipient, which could execute malicious scripts or misleadingly format the incoming transmission.
+**Learning:** Even internal backend operations like composing notification emails require input sanitization if the payload format is HTML and the inputs originate from external users.
+**Prevention:** Apply a robust HTML escaping utility function exclusively to inputs destined for the HTML payload string while preserving the unescaped plaintext `text` payload property to avoid mangling special characters.

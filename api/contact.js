@@ -1,6 +1,17 @@
 
 import nodemailer from 'nodemailer';
 
+// Security: Escape HTML characters to prevent XSS in email clients
+function escapeHTML(str) {
+  if (typeof str !== 'string') return str;
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
@@ -32,9 +43,9 @@ export default async function handler(req, res) {
       html: `
         <div style="font-family: monospace; padding: 20px; background: #000; color: #fff;">
           <h2 style="color: #C59401;">INCOMING TRANSMISSION</h2>
-          <p><strong>SOURCE:</strong> ${name || 'Anonymous'}</p>
+          <p><strong>SOURCE:</strong> ${escapeHTML(name || 'Anonymous')}</p>
           <hr style="border: 1px solid #333;" />
-          <p style="white-space: pre-wrap;">${message}</p>
+          <p style="white-space: pre-wrap;">${escapeHTML(message)}</p>
           <hr style="border: 1px solid #333;" />
           <p style="font-size: 10px; color: #666;">Sent from abed.page</p>
         </div>
