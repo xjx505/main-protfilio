@@ -2,30 +2,34 @@
 Possible stale info detected. Review recommended.
 
 2. Top Findings
-- Item: Age (17.5 years old)
-  - Why it may be outdated: Age changes; stated as "17.5-year-old" which suggests a specific point in time and easily becomes stale.
+- Item: Age (17 / 17.5 years old)
+  - Why it may be outdated: Age inherently changes. Mentioned as "17.5-year-old" in LLM prompts and "17 years old" in the GlobalRobot guidance script.
   - Confidence: High
-  - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
-- Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
+  - Evidence location(s): `api/genai.js`, `services/gemini.ts`, `components/guidance/GlobalRobot.tsx`
+- Item: Education Status and Timeline (2025 Dates)
+  - Why it may be outdated: CV and LLM context list "09/2025 – 12/2025" for a Robotics Instructor role and "Sep 2025 - Present" for UDST enrollment. "Present" paired with a future date often indicates an un-updated typo from a previous year's projection or template.
   - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
+  - Evidence location(s): `public/cv.html`, `public/LLMs.md`, `constants.ts`
 - Item: School Application Status
-  - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
+  - Why it may be outdated: The AI prompt explicitly states "I am applying to CMU-Q". Admissions cycles conclude, meaning this status should eventually update to a definitive outcome (attending/rejected/deferred).
   - Confidence: High
   - Evidence location(s): `api/genai.js`, `services/gemini.ts`
+- Item: Copyright Year
+  - Why it may be outdated: The copyright year in the footer is hardcoded to "2025" instead of dynamically updating or stating a range.
+  - Confidence: Medium
+  - Evidence location(s): `components/Contact.tsx`
 
 3. Questions for Owner
-- Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
-- Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
-- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
+- Can the hardcoded age ("17.5" and "17") references be replaced with date-stable phrasing or derived from a birth year?
+- Are the "Sep 2025" start dates for UDST and the Qatar Foundation internship correct, or were they intended to be 2024?
+- Has there been an update to the CMU-Q application status that should be reflected in the AI's knowledge base?
+- Is the "Social Robotics & Computer Vision" project (marked "2023 – Present" in CV) still actively ongoing?
 
 4. Recommended Non-Visual Next Actions
-- Replace age with birth year or date-stable phrasing.
-- Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
-- Refresh the status of "Present" / "ongoing" projects.
+- Replace hardcoded age values with date-stable phrasing.
+- Update the AI persona (`api/genai.js`, `services/gemini.ts`) to reflect the latest CMU-Q application outcome.
+- Verify and potentially correct the 2025 start dates in `public/cv.html`, `public/LLMs.md`, and `constants.ts` to ensure chronological accuracy.
+- Dynamically render the copyright year in `Contact.tsx`.
 
 5. Change Status
 Only internal non-deployed audit notes changed; no user-facing files changed.
