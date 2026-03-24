@@ -2,30 +2,34 @@
 Possible stale info detected. Review recommended.
 
 2. Top Findings
-- Item: Age (17.5 years old)
-  - Why it may be outdated: Age changes; stated as "17.5-year-old" which suggests a specific point in time and easily becomes stale.
+- Item: Age phrasing ("17 years old")
+  - Why it may be outdated: Age changes and becomes stale. Stated as "17 years old" in the Global Robot script.
   - Confidence: High
-  - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
-- Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
-  - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
-- Item: School Application Status
-  - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
+  - Evidence location(s): `components/guidance/GlobalRobot.tsx`
+- Item: University Application Status
+  - Why it may be outdated: AI persona prompts mention "applying to CMU-Q". Application seasons resolve, so the status likely needs updating to admitted/attending/etc. (Flagged 2 weeks ago and unresolved).
   - Confidence: High
   - Evidence location(s): `api/genai.js`, `services/gemini.ts`
+- Item: Education Status and Timeline
+  - Why it may be outdated: The CV lists an internship as a Robotics Instructor at Qatar Foundation School with the dates "09/2025 – 12/2025". This date looks like a typo or stale projection if it occurred in the past, or it represents an upcoming/current internship. Also, Jassim Bin Hamad ends in "June 2025" while UDST starts in "Sep 2025". (Flagged 2 weeks ago and unresolved).
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
+- Item: Project Status ("IN_DEVELOPMENT" and "Present")
+  - Why it may be outdated: The autonomous rover project is marked "IN_DEVELOPMENT", and the Social Robotics project is marked "2023 - Present". These might have reached new milestones or concluded.
+  - Confidence: Medium
+  - Evidence location(s): `public/LLMs.md`, `components/terminal/InteractiveTerminal.tsx`, `public/cv.html`
 
 3. Questions for Owner
-- Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
-- Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
-- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
+- Should the hardcoded age "17 years old" in the GlobalRobot script be replaced with a date-stable format (e.g., birth year)?
+- Has your university application to CMU-Q been resolved, and should the AI prompts be updated with the outcome?
+- Are the "09/2025 – 12/2025" dates for the Qatar Foundation internship correct, or were they meant to be 2024?
+- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present"), and is the autonomous rover still "IN_DEVELOPMENT"?
 
 4. Recommended Non-Visual Next Actions
-- Replace age with birth year or date-stable phrasing.
-- Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
-- Refresh the status of "Present" / "ongoing" projects.
+- Replace the age phrasing in `components/guidance/GlobalRobot.tsx` with date-stable wording.
+- Update the AI persona prompts (`api/genai.js`, `services/gemini.ts`) to reflect the current CMU-Q application status.
+- Verify and correct the 2025 internship dates in `public/cv.html` and the education timeline in `public/LLMs.md`.
+- Refresh the status of the autonomous rover and any "Present" projects.
 
 5. Change Status
 Only internal non-deployed audit notes changed; no user-facing files changed.
