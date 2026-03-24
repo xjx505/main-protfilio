@@ -23,7 +23,7 @@ const NameVariants: React.FC = () => {
               The Arabic name <strong>عبد الرحيم</strong> (Abd al-Raheem) can be spelled in many ways when transliterated into English. 
             </p>
             <p>
-              Common variants include <strong>Abdul Rahim</strong>, <strong>Abdulrahim</strong>, <strong>Abdel Rahim</strong>, <strong>Abdelrahim</strong>, <strong>Abdur Rahim</strong>, <strong>Abdurrahim</strong>, <strong>Abd al-Rahim</strong>, <strong>Abd ar-Raheem</strong>, <strong>Abd el-Rahim</strong>, and <strong>Abdulraheem</strong>. All of these refer to the same person.
+              Common variants include <strong>Abedaraheem Alagha</strong>, <strong>Abdul Rahim Alagha</strong>, <strong>Abdulrahim Alagha</strong>, <strong>Abdul Raheem Alagha</strong>, <strong>Abdulraheem Alagha</strong>, <strong>Abdel Rahim Alagha</strong>, <strong>Abdelrahim Alagha</strong>, <strong>Abdur Rahim Alagha</strong>, <strong>Abdurrahim Alagha</strong>, <strong>Abd al-Rahim Alagha</strong>, and <strong>Abd Al Rahim Alagha</strong>. All of these refer to the same person.
             </p>
           </section>
 
