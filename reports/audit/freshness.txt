@@ -1,30 +1,34 @@
 1. Freshness Verdict
-Possible stale info detected. Review recommended.
+High-confidence outdated info detected. Owner input required before any edits.
 
 2. Top Findings
-- Item: Age (17.5 years old)
-  - Why it may be outdated: Age changes; stated as "17.5-year-old" which suggests a specific point in time and easily becomes stale.
+- Item: Age (17 years old)
+  - Why it may be outdated: Explicit age statement ("17 years old"). Age changes over time; explicit years age claims easily become stale.
   - Confidence: High
-  - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
-- Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
-  - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
+  - Evidence location(s): `components/guidance/GlobalRobot.tsx`
 - Item: School Application Status
-  - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
+  - Why it may be outdated: "I am applying to CMU-Q". The application season has passed based on other dates in the resume. Status usually updates to admitted/rejected/attending.
   - Confidence: High
   - Evidence location(s): `api/genai.js`, `services/gemini.ts`
+- Item: Education Status and Timeline
+  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, and lists "04/2024 – 05/2025" for Science Research Group. It also states "UDST (Sep 2025 - Present)". It is currently March 2026. Roles described with 2025 dates might now be in the past, or "Present" connected to future dates often indicates a typo or stale projection.
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
+- Item: Project Status "Present"
+  - Why it may be outdated: CV lists "Social Robotics & Computer Vision" as "2023 – Present". It has been running for 3 years, could it be finished or paused?
+  - Confidence: Low
+  - Evidence location(s): `public/cv.html`
 
 3. Questions for Owner
-- Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
+- Your age is stated as "17 years old" in the Global Robot intro. Are you still 17, or should age references be removed entirely to avoid becoming stale?
 - Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
-- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
+- Your CV lists roles ending in 2025 (e.g. Robotics Instructor ending 12/2025). Now that it's 2026, should these be updated to reflect past experience?
+- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present"), or should it be marked as completed?
 
 4. Recommended Non-Visual Next Actions
-- Replace age with birth year or date-stable phrasing.
+- Replace age with birth year or date-stable phrasing in `components/guidance/GlobalRobot.tsx`.
 - Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
+- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md` to ensure they are accurately framed as past experiences if they have ended.
 - Refresh the status of "Present" / "ongoing" projects.
 
 5. Change Status
