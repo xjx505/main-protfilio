@@ -103,6 +103,46 @@ describe('Contact API Handler', () => {
     assert.strictEqual(mailOptionsSent.to, '60321021@udst.edu.qa');
   });
 
+  it('should escape HTML in the email body but not in the plain text part', async () => {
+    const req = {
+      method: 'POST',
+      body: { name: '<script>alert("name")</script>', message: '<script>alert("message")</script> & "test"' }
+    };
+    let statusCode;
+    let responseData;
+    const res = {
+      status: (code) => { statusCode = code; return { json: (data) => { responseData = data; } }; }
+    };
+
+    let mailOptionsSent;
+    mock.method(nodemailer, 'createTransport', () => ({
+      sendMail: async (options) => { mailOptionsSent = options; return { messageId: '123' }; }
+    }));
+
+    const originalEmailUser = process.env.EMAIL_USER;
+    const originalEmailPass = process.env.EMAIL_PASS;
+    process.env.EMAIL_USER = 'test@example.com';
+    process.env.EMAIL_PASS = 'testpass';
+
+    await handler(req, res);
+
+    process.env.EMAIL_USER = originalEmailUser;
+    process.env.EMAIL_PASS = originalEmailPass;
+
+    assert.strictEqual(statusCode, 200);
+    assert.ok(mailOptionsSent);
+
+    // text part should NOT be escaped
+    assert.strictEqual(mailOptionsSent.text, '<script>alert("message")</script> & "test"');
+
+    // subject should NOT be escaped
+    assert.strictEqual(mailOptionsSent.subject, 'New Suggestion from <script>alert("name")</script>');
+
+    // html part SHOULD be escaped
+    assert.match(mailOptionsSent.html, /&lt;script&gt;alert\(&quot;name&quot;\)&lt;\/script&gt;/);
+    assert.match(mailOptionsSent.html, /&lt;script&gt;alert\(&quot;message&quot;\)&lt;\/script&gt; &amp; &quot;test&quot;/);
+  });
+
   it('should return 500 if email sending fails', async () => {
     const req = {
       method: 'POST',
