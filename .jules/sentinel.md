@@ -1,0 +1,4 @@
+## 2024-05-24 - XSS Vulnerability in Contact Form Email Generation
+**Vulnerability:** The `/api/contact.js` endpoint directly embedded unsanitized user inputs (`name` and `message`) into an HTML email template. This created an HTML injection / Stored XSS vulnerability where a malicious user could execute arbitrary code within the recipient's email client.
+**Learning:** When sanitizing inputs for backend email composition (e.g., using `nodemailer`), apply HTML escaping functions exclusively to the `html` payload string. Do not apply HTML escaping to plain-text properties like `subject` or `text`, as this causes special characters to render as raw HTML entities (e.g., `&#039;`) in the recipient's email client. This is a common pattern to be aware of when dealing with dual-format output.
+**Prevention:** Always manually HTML escape strings (using a small utility function or a library) before interpolating user data into HTML templates on the backend.
