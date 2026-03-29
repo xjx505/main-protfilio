@@ -1,0 +1,4 @@
+## 2024-05-01 - HTML Injection in Contact Endpoint
+**Vulnerability:** The `/api/contact.js` endpoint accepted `name` and `message` strings directly from user input and embedded them into the `html` payload for Nodemailer without sanitization. This allows users to inject arbitrary HTML (and potentially scripts, if the recipient's email client executes them) into the email.
+**Learning:** Even internal tooling or routing mechanisms (like sending emails to oneself) need strict HTML sanitization on the backend when rendering input into HTML payloads. Relying on plain text representations while still providing an HTML body creates an XSS/injection vector.
+**Prevention:** Always apply an HTML escaping function (like escaping `<`, `>`, `&`, `"`, `'`) to user input before interpolating it into an HTML template, regardless of the consumer.
