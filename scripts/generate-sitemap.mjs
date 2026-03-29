@@ -3,14 +3,7 @@ import { writeFileSync } from "node:fs";
 const canonical = "https://abed.page";
 const urls = [
   { loc: `${canonical}/`, priority: "1.0", changefreq: "daily" },
-  { loc: `${canonical}/cv.html`, priority: "0.8", changefreq: "monthly" },
-  { loc: `${canonical}/#about`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#skills`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#journey`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#fabrication`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#impact`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#works`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#contact`, priority: "0.7", changefreq: "weekly" }
+  { loc: `${canonical}/cv.html`, priority: "0.8", changefreq: "monthly" }
 ];
 
 const today = new Date().toISOString().slice(0, 10);

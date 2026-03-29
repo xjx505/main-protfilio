@@ -1,0 +1,24 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- Live site metadata (`index.html`) contained an excessive and prohibited `<meta name="keywords">` tag, which is a spam signal.
+- The `alternateName` JSON-LD array contained unapproved or excessively bloated name variations.
+- The generated `sitemap.xml` (via `scripts/generate-sitemap.mjs`) contained fragment identifiers (URLs with `#`), which violates Google Search Console indexing guidelines.
+
+3. Today’s Decision
+Clean up spam signals by removing the meta keywords tag, restrict name variations in structured data strictly to the approved alias list, and remove fragment identifiers from the sitemap. This single cohesive task improves crawl/index clarity and strengthens entity SEO without risking spam penalties.
+
+4. Changes Made
+- `index.html`: Removed `<meta name="keywords">` and updated `alternateName` array to exactly match the approved variants.
+- `scripts/generate-sitemap.mjs`: Removed URLs with fragment identifiers.
+- `public/sitemap.xml`: Regenerated to reflect the script updates.
+
+5. Why This Was Worth Doing
+Removing meta keywords and fragment identifiers directly resolves crawl clarity issues and spam flags. Constraining aliases to the strictly approved list strengthens the association between the site and the owner’s true identity, satisfying entity SEO goals without unnatural keyword stuffing.
+
+6. Anti-Repetition Check
+I intentionally did not rewrite meta descriptions, edit visible homepage copy, or change title tags, as there was no evidence that these signals needed a refresh today.
+
+7. Next Best Opportunity
+Review the freshness of project dates (e.g., in `public/cv.html` and `public/LLMs.md`) and confirm if CMU-Q application wording needs updating based on owner input.
