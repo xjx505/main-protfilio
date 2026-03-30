@@ -1,6 +1,17 @@
 
 import nodemailer from 'nodemailer';
 
+// 🛡️ Sentinel: Escape HTML characters to prevent XSS/HTML Injection in emails
+export function escapeHTML(str) {
+  if (!str) return str;
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
@@ -24,17 +35,22 @@ export default async function handler(req, res) {
   });
 
   try {
+    const safeName = escapeHTML(name || 'Anonymous');
+    const safeMessage = escapeHTML(message);
+
     const info = await transporter.sendMail({
       from: `"Portfolio Bot" <${process.env.EMAIL_USER}>`,
       to: "60321021@udst.edu.qa", // The requested recipient
+      // 🛡️ Sentinel: Do not apply HTML escaping to plain-text properties (subject, text)
+      // to avoid raw HTML entities showing up in the user's client.
       subject: `New Suggestion from ${name || 'Anonymous'}`,
       text: message,
       html: `
         <div style="font-family: monospace; padding: 20px; background: #000; color: #fff;">
           <h2 style="color: #C59401;">INCOMING TRANSMISSION</h2>
-          <p><strong>SOURCE:</strong> ${name || 'Anonymous'}</p>
+          <p><strong>SOURCE:</strong> ${safeName}</p>
           <hr style="border: 1px solid #333;" />
-          <p style="white-space: pre-wrap;">${message}</p>
+          <p style="white-space: pre-wrap;">${safeMessage}</p>
           <hr style="border: 1px solid #333;" />
           <p style="font-size: 10px; color: #666;">Sent from abed.page</p>
         </div>
