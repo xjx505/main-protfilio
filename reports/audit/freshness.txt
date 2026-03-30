@@ -2,30 +2,36 @@
 Possible stale info detected. Review recommended.
 
 2. Top Findings
-- Item: Age (17.5 years old)
-  - Why it may be outdated: Age changes; stated as "17.5-year-old" which suggests a specific point in time and easily becomes stale.
-  - Confidence: High
-  - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
-- Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
+- Item: Education Timeline (UDST)
+  - Why it may be outdated: Listed as "Sep 2025 - Present" while current system date is Mar 2026. "Present" is technically valid but the timeline may need verification given the previous date discrepancies.
+  - Confidence: Low
+  - Evidence location(s): `public/LLMs.md`
+- Item: Robotics Instructor Internship Timeline
+  - Why it may be outdated: Listed as "09/2025 – 12/2025". This is fully in the past, confirming it was an internship, but may warrant shifting to a different section or updating project descriptions.
   - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
-- Item: School Application Status
-  - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
-  - Confidence: High
-  - Evidence location(s): `api/genai.js`, `services/gemini.ts`
+  - Evidence location(s): `public/cv.html`
+- Item: Science Research Group Timeline
+  - Why it may be outdated: Listed as "04/2024 – 05/2025". This is now fully in the past.
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`
+- Item: Project Status
+  - Why it may be outdated: "Social Robotics & Computer Vision" project listed as "2023 – Present". The project is now 3 years old; its active status might need refreshing.
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`
+- Item: Age References
+  - Why it may be outdated: Prior audit identified "17.5 years old" which has since been removed or changed. Need to verify if the age representation is completely date-stable.
+  - Confidence: Low
+  - Evidence location(s): `components/About.tsx`, `services/gemini.ts`
 
 3. Questions for Owner
-- Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
-- Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
-- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
+- Your CV lists "09/2025 – 12/2025" for a Robotics Instructor role and "04/2024 – 05/2025" for Science Research Group. Since these dates are now fully in the past, do you want to keep them as is, or update them?
+- The "Social Robotics & Computer Vision" project is listed as "2023 – Present". Is this project still ongoing, or should it be marked completed/paused?
+- Are the dates for UDST ("Sep 2025 - Present") correct and still representative of your current status?
 
 4. Recommended Non-Visual Next Actions
-- Replace age with birth year or date-stable phrasing.
-- Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
+- Verify and update the past dates in `public/cv.html` if necessary.
 - Refresh the status of "Present" / "ongoing" projects.
+- Ensure all age references are removed in favor of date-stable phrasing.
 
 5. Change Status
 Only internal non-deployed audit notes changed; no user-facing files changed.
