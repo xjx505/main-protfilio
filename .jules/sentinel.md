@@ -1,0 +1,4 @@
+## 2024-05-18 - [HIGH] Fix HTML injection in email composition
+**Vulnerability:** User input for name and message in the /api/contact form was directly interpolated into the HTML payload in nodemailer configuration without sanitization. This leads to HTML Injection or XSS when rendering the email in a client.
+**Learning:** Only the `html` field should have user input escaped to avoid XSS in the client. The `text` field should be left unescaped, otherwise the user sees raw HTML entities like `&#039;` when reading plain-text emails. Sanitization should be applied contextually based on the output medium format.
+**Prevention:** Apply a robust `escapeHtml` or similar encoding mechanism exclusively to dynamic content being injected into `html` properties or rendered strings. Ensure unit tests explicitly verify differences in payload structure formatting (`html` vs `text`).
