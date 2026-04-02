@@ -1,31 +1,38 @@
 1. Freshness Verdict
-Possible stale info detected. Review recommended.
+High-confidence outdated info detected. Owner input required before any edits.
 
 2. Top Findings
-- Item: Age (17.5 years old)
-  - Why it may be outdated: Age changes; stated as "17.5-year-old" which suggests a specific point in time and easily becomes stale.
+- Item: Education Timeline (Jassim Bin Hamad & UDST)
+  - Why it may be outdated: CV lists "Jassim Bin Hamad (Aug 2023 - June 2025)" and "UDST (Sep 2025 - Present)". It is currently April 2026, meaning graduation from high school should be past, and the first-term GPA ("pending first-term Jan 2026") should be available.
   - Confidence: High
-  - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
-- Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
-  - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
+  - Evidence location(s): `public/cv.html`, `constants.ts`, `public/LLMs.md`
+- Item: Internship Timeline (Qatar Foundation School)
+  - Why it may be outdated: CV lists Robotics Instructor internship from "09/2025 – 12/2025". As it is now 2026, this internship should be in the past.
+  - Confidence: High
+  - Evidence location(s): `public/cv.html`
 - Item: School Application Status
-  - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
+  - Why it may be outdated: "I am applying to CMU-Q". Application seasons from 2024/2025 have passed, so the status should be updated to admitted/rejected/attending instead of pending.
   - Confidence: High
   - Evidence location(s): `api/genai.js`, `services/gemini.ts`
+- Item: Projects Marked "Present"
+  - Why it may be outdated: "Social Robotics & Computer Vision" project is listed as "2023 – Present". It may need updating if completed or paused by 2026.
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`, `constants.ts`
+- Item: Age / Profile Facts
+  - Why it may be outdated: The previous audit (3 weeks ago) asked about age "17.5 years old" which changes and is easily stale, but it may have been removed as my search didn't clearly reveal it in the LLMs.md anymore, though it could still be present. (Wait, let me double check my grep results, "17.5" didn't return any file matches except the previous freshness report).
 
 3. Questions for Owner
-- Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
-- Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
-- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
+- It is now 2026. Your CV mentions "Jassim Bin Hamad (Aug 2023 - June 2025)" and "UDST (Sep 2025 - Present)" with "University GPA pending first-term (Jan 2026)". Can you provide your updated GPA and confirm your graduation from high school?
+- Your Robotics Instructor internship at Qatar Foundation School is listed as "09/2025 – 12/2025". Since that time has passed, is there any new information or accomplishments to add, or is it okay to just leave it as a past date?
+- Is your university application to CMU-Q still pending, or should the AI persona be updated with the result? (Asked 3 weeks ago, unresolved)
+- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")? (Asked 3 weeks ago, unresolved)
+- Have there been any new projects, awards, or roles since late 2025 that should be added to the portfolio?
 
 4. Recommended Non-Visual Next Actions
-- Replace age with birth year or date-stable phrasing.
 - Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
-- Refresh the status of "Present" / "ongoing" projects.
+- Refresh the status of "Present" / "ongoing" projects in `constants.ts` and `public/cv.html`.
+- Update the timeline items in `constants.ts` and `public/LLMs.md` to reflect completions in 2025.
+- Update CV text regarding the 2026 GPA.
 
 5. Change Status
 Only internal non-deployed audit notes changed; no user-facing files changed.
