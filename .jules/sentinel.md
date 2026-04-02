@@ -1,0 +1,4 @@
+## 2025-04-02 - [Fix HTML Injection in Contact API]
+**Vulnerability:** User input (`name` and `message`) in `api/contact.js` was directly interpolated into the `html` payload without escaping, allowing for potential HTML injection / Cross-Site Scripting (XSS) in the recipient's email client.
+**Learning:** Even internal admin-facing email templates require strict sanitization of all dynamic inputs, as malicious actors can submit crafted payloads via public contact forms. It's crucial to escape HTML entities only for the `html` payload and keep the `text` payload plain to avoid rendering escaped characters like `&#039;` in plain text emails.
+**Prevention:** Implement a server-side `escapeHTML` function to sanitize inputs explicitly before constructing the HTML string for `nodemailer`. Test with `security_validation_unit.test.js` to ensure isolation.
