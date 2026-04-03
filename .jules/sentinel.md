@@ -1,0 +1,4 @@
+## 2025-04-03 - [HTML Injection in Email Rendering]
+**Vulnerability:** HTML Injection/XSS in NodeMailer email templating. Unsanitized user inputs (`name` and `message`) were being directly interpolated into an HTML payload sent via email.
+**Learning:** Even though the portfolio app itself does not render these inputs, email clients process the interpolated HTML, exposing recipients (the site owner) to HTML injection or Cross-Site Scripting (XSS) within their email client context. When sanitizing inputs for NodeMailer, escaping must be applied *only* to the `html` property; applying it to plain text properties like `text` or `subject` causes raw HTML entities to appear in those fields.
+**Prevention:** Always sanitize/escape user input when dynamically generating HTML payloads for emails, and strictly isolate the escaping logic to the HTML structure itself.
