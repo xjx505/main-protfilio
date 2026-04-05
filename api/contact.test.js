@@ -103,6 +103,58 @@ describe('Contact API Handler', () => {
     assert.strictEqual(mailOptionsSent.to, '60321021@udst.edu.qa');
   });
 
+  it('should sanitize HTML inputs to prevent XSS in email clients', async () => {
+    const req = {
+      method: 'POST',
+      body: {
+        name: '<script>alert("name")</script>',
+        message: '<img src="x" onerror="alert(\'message\')">'
+      }
+    };
+    let statusCode;
+    const res = {
+      status: (code) => {
+        statusCode = code;
+        return { json: () => {} };
+      }
+    };
+
+    let mailOptionsSent;
+    mock.method(nodemailer, 'createTransport', () => {
+      return {
+        sendMail: async (options) => {
+          mailOptionsSent = options;
+          return { messageId: 'test-msg-id-123' };
+        }
+      };
+    });
+
+    const originalEmailUser = process.env.EMAIL_USER;
+    const originalEmailPass = process.env.EMAIL_PASS;
+    process.env.EMAIL_USER = 'test@example.com';
+    process.env.EMAIL_PASS = 'testpass';
+
+    await handler(req, res);
+
+    process.env.EMAIL_USER = originalEmailUser;
+    process.env.EMAIL_PASS = originalEmailPass;
+
+    assert.strictEqual(statusCode, 200);
+    assert.ok(mailOptionsSent);
+
+    // Check plain text and subject remain unescaped
+    assert.strictEqual(mailOptionsSent.text, '<img src="x" onerror="alert(\'message\')">');
+    assert.strictEqual(mailOptionsSent.subject, 'New Suggestion from <script>alert("name")</script>');
+
+    // Check HTML is escaped
+    assert.ok(mailOptionsSent.html.includes('&lt;script&gt;alert(&quot;name&quot;)&lt;/script&gt;'));
+    assert.ok(mailOptionsSent.html.includes('&lt;img src=&quot;x&quot; onerror=&quot;alert(&#39;message&#39;)&quot;&gt;'));
+
+    // Check that raw tags are not present in the HTML output
+    assert.strictEqual(mailOptionsSent.html.includes('<script>'), false);
+    assert.strictEqual(mailOptionsSent.html.includes('<img '), false);
+  });
+
   it('should return 500 if email sending fails', async () => {
     const req = {
       method: 'POST',

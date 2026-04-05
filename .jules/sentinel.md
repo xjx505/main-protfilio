@@ -1,0 +1,4 @@
+## 2026-04-05 - Fix XSS in Email Body Template
+**Vulnerability:** User inputs (`name` and `message`) were being directly interpolated into an HTML string for email delivery via `nodemailer` without sanitization. While this didn't pose a risk to the frontend itself, it posed an XSS risk to the recipient's email client if they view the email as HTML.
+**Learning:** Even though backend APIs might not render HTML directly to a browser, they can still introduce XSS vulnerabilities in other clients (like email clients) if they construct HTML payloads without proper escaping. HTML templates should always escape user input.
+**Prevention:** Always use an HTML sanitization or escaping function (e.g., `escapeHTML`) when embedding user data into an HTML email template. It's also important to ensure plain-text fields (`text`, `subject`) remain unescaped so entities aren't awkwardly rendered as text.
