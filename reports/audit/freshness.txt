@@ -1,31 +1,30 @@
 1. Freshness Verdict
-Possible stale info detected. Review recommended.
+High-confidence outdated info detected. Owner input required before any edits.
 
 2. Top Findings
-- Item: Age (17.5 years old)
-  - Why it may be outdated: Age changes; stated as "17.5-year-old" which suggests a specific point in time and easily becomes stale.
-  - Confidence: High
-  - Evidence location(s): `public/LLMs.md`, `api/genai.js`, `services/gemini.ts`
-- Item: Education Status and Timeline
-  - Why it may be outdated: CV lists "09/2025 – 12/2025" for a Robotics Instructor role at Qatar Foundation School, which might be in the future but looks like a past or current internship. Also lists "UDST (Sep 2025 - Present)". It's currently early/mid 2024 or 2025? (The prompt indicates this is a recurring task, and the existence of future dates or "Present" connected to future dates often indicates a typo or stale projection).
-  - Confidence: Medium
-  - Evidence location(s): `public/cv.html`, `public/LLMs.md`
-- Item: School Application Status
-  - Why it may be outdated: "I am applying to CMU-Q". Application seasons pass, and status usually updates to admitted/rejected/attending.
+- Item: CMU-Q Application Status
+  - Why it may be outdated: AI context states "I am applying to CMU-Q". This implies an ongoing process. Since we are in 2026, the application cycle has definitely concluded, and the persona should reflect the outcome (e.g., attending, rejected, graduated).
   - Confidence: High
   - Evidence location(s): `api/genai.js`, `services/gemini.ts`
+- Item: High School Graduation & University Timeline
+  - Why it may be outdated: `constants.ts`, `public/LLMs.md`, and `public/cv.html` list attending Jassim Bin Hamad "Aug 2023 - June 2025" and UDST "Sep 2025 - Present" (or Expected 2030 in CV). It is currently 2026. This means the high school period is no longer "upcoming" or "present" but past, and UDST is the current ongoing state. While "Present" is still technically valid for UDST if he is still there, checking if he is still attending is valid given the timeline drift.
+  - Confidence: Medium
+  - Evidence location(s): `constants.ts`, `public/LLMs.md`, `public/cv.html`
+- Item: Project Timelines ("Present" references)
+  - Why it may be outdated: `public/cv.html` lists "Social Robotics & Computer Vision" as "2023 – Present". After 3 years, it's possible the status has changed or milestones have been reached.
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`
 
 3. Questions for Owner
-- Are you still 17.5 years old, or should age references be removed entirely to avoid becoming stale?
-- Is your university application to CMU-Q still pending, or should the AI persona be updated with the result?
-- Your CV and LLM context list starting at UDST and a Qatar Foundation internship in "Sep 2025". Are these dates correct, or are they meant to be 2024?
-- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 – Present")?
+- Since it is now 2026, is your university application to CMU-Q still pending, or should the AI persona be updated with the result (e.g., accepted, rejected, attending UDST instead)?
+- Are you currently attending UDST as your primary university, and should "Jassim Bin Hamad" be officially marked as a past education phase?
+- Is the "Social Robotics & Computer Vision" project still ongoing as "2023 – Present", or should it be marked as completed/paused?
+- Is there any recent work, internship, or award from late 2025 or 2026 that should be added to the CV and portfolio?
 
 4. Recommended Non-Visual Next Actions
-- Replace age with birth year or date-stable phrasing.
 - Update the AI prompts (`api/genai.js`, `services/gemini.ts`) regarding the CMU-Q application status.
-- Verify and correct the 2025 dates in `public/cv.html` and `public/LLMs.md`.
-- Refresh the status of "Present" / "ongoing" projects.
+- Confirm and finalize the high school to university transition dates in `constants.ts` and `public/LLMs.md`.
+- Refresh the status of "Present" / "ongoing" projects in `public/cv.html`.
 
 5. Change Status
 Only internal non-deployed audit notes changed; no user-facing files changed.
