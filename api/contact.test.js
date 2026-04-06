@@ -103,6 +103,55 @@ describe('Contact API Handler', () => {
     assert.strictEqual(mailOptionsSent.to, '60321021@udst.edu.qa');
   });
 
+  it('should escape HTML in name and message for the HTML payload, but not subject or text', async () => {
+    const req = {
+      method: 'POST',
+      body: { name: '<script>alert("XSS")</script>', message: '<b>Hello</b>' }
+    };
+    let statusCode;
+    const res = {
+      status: (code) => {
+        statusCode = code;
+        return {
+          json: () => {}
+        };
+      }
+    };
+
+    let mailOptionsSent;
+    mock.method(nodemailer, 'createTransport', () => {
+      return {
+        sendMail: async (options) => {
+          mailOptionsSent = options;
+          return { messageId: 'test-msg-id-123' };
+        }
+      };
+    });
+
+    const originalEmailUser = process.env.EMAIL_USER;
+    const originalEmailPass = process.env.EMAIL_PASS;
+    process.env.EMAIL_USER = 'test@example.com';
+    process.env.EMAIL_PASS = 'testpass';
+
+    await handler(req, res);
+
+    process.env.EMAIL_USER = originalEmailUser;
+    process.env.EMAIL_PASS = originalEmailPass;
+
+    assert.strictEqual(statusCode, 200);
+    assert.ok(mailOptionsSent);
+
+    // Subject and text should not be escaped
+    assert.strictEqual(mailOptionsSent.subject, 'New Suggestion from <script>alert("XSS")</script>');
+    assert.strictEqual(mailOptionsSent.text, '<b>Hello</b>');
+
+    // HTML should be escaped
+    assert.ok(mailOptionsSent.html.includes('&lt;script&gt;alert(&quot;XSS&quot;)&lt;/script&gt;'));
+    assert.ok(mailOptionsSent.html.includes('&lt;b&gt;Hello&lt;/b&gt;'));
+    assert.ok(!mailOptionsSent.html.includes('<script>'));
+    assert.ok(!mailOptionsSent.html.includes('<b>'));
+  });
+
   it('should return 500 if email sending fails', async () => {
     const req = {
       method: 'POST',
