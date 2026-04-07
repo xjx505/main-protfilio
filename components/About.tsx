@@ -68,7 +68,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
             <Suckable>
               <RevealText delay={0.1}>
                 <p className="text-sm md:text-xl text-white font-display font-medium leading-relaxed">
-                  I’m Abedalraheem Alagha (عبد الرحيم), a 17.5-year-old Information Technology student at the University of Doha for Science and Technology.
+                  I’m Abedalraheem Alagha (عبد الرحيم), a young Information Technology student at the University of Doha for Science and Technology.
                 </p>
               </RevealText>
             </Suckable>
