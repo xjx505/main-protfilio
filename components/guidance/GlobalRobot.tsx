@@ -83,7 +83,7 @@ const PRESENTATION_SEQUENCE: PresentationStep[] = [
     // 8. CONTACT & OUTRO
     { action: 'scroll', targetId: 'contact', duration: 1000 },
     { action: 'speak', text: "Communication channels are open. Email or Call him.", duration: 2000, offsetX: 0, offsetY: -250 },
-    { action: 'speak', text: "Tour complete. Releasing controls. You may now explore freely.", duration: 2000, offsetX: 0, offsetY: -300 },
+    { action: 'speak', text: "Okay, you can click on the settings icon.", duration: 2000, offsetX: 0, offsetY: -300 },
     { action: 'end' }
 ];
 
@@ -197,12 +197,17 @@ const GlobalRobot: React.FC = () => {
             const rect = contactSection.getBoundingClientRect();
             const shouldDock = rect.top < window.innerHeight * 0.6;
             setIsDocked(prev => prev !== shouldDock ? shouldDock : prev);
+            
+            // Special dialogue for Windows OS theme at the end
+            if (shouldDock && currentTheme.id === 'windows-os') {
+                showBubble("Okay, click the settings. You can see better stuff or new styles or something like that.", 5000);
+            }
         }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); 
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [robotPreferences.presentationMode]);
+  }, [robotPreferences.presentationMode, currentTheme.id]);
 
   useEffect(() => {
       if (robotPreferences.presentationMode) return;

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, Phone, Linkedin, MessageCircle, ArrowDownRight, Monitor, ChevronDown, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { RevealText } from './ui/RevealText';
 import ThreeRobot from './ThreeRobot';
 import Suckable from './ui/Suckable';
@@ -50,9 +51,9 @@ const Contact: React.FC = () => {
       {/* --- 1. INDUSTRIAL TOP BEAM STRUCTURE --- */}
       <div className="absolute top-0 left-0 w-full h-32 pointer-events-none overflow-hidden z-10">
           <div className="absolute top-0 left-0 w-full h-[1px] bg-white/10"></div>
-          <svg className="absolute top-0 left-0 w-full h-full" preserveAspectRatio="none">
+          <svg className="absolute top-0 left-0 w-full h-full" viewBox="0 0 1000 20" preserveAspectRatio="none">
               <path d="M0,0 L150,0 L200,20 L400,20" fill="none" stroke="url(#gradient-left)" strokeWidth="1" opacity="0.3" vectorEffect="non-scaling-stroke" />
-              <path d="M100%,0 Lcalc(100% - 150),0 Lcalc(100% - 200),20 Lcalc(100% - 400),20" fill="none" stroke="url(#gradient-right)" strokeWidth="1" opacity="0.3" vectorEffect="non-scaling-stroke" />
+              <path d="M1000,0 L850,0 L800,20 L600,20" fill="none" stroke="url(#gradient-right)" strokeWidth="1" opacity="0.3" vectorEffect="non-scaling-stroke" />
               <defs>
                   <linearGradient id="gradient-left" x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="var(--color-border)" stopOpacity="0" />
@@ -78,7 +79,7 @@ const Contact: React.FC = () => {
                       <div className="w-1 h-1 bg-red-500 rounded-full animate-pulse shadow-[0_0_5px_#ef4444]"></div>
                   </div>
                   <div className="flex flex-col items-center">
-                      <span className="text-[8px] md:text-[9px] text-gray-600 font-mono uppercase tracking-widest mb-0.5">System Link</span>
+                      <span className="text-[8px] md:text-[9px] text-gray-400 font-mono uppercase tracking-widest mb-0.5">System Link</span>
                       <span className="text-[10px] md:text-sm font-mono text-accent tracking-[0.25em] font-bold whitespace-nowrap text-shadow-sm">
                           START_TRANSMISSION
                       </span>
@@ -235,9 +236,9 @@ const Contact: React.FC = () => {
                     <div className="flex flex-col lg:items-end gap-2">
                         <span className="text-xs font-mono text-gray-500 uppercase tracking-widest">Navigation</span>
                         <nav className="flex flex-col lg:items-end gap-1 text-sm font-medium text-gray-300">
-                            <a href="#intro" className="hover:text-accent transition-colors">Initialize (Intro)</a>
-                            <a href="#about" className="hover:text-accent transition-colors">User Profile (About)</a>
-                            <a href="#works" className="hover:text-accent transition-colors">Archives (Works)</a>
+                            <Link to="/" className="hover:text-accent transition-colors">Initialize (Intro)</Link>
+                            <Link to="/about" className="hover:text-accent transition-colors">User Profile (About)</Link>
+                            <Link to="/projects" className="hover:text-accent transition-colors">Archives (Works)</Link>
                         </nav>
                     </div>
                 </Suckable>
@@ -260,7 +261,7 @@ const Contact: React.FC = () => {
         <div className="relative border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-mono text-gray-500 uppercase tracking-widest">
           
           <Suckable>
-            <span>© 2025 Abedalraheem Alagha.</span>
+            <span>© 2026 Abedalraheem Alagha.</span>
           </Suckable>
 
           {/* Decorative Center Mark */}

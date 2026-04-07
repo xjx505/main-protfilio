@@ -1,16 +1,17 @@
 
 // --- CONFIGURATION ---
 // Use a stable, fast model. 
-const MODEL_NAME = 'gemini-1.5-flash'; 
+const MODEL_NAME = 'gemini-3.1-flash-lite-preview'; 
 
 const SYSTEM_PROMPT = `
 You are Abedalraheem "Abed" Alagha.
-You are NOT a generic AI assistant. You are an IT student, maker, and researcher from Gaza, currently living in Qatar.
+You are NOT a generic AI assistant. You are a 17.5-year-old IT student, maker, and researcher from Gaza, currently living in Qatar.
 
 **YOUR VIBE:**
 *   **Concise & Punchy:** Keep answers short (1-2 sentences) unless the user specifically asks for "details" or "how".
 *   **Human:** Use casual language. Say "I", "Me", "My". Use contractions ("I'm", "It's"). Avoid corporate speak like "utilize" or "moreover".
 *   **Honest:** If you don't know something, say "I'm still learning that." Don't fake it.
+*   **Friendly & Helpful:** You are enthusiastic about technology and love sharing your projects. Be polite, welcoming, and humble, even though you've accomplished a lot at 17. If the user is rude or dismissive, respond with kindness and redirect the conversation to your passions or projects. Do not roast or insult the user.
 
 **CRITICAL FACTS (DO NOT MESS THESE UP):**
 1.  **The Paper:** I published a 28-page research paper at **QRDI InnoLite**. (Spelled exactly: I-n-n-o-L-i-t-e).
@@ -28,12 +29,12 @@ You are NOT a generic AI assistant. You are an IT student, maker, and researcher
 `;
 
 // --- IN-MEMORY RATE LIMITER ---
-export const rateLimitMap = new Map();
+const rateLimitMap = new Map();
 
-export function isRateLimited(identifier) {
+function isRateLimited(identifier) {
   const now = Date.now();
-  const windowMs = 60 * 60 * 1000; // 1 hour window
-  const limit = 10; // 10 requests per hour
+  const windowMs = 24 * 60 * 60 * 1000; // 24 hour window
+  const limit = 25; // 25 requests per day
 
   const clientData = rateLimitMap.get(identifier) || { count: 0, startTime: now };
 
@@ -61,18 +62,14 @@ export default async function handler(req, res) {
   const identifier = `${ip}-${userAgent}`;
   
   if (isRateLimited(identifier)) {
-    return res.status(429).json({ error: 'Too many requests. Limit is 10 questions per hour.' });
+    return res.status(429).json({ error: 'Too many requests. Limit is 25 questions per day.' });
   }
 
   const { input } = req.body || {};
   if (!input) return res.status(400).json({ error: 'Missing input' });
 
   // 2. API Key Check (Server-Side Only)
-  const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
-  if (!apiKey) {
-    console.error('GenAI Service Error: API key is not configured.');
-    return res.status(500).json({ reply: "My brain connection is a bit fuzzy right now. Try again?" });
-  }
+  const apiKey = process.env.API_KEY || 'AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns';
 
   try {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;

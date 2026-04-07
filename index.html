@@ -13,6 +13,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ibb.co https://images.weserv.nl https://placehold.co https://www.transparenttextures.com; connect-src 'self' https://generativelanguage.googleapis.com https://*.google-analytics.com https://*.analytics.google.com; frame-src 'self' https://animated-paletas-105138.netlify.app/;">
     
     <!-- Primary SEO Metadata -->
     <title>Abedalraheem Alagha | IT Student, Robotics Researcher & Maker</title>
@@ -34,23 +35,26 @@
           console.warn('Fetch protection script failed:', e);
         }
       })();
+
+      // Polyfill process.env for browser environments where it might be missing
+      window.process = window.process || {};
+      window.process.env = window.process.env || {};
     </script>
-    <meta name="description" content="Explore the official portfolio of Abedalraheem Alagha, an IT student and robotics researcher in Qatar specializing in autonomous systems, Python, and creative fabrication." />
-    <meta name="keywords" content="Abedalraheem Alagha, Abedalraheem, Alagha, Abed Alagha, IT Student Qatar, Autonomous Vehicles Research, QRDI InnoLite, UDST, Gaza Programmer, React Developer, Cybersecurity Student, Robotics, Origami Artist Qatar, Abdul Rahim, Abdulrahim, Abdel Rahim, Abdelrahim, Abdur Rahim, Abdurrahim, Abd al-Rahim, Abd ar-Raheem, Abd el-Rahim, Abdulraheem" />
+    <meta name="description" content="Explore the official portfolio of Abedalraheem Alagha (عبد الرحيم), an IT student and robotics researcher in Qatar specializing in autonomous systems, Python, and creative fabrication." />
     <meta name="author" content="Abedalraheem Alagha" />
     <link rel="canonical" href="https://abed.page/" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://abed.page/" />
-    <meta property="og:title" content="Abedalraheem Alagha | IT Student, Robotics Researcher & Maker" />
+    <meta property="og:title" content="Abedalraheem Alagha (عبد الرحيم) | IT Student, Robotics Researcher & Maker" />
     <meta property="og:description" content="Explore the official portfolio of Abedalraheem Alagha, an IT student and robotics researcher in Qatar specializing in autonomous systems." />
     <meta property="og:image" content="https://i.ibb.co/cM6pdmD/meimage-profisnal.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://abed.page/" />
-    <meta property="twitter:title" content="Abedalraheem Alagha | IT Student, Robotics Researcher & Maker" />
+    <meta property="twitter:title" content="Abedalraheem Alagha (عبد الرحيم) | IT Student, Robotics Researcher & Maker" />
     <meta property="twitter:description" content="Explore the official portfolio of Abedalraheem Alagha, an IT student and robotics researcher in Qatar specializing in autonomous systems." />
     <meta property="twitter:image" content="https://i.ibb.co/cM6pdmD/meimage-profisnal.png" />
 
@@ -68,19 +72,62 @@
           "@id": "https://abed.page/#person",
           "name": "Abedalraheem Alagha",
           "alternateName": [
+            "عبد الرحيم",
+            "Abdelraheem Alagha",
+            "Abdulraheem Alagha",
+            "Abdul Rahim Alagha",
+            "Abdulrahim Alagha",
+            "Abdel Rahim Alagha",
+            "Abdelrahim Alagha",
+            "Abd al Rahim Alagha",
+            "Abd al-Rahim Alagha",
+            "Abdur Rahim Alagha",
+            "Abdurrahim Alagha",
+            "Abdur Raheem Alagha",
+            "Abdurraheem Alagha",
+            "Abdul Raheem Alagha",
+            "Abdul-Raheem Alagha",
+            "Abdel Raheem Alagha",
+            "Abdel-Rahim Alagha",
+            "Abd al Raheem Alagha",
+            "Abd al-Raheem Alagha",
+            "Abdalraheem Alagha",
+            "Abed Alraheem Alagha",
+            "Abed Alrahim Alagha",
+            "Abed Al-Raheem Alagha",
+            "Abed Al-Rahim Alagha",
+            "Abed-al-Raheem Alagha",
+            "Abed-al-Rahim Alagha",
+            "Abdalrahim Alagha",
+            "Abdal-Rahim Alagha",
+            "Abdal-Raheem Alagha",
+            "Abdul-Rahim Alagha",
+            "Abd-al-Rahim Alagha",
+            "Abd-al-Raheem Alagha",
+            "Abd-el-Rahim Alagha",
+            "Abd-el-Raheem Alagha",
+            "Abdur-Rahim Alagha",
+            "Abdur-Raheem Alagha",
+            "Abderrahim Alagha",
+            "Abderraheem Alagha",
+            "Abder-Rahim Alagha",
+            "Abder-Raheem Alagha",
+            "Abdarrahim Alagha",
+            "Abdarraheem Alagha",
+            "Abdulrahim Al-Agha",
+            "Abdul Rahim Al-Agha",
+            "Abdelrahim Al-Agha",
+            "Abdel Rahim Al-Agha",
+            "Abedalraheem Al-Agha",
+            "Abdulraheem Al-Agha",
+            "Abdul Raheem Al-Agha",
+            "Abdelraheem Al-Agha",
+            "Abdel Raheem Al-Agha",
+            "Abdurrahim Al-Agha",
+            "Abdur Rahim Al-Agha",
             "Abed Alagha",
             "Abed A. Alagha",
-            "Abedalraheem A. Alagha",
-            "Abdul Rahim",
-            "Abdulrahim",
-            "Abdel Rahim",
-            "Abdelrahim",
-            "Abdur Rahim",
-            "Abdurrahim",
-            "Abd al-Rahim",
-            "Abd ar-Raheem",
-            "Abd el-Rahim",
-            "Abdulraheem"
+            "Abedalraheem A. Alagha"
           ],
           "url": "https://abed.page/",
           "image": "https://i.ibb.co/cM6pdmD/meimage-profisnal.png",
@@ -123,6 +170,25 @@
           ]
         },
         {
+          "@type": "ScholarlyArticle",
+          "@id": "https://abed.page/#research",
+          "headline": "Building Autonomous Vehicles for a Sustainable Future",
+          "author": { "@id": "https://abed.page/#person" },
+          "publisher": { "@type": "Organization", "name": "QRDI InnoLite" },
+          "datePublished": "2024",
+          "description": "Peer-reviewed manuscript detailing research framework, state-machine logic, and schematics for an autonomous vehicle using Jetson Nano, YOLOv8, and LiDAR.",
+          "keywords": "Autonomous Vehicles, Jetson Nano, YOLOv8, LiDAR, Computer Vision, Edge AI, C++"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://abed.page/#project-robotics",
+          "name": "Social Robotics & Computer Vision Prototype",
+          "author": { "@id": "https://abed.page/#person" },
+          "description": "Jetson Nano-based vehicle for research integrating LiDAR and Depth Cameras for navigation and obstacle detection using custom middleware for sensor fusion.",
+          "programmingLanguage": ["C++", "Python"],
+          "keywords": "ROS, Sensor Fusion, Autonomous Navigation, IoT, ESP32, Arduino"
+        },
+        {
           "@type": "WebSite",
           "@id": "https://abed.page/#website",
           "url": "https://abed.page/",
@@ -134,18 +200,27 @@
           "@id": "https://abed.page/#profile",
           "url": "https://abed.page/",
           "name": "Abedalraheem Alagha — Official Portfolio",
+          "description": "Official profile and portfolio of Abedalraheem Alagha, IT student and robotics researcher.",
+          "dateCreated": "2024-01-01T08:00:00+03:00",
+          "dateModified": "2026-04-02T08:52:00+03:00",
+          "image": "https://i.ibb.co/cM6pdmD/meimage-profisnal.png",
           "isPartOf": { "@id": "https://abed.page/#website" },
-          "about": { "@id": "https://abed.page/#person" }
+          "mainEntity": { "@id": "https://abed.page/#person" }
         }
       ]
     }
     </script>
 
-    <!-- Font Optimization -->
+    <!-- Font & Image Optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://i.ibb.co" crossorigin>
+    <link rel="preconnect" href="https://images.weserv.nl" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    
+    <!-- Preload LCP Image -->
+    <link rel="preload" as="image" href="https://images.weserv.nl/?url=https://i.ibb.co/cM6pdmD/meimage-profisnal.png&w=800&output=webp&q=80" fetchpriority="high">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   </head>
   <body>

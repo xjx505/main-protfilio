@@ -72,12 +72,12 @@ const Chatbot: React.FC = () => {
 
       <AnimatePresence>
         {isOpen && (
-          <Suckable className="fixed bottom-24 right-6 z-[70]">
+          <Suckable className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-[70]">
             <motion.div
               initial={{ opacity: 0, y: 100, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 100, scale: 0.9 }}
-              className="w-[90vw] md:w-[400px] h-[500px] max-h-[80vh] bg-card border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl"
+              className="w-[95vw] md:w-[400px] h-[70dvh] md:h-[500px] max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-1rem)] bg-card border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl"
               role="dialog"
               aria-label="Chatbot Interface"
             >

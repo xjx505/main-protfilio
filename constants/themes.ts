@@ -112,5 +112,19 @@ export const THEMES: Theme[] = [
       textMuted: '#333333',
       border: '#ffffff',
     },
+  },
+  {
+    id: '3d-immersive',
+    name: '3D Immersive Skin',
+    type: 'dark',
+    colors: {
+      accent: '#C59401',
+      accentDim: '#5c4500',
+      bg: '#000000',
+      card: '#0a0a0a',
+      textMain: '#ffffff',
+      textMuted: '#9ca3af',
+      border: '#262626',
+    },
   }
 ];

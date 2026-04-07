@@ -121,7 +121,7 @@ const IdentityPanel: React.FC = () => {
             className="md:border-l border-white/5 md:pl-6 flex flex-col justify-center gap-1.5 h-full opacity-70 pt-4 md:pt-0 border-t md:border-t-0"
             data-guidance-target="geo-coords"
           >
-              <div className="text-[9px] uppercase text-gray-600 mb-0.5">Geo-Coordinates</div>
+              <div className="text-[9px] uppercase text-gray-400 mb-0.5">Geo-Coordinates</div>
               <div className="font-mono text-[10px] text-accent/80 tracking-tighter leading-tight">
                   <div>ORIGIN: 31.34° N, 34.30° E</div>
                   <div>CURRENT: 25.35° N, 51.49° E</div>
@@ -159,7 +159,7 @@ const IdentityPanel: React.FC = () => {
             data-guidance-target="sys-energy"
           >
               <div className="flex justify-between items-end mb-1">
-                  <span className="text-[9px] uppercase text-gray-600 flex items-center gap-1">
+                  <span className="text-[9px] uppercase text-gray-400 flex items-center gap-1">
                       <Zap size={10} /> ENERGY
                   </span>
                   <span className="text-[9px] text-red-500 font-bold animate-pulse">
@@ -210,7 +210,7 @@ const IdentityPanel: React.FC = () => {
 };
 
 const ProtocolBadge: React.FC<{ label: string; active?: boolean }> = ({ label, active }) => (
-    <div className={`flex items-center gap-2 text-[10px] font-bold tracking-widest ${active ? 'text-gray-400' : 'text-gray-700'}`}>
+    <div className={`flex items-center gap-2 text-[10px] font-bold tracking-widest ${active ? 'text-gray-300' : 'text-gray-500'}`}>
         <div className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-accent shadow-[0_0_5px_currentColor]' : 'bg-gray-800'}`}></div>
         {label}
     </div>

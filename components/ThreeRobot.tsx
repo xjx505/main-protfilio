@@ -763,6 +763,7 @@ const ThreeRobot = forwardRef<ThreeRobotHandle, ThreeRobotProps>(({ expression =
     <div 
       ref={containerRef} 
       className="w-full h-full touch-none"
+      role="img"
       aria-label="3D Interactive Robot Avatar"
       onClick={handleRobotClick as any}
     />

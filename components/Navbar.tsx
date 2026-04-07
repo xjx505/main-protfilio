@@ -1,7 +1,8 @@
 
 import React, { useState } from 'react';
-import { Settings } from 'lucide-react';
+import { Menu, X, Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Suckable from './ui/Suckable';
 import { useEasterEgg } from '../contexts/EasterEggContext';
 import SettingsModal from './SettingsModal';
@@ -10,27 +11,25 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { unlockAchievement } = useEasterEgg();
+  const location = useLocation();
+  const navigate = useNavigate();
   
   // Easter Egg: Gravity Fall
   const [isFalling, setIsFalling] = useState(false);
 
   const navLinks = [
-    { name: 'Intro', href: '#intro' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skill-tree' },
-    { name: 'Journey', href: '#journey' },
-    { name: 'Works', href: '#works' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Intro', href: '/' },
+    { name: 'About', href: '/about' },
+    { name: 'Skills', href: '/about' },
+    { name: 'Journey', href: '/achievements' },
+    { name: 'Works', href: '/projects' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsOpen(false);
-    }
+    // We let react-router handle the navigation natively via the Link component.
+    // We just need to close the mobile menu.
+    setIsOpen(false);
   };
 
   const handleLogoClick = (e: React.MouseEvent) => {
@@ -41,7 +40,7 @@ const Navbar: React.FC = () => {
           unlockAchievement('Gravity Fail');
           setTimeout(() => setIsFalling(false), 3000); // Reset after 3s
       } else {
-          handleNavClick(e as any, '#intro');
+          setIsOpen(false);
       }
   };
 
@@ -54,19 +53,20 @@ const Navbar: React.FC = () => {
             
             {/* LOGO PILL */}
             <Suckable>
-                <motion.a 
-                href="#intro" 
+                <motion.div 
                 onClick={handleLogoClick}
                 aria-label="Back to top"
-                className="flex items-center justify-center w-[50px] h-[50px] bg-card rounded-full border border-white/10 overflow-hidden relative group shadow-xl"
+                className="flex items-center justify-center w-[50px] h-[50px] bg-card rounded-full border border-white/10 overflow-hidden relative group shadow-xl cursor-pointer"
                 animate={isFalling ? { y: 1000, rotate: 180, opacity: 0 } : { y: 0, rotate: 0, opacity: 1 }}
                 transition={isFalling ? { duration: 1, ease: "easeIn" } : { duration: 0.5 }}
                 >
-                <span className="relative z-10 font-display font-bold text-white text-xs tracking-tighter group-hover:rotate-[360deg] transition-transform duration-500 block">
-                    ABED.
-                </span>
-                <span className="absolute inset-0 border-2 border-accent rounded-full scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300"></span>
-                </motion.a>
+                <Link to="/" className="w-full h-full flex items-center justify-center">
+                  <span className="relative z-10 font-display font-bold text-white text-xs tracking-tighter group-hover:rotate-[360deg] transition-transform duration-500 block">
+                      ABED.
+                  </span>
+                  <span className="absolute inset-0 border-2 border-accent rounded-full scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300"></span>
+                </Link>
+                </motion.div>
             </Suckable>
 
             {/* DESKTOP NAV - NOW LEFT ALIGNED NEXT TO LOGO */}
@@ -75,8 +75,8 @@ const Navbar: React.FC = () => {
                     {navLinks.map((link) => (
                     <li key={link.name} className="h-full">
                         <Suckable className="h-full">
-                        <a
-                            href={link.href}
+                        <Link
+                            to={link.href}
                             onClick={(e) => handleNavClick(e, link.href)}
                             aria-label={`Navigate to ${link.name}`}
                             className="relative block h-full px-5 flex items-center justify-center rounded-full overflow-hidden group cursor-pointer"
@@ -93,7 +93,7 @@ const Navbar: React.FC = () => {
                                     {link.name}
                                 </span>
                             </div>
-                        </a>
+                        </Link>
                         </Suckable>
                     </li>
                     ))}
@@ -146,17 +146,20 @@ const Navbar: React.FC = () => {
           >
             <nav className="flex flex-col gap-1">
               {navLinks.map((link, i) => (
-                <motion.a
+                <motion.div
                   key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="block px-6 py-4 rounded-2xl text-white font-display font-bold text-lg hover:bg-white hover:text-black transition-colors uppercase tracking-wider"
                 >
-                  {link.name}
-                </motion.a>
+                  <Link
+                    to={link.href}
+                    onClick={(e) => handleNavClick(e as any, link.href)}
+                    className="block px-6 py-4 rounded-2xl text-white font-display font-bold text-lg hover:bg-white hover:text-black transition-colors uppercase tracking-wider"
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
               ))}
             </nav>
           </motion.div>

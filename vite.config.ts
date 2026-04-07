@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  console.log('BUILD_TIME_GEMINI_API_KEY:', process.env.GEMINI_API_KEY);
   return {
     root: '.',
     server: {
@@ -27,8 +28,7 @@ export default defineConfig(({ mode }) => {
       minify: 'esbuild',
     },
     define: {
-      'process.env.API_KEY': JSON.stringify(env.API_KEY),
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+      'process.env.GEMINI_API_KEY': JSON.stringify(process.env.GEMINI_API_KEY || '')
     }
   };
 });

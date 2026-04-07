@@ -23,7 +23,7 @@ const Impact: React.FC = () => {
       id: 'imp-research',
       title: 'Research Core',
       icon: <BookOpen className="text-accent" size={32} />,
-      subtitle: "QRDI InnoLite",
+      subtitle: "QRDI InnoLight",
       description: "Published 28-Page Paper. Pivoted from LiDAR to Vision. Innovation over Grades.",
       tags: ["Autonomous Systems", "Jetson Nano", "Published"],
       status: "PUBLISHED"

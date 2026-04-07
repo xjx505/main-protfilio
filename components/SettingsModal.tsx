@@ -113,8 +113,11 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
                       `}>
                         {theme.name}
                       </span>
+                      {theme.id === '3d-immersive' && (
+                        <div className="absolute bottom-1 right-1 px-1 bg-accent text-dark text-[7px] font-black rounded-sm shadow-sm z-20">3D</div>
+                      )}
                       {currentTheme.id === theme.id && (
-                        <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-white rounded-full shadow-lg" />
+                        <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-white rounded-full shadow-lg z-20" />
                       )}
                     </button>
                   ))}

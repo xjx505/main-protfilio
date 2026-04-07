@@ -20,10 +20,10 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
   const { currentTheme } = useTheme();
   
   // Specific Image for Pink Theme (Hello Kitty style)
-  const pinkImg = "https://i.ibb.co/PGnBZmJ9/Gemini-Generated-Image-o6eiwco6eiwco6ei.png";
+  const pinkImg = "https://images.weserv.nl/?url=https://i.ibb.co/PGnBZmJ9/Gemini-Generated-Image-o6eiwco6eiwco6ei.png&w=800&output=webp&q=80";
   
   // Original Professional Image for ALL other themes
-  const standardImg = "https://i.ibb.co/cM6pdmD/meimage-profisnal.png";
+  const standardImg = "https://images.weserv.nl/?url=https://i.ibb.co/cM6pdmD/meimage-profisnal.png&w=800&output=webp&q=80";
 
   const [imgSrc, setImgSrc] = useState(standardImg);
   const [clickCount, setClickCount] = useState(0);
@@ -38,7 +38,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
   const handleImageClick = () => {
     setClickCount(prev => prev + 1);
     if (clickCount >= 4) {
-      triggerGlitch();
+      // triggerGlitch(); // Removed to make site less glitchy
       unlockAchievement('Glitch in the Matrix');
       setClickCount(0);
     }
@@ -68,7 +68,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
             <Suckable>
               <RevealText delay={0.1}>
                 <p className="text-sm md:text-xl text-white font-display font-medium leading-relaxed">
-                  I’m Abedalraheem Alagha, an Information Technology student at the University of Doha for Science and Technology.
+                  I’m Abedalraheem Alagha (عبد الرحيم), a 17.5-year-old Information Technology student at the University of Doha for Science and Technology.
                 </p>
               </RevealText>
             </Suckable>
@@ -105,6 +105,9 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
                         </p>
                     </RevealText>
                     </Suckable>
+                    <div className="sr-only">
+                        Note: My name is natively written in Arabic as عبد الرحيم, and depending on the platform, you might also see it transliterated as Abdelraheem, Abdul Rahim, Abdulraheem, Abdur Rahim, Abed Alraheem, Abderrahim, and many other variations of Alagha.
+                    </div>
                 </>
             )}
 
@@ -135,7 +138,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
                             <span className="font-display font-black text-sm md:text-lg tracking-widest text-white group-hover:text-black transition-colors uppercase leading-none whitespace-nowrap">
                                 DOWNLOAD CV
                             </span>
-                            <span className="font-mono text-[8px] md:text-[9px] font-bold text-gray-400 group-hover:text-black/70 transition-colors tracking-[0.2em] mt-1 flex items-center gap-2">
+                            <span className="font-mono text-[8px] md:text-[9px] font-bold text-gray-400 group-hover:opacity-70 transition-opacity tracking-[0.2em] mt-1 flex items-center gap-2">
                                 HOSTED_ON_CLOUD <ArrowDown size={10} className="animate-bounce" />
                             </span>
                         </div>

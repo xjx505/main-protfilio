@@ -81,8 +81,6 @@ const InteractiveGrid: React.FC<InteractiveGridProps> = ({ className = "" }) => 
 
       // 1. Draw Static Grid (Visible everywhere)
       ctx.beginPath();
-      // Use a visible gray that works on both dark and light modes
-      // Or pull from theme if needed, but hardcoded low-opacity gray is usually safe for grids
       ctx.strokeStyle = 'rgba(100, 100, 100, 0.15)'; 
       ctx.lineWidth = 1;
 
@@ -151,7 +149,7 @@ const InteractiveGrid: React.FC<InteractiveGridProps> = ({ className = "" }) => 
   }, [isVisible]);
 
   return (
-    <div className={`absolute inset-0 pointer-events-none ${className}`}>
+    <div className={`absolute inset-0 pointer-events-none ${className} [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]`}>
       <canvas ref={canvasRef} className="w-full h-full" />
     </div>
   );

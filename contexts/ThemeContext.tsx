@@ -65,6 +65,12 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       document.body.classList.remove('theme-windows');
     }
 
+    if (currentTheme.id === '3d-immersive') {
+      document.body.classList.add('theme-3d');
+    } else {
+      document.body.classList.remove('theme-3d');
+    }
+
   }, [currentTheme]);
 
   return (

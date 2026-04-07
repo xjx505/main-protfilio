@@ -1,0 +1,43 @@
+# Abedalraheem Alagha (عبد الرحيم) - Portfolio
+
+Abedalraheem Alagha is a full-time student, developer, and researcher based in Doha, Qatar, studying at the University of Doha for Science and Technology (UDST).
+
+## About
+Abedalraheem specializes in Robotics, Computer Vision, and Web Development. He has experience with Jetson Nano, YOLOv8, ROS, LiDAR, ESP32, React, Python, and C++. He has worked with the Qatar Foundation and led the School Science Research Team.
+
+## Projects
+- Self-Driving Car Prototype: Autonomous vehicle research using LiDAR and Computer Vision.
+- Social Robotics: Interactive robots built from e-waste.
+- Web Development: Modern, high-performance web applications using React and Tailwind CSS.
+
+## Contact
+- Email: 60321021@udst.edu.qa
+- LinkedIn: https://www.linkedin.com/in/abed505
+- WhatsApp: https://wa.me/97466637880
+
+## Name Variations
+Abedalraheem Alagha is also known as:
+- Arabic: عبد الرحيم
+- Abed Alraheem Alagha
+- Abed Al Raheem Alagha
+- Abdul Raheem Alagha
+- Abdulraheem Alagha
+- Abed Al-Raheem Alagha
+- Abdul-Raheem Alagha
+- Abed Alrahim Alagha
+- Abdul Rahim Alagha
+- Abedalrahim Alagha
+- Abdulrahim Alagha
+- Abed Al-Rahim Alagha
+- Abdul-Rahim Alagha
+- Abed Al-Agha
+- Abdul Agha
+- Abed Alagha
+- Abedalraheem Al-Agha
+- Abdulraheem Al-Agha
+- Abed Al Raheem Al Agha
+- Abdul Raheem Al Agha
+- Abed Alrahim Al-Agha
+- Abdulrahim Al-Agha
+- Abed Al Rahim Al Agha
+- Abdul Rahim Al Agha

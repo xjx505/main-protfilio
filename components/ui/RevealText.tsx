@@ -14,7 +14,7 @@ export const RevealText: React.FC<RevealTextProps> = ({ children, delay = 0, cla
         initial={{ y: "100%" }}
         whileInView={{ y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1], delay }}
+        transition={{ duration: 0.8, ease: "easeOut", delay }}
       >
         {children}
       </motion.div>

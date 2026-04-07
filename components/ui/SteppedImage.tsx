@@ -21,8 +21,22 @@ export const SteppedImage: React.FC<SteppedImageProps> = ({
     // Check for valid remote URL
     if (!url || typeof url !== 'string' || url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('/')) return url;
     
+    // If it's already a weserv URL, extract the original URL
+    let originalUrl = url;
+    if (url.includes('images.weserv.nl')) {
+      try {
+        const urlObj = new URL(url);
+        const urlParam = urlObj.searchParams.get('url');
+        if (urlParam) {
+          originalUrl = urlParam.startsWith('http') ? urlParam : `https://${urlParam}`;
+        }
+      } catch (e) {
+        // Ignore parsing errors
+      }
+    }
+
     // Remove protocol for weserv cleanliness
-    const clean = url.replace(/^https?:\/\//, '');
+    const clean = originalUrl.replace(/^https?:\/\//, '');
     return `https://images.weserv.nl/?url=${encodeURIComponent(clean)}&w=${w}&q=${q}&output=webp`;
   };
 
@@ -32,8 +46,8 @@ export const SteppedImage: React.FC<SteppedImageProps> = ({
   // Level 1: Medium quality (2x smaller/faster)
   const medium = getUrl(src, 600, 60);
   
-  // Level 2: Original
-  const full = src;
+  // Level 2: Original (optimized via weserv)
+  const full = getUrl(src, 1200, 80);
 
   useEffect(() => {
     // Reset when source changes

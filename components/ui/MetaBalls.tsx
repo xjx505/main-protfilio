@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { logger } from '../../utils/logger';
 
 type MetaBallsProps = {
@@ -85,22 +85,6 @@ const MetaBalls: React.FC<MetaBallsProps> = ({
   className = ""
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-        ([entry]) => {
-            setIsVisible(entry.isIntersecting);
-        },
-        { threshold: 0.01 }
-    );
-
-    if (containerRef.current) {
-        observer.observe(containerRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     let animationFrameId: number;
@@ -124,10 +108,9 @@ const MetaBalls: React.FC<MetaBallsProps> = ({
         if (!container) return;
 
         renderer = new Renderer({
-          dpr: Math.min(window.devicePixelRatio, 2), // Cap DPR
+          dpr: 1,
           alpha: true,
-          premultipliedAlpha: false,
-          depth: false, // Disable depth buffer for simple 2D
+          premultipliedAlpha: false
         });
         gl = renderer.gl;
         gl.clearColor(0, 0, 0, 0);
@@ -171,8 +154,7 @@ const MetaBalls: React.FC<MetaBallsProps> = ({
             iBallCount: { value: ballCount },
             iMetaBalls: { value: metaBallsUniform },
           },
-          transparent: true,
-          depthTest: false,
+          transparent: true
         });
 
         const mesh = new Mesh(gl, { geometry, program });
@@ -203,11 +185,6 @@ const MetaBalls: React.FC<MetaBallsProps> = ({
         }
 
         const update = () => {
-          if (!isVisible) {
-              animationFrameId = requestAnimationFrame(update);
-              return;
-          }
-
           animationFrameId = requestAnimationFrame(update);
           const w = gl.canvas.width;
           const h = gl.canvas.height;
@@ -254,7 +231,7 @@ const MetaBalls: React.FC<MetaBallsProps> = ({
           if (ext) ext.loseContext();
       }
     };
-  }, [color, cursorBallColor, ballCount, animationSize, enableMouseInteraction, hoverSmoothness, isVisible]);
+  }, [color, cursorBallColor, ballCount, animationSize, enableMouseInteraction, hoverSmoothness]);
 
   return <div ref={containerRef} className={`absolute inset-0 w-full h-full ${className}`} />;
 };

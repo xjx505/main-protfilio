@@ -3,14 +3,14 @@ import { writeFileSync } from "node:fs";
 const canonical = "https://abed.page";
 const urls = [
   { loc: `${canonical}/`, priority: "1.0", changefreq: "daily" },
+  { loc: `${canonical}/about`, priority: "0.8", changefreq: "monthly" },
+  { loc: `${canonical}/projects`, priority: "0.9", changefreq: "weekly" },
+  { loc: `${canonical}/research`, priority: "0.9", changefreq: "monthly" },
+  { loc: `${canonical}/achievements`, priority: "0.8", changefreq: "monthly" },
+  { loc: `${canonical}/contact`, priority: "0.7", changefreq: "yearly" },
+  { loc: `${canonical}/name-variants`, priority: "0.5", changefreq: "yearly" },
   { loc: `${canonical}/cv.html`, priority: "0.8", changefreq: "monthly" },
-  { loc: `${canonical}/#about`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#skills`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#journey`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#fabrication`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#impact`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#works`, priority: "0.7", changefreq: "weekly" },
-  { loc: `${canonical}/#contact`, priority: "0.7", changefreq: "weekly" }
+  { loc: `${canonical}/llms.txt`, priority: "0.5", changefreq: "weekly" }
 ];
 
 const today = new Date().toISOString().slice(0, 10);
