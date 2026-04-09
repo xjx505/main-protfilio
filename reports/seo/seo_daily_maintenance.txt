@@ -1,0 +1,26 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Live site metadata and crawl files
+- Stale identity wording ("17.5-year-old", "17 years old", "currently living", "currently upgrading")
+
+3. Today's Decision
+Removed fragile age and status text (e.g., "17.5-year-old", "currently living", "currently upgrading") across `api/genai.js`, `components/About.tsx`, `components/SkillTree.tsx`, `components/guidance/GlobalRobot.tsx`, `public/LLMs.md`, and `services/gemini.ts`. Replaced with evergreen wording ("an undergraduate student", "living in Qatar") to protect snippet durability and prevent stale signals as the owner ages.
+
+4. Changes Made
+- `api/genai.js`
+- `components/About.tsx`
+- `components/SkillTree.tsx`
+- `components/guidance/GlobalRobot.tsx`
+- `public/LLMs.md`
+- `services/gemini.ts`
+
+5. Why This Was Worth Doing
+Eliminating fragile timeframe wording protects the snippet quality in SERPs over time, ensuring branded search results remain accurate without requiring continuous, repetitive manual updates.
+
+6. Anti-Repetition Check
+No prior changes to repeat. We did not artificially inject any new name variations or duplicate existing aliases, as coverage is already sufficient.
+
+7. Next Best Opportunity
+Review internal linking clarity for important pages or check sameAs external identity references for consistency.
