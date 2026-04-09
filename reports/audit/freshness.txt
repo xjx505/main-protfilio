@@ -1,0 +1,37 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Specific age "17.5-year-old"
+- Why it may be outdated: Very specific fraction of age that quickly becomes inaccurate.
+- Confidence: High
+- Evidence location(s): `components/About.tsx`, `api/genai.js`, `llms.txt`, `public/LLMs.md`
+
+- Item: Overlapping education timeline dates
+- Why it may be outdated: Jassim Bin Hamad lists "Aug 2023 - June 2025" and UDST lists "Sep 2025 - Present" and "2025 - Present". Depending on the current date, one might be past or currently overlapping incorrectly if not updated. Also "Present" might need review if graduated.
+- Confidence: Medium
+- Evidence location(s): `constants.ts` (EDUCATION and EXPERIENCES arrays)
+
+- Item: "Currently living in Qatar" and "Current Academic Focus"
+- Why it may be outdated: Uses relative time words ("currently", "Current") which can drift.
+- Confidence: Medium
+- Evidence location(s): `components/About.tsx`, `llms.txt`, `public/LLMs.md`, `public/cv.html`
+
+- Item: "currently working on" or ongoing project implications
+- Why it may be outdated: Some projects are described as ongoing ("building the future of autonomous systems") without timestamps.
+- Confidence: Low
+- Evidence location(s): `llms.txt`, `public/LLMs.md`
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should the age references be removed entirely to avoid manual updates?
+- Have you officially started at UDST (Sep 2025), and is the Jassim Bin Hamad education period completed?
+- Are you still currently living in Qatar, and is the "Current Academic Focus" listed in the CV still accurate?
+- Are the "ongoing" project statuses (e.g., autonomous systems) still active, or have they reached new milestones?
+
+4. Recommended Non-Visual Next Actions
+- Remove the exact age "17.5-year-old" and replace it with a date-stable phrasing.
+- Update the timeline items in `constants.ts` to reflect the latest status of education.
+- Replace "currently" with a stable reference or verify its accuracy.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
