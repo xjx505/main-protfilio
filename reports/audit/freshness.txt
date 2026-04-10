@@ -1,0 +1,37 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Specific age claims ("17.5-year-old" and "17 years old").
+- Why it may be outdated: Age requires manual updates to stay accurate. It might be better to replace it with a date-stable phrasing like birth year.
+- Confidence: High
+- Evidence location(s): `public/LLMs.md`, `services/gemini.ts`, `components/About.tsx`, `api/genai.js`, `llms.txt`, `components/guidance/GlobalRobot.tsx`.
+
+- Item: Timeline dates framed as "Present" with a start date in the future ("2025 - Present" / "Sep 2025 - Present").
+- Why it may be outdated: "2025 - Present" starting in the future (Sep 2025) is chronologically inconsistent. The user is claiming "currently living in Qatar" and "currently upgrading these skills" alongside a future timeline.
+- Confidence: High
+- Evidence location(s): `constants.ts` (`EDUCATION`, `EXPERIENCES`), `public/LLMs.md`, `llms.txt`.
+
+- Item: Resume/CV dates in `cv.html` are confusing ("09/2025 – 12/2025" and "04/2024 – 05/2025").
+- Why it may be outdated: 09/2025 – 12/2025 is in the future but framed in the past tense ("Educated children in robotics..."). 04/2024 - 05/2025 is also framed in the past ("Led a 50-student research team...").
+- Confidence: High
+- Evidence location(s): `public/cv.html`.
+
+- Item: Wording "currently" ("currently living in Qatar", "currently upgrading these skills").
+- Why it may be outdated: "Currently" phrasing goes stale easily.
+- Confidence: Medium
+- Evidence location(s): `components/About.tsx`, `api/genai.js`, `public/LLMs.md`, `services/gemini.ts`, `components/SkillTree.tsx`.
+
+3. Questions for Owner
+- Is your age still stated correctly anywhere on the site, or should age references be removed entirely in favor of date-stable phrasing?
+- The timeline and CV list roles starting or ending in 2025 (e.g. "Sep 2025 - Present" for UDST and "09/2025 – 12/2025" for Robotics Instructor) but use past tense. Should these dates be updated to reflect current reality?
+- Are the "currently" phrasing in your bio ("currently living in Qatar", "currently upgrading these skills") still accurate, or should they be updated?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- refresh timeline dates and project status text to fix chronology mismatches
+- replace "currently" phrasing with evergreen wording
+- update the CV/resume dates to be accurate and consistent with the tenses used
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
