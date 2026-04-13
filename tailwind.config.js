@@ -4,6 +4,8 @@ export default {
     "./index.html",
     "./App.tsx",
     "./index.tsx",
+    "./Layout.tsx",
+    "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./contexts/**/*.{ts,tsx}",
     "./utils/**/*.{ts,tsx}",

@@ -1,5 +1,8 @@
 
 {
+  "rewrites": [
+    { "source": "/((?!assets|images|api|.*\\.[a-z]{2,4}$).*)", "destination": "/index.html" }
+  ],
   "redirects": [
     {
       "source": "https://www.abed.page/:path*",
