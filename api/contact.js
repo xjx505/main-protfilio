@@ -1,6 +1,16 @@
 
 import nodemailer from 'nodemailer';
 
+const sanitizeHTML = (str) => {
+  if (typeof str !== 'string') return '';
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+};
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
@@ -24,17 +34,20 @@ export default async function handler(req, res) {
   });
 
   try {
+    const sanitizedName = sanitizeHTML(name || 'Anonymous');
+    const sanitizedMessage = sanitizeHTML(message);
+
     const info = await transporter.sendMail({
       from: `"Portfolio Bot" <${process.env.EMAIL_USER}>`,
       to: "60321021@udst.edu.qa", // The requested recipient
-      subject: `New Suggestion from ${name || 'Anonymous'}`,
-      text: message,
+      subject: `New Suggestion from ${sanitizedName}`,
+      text: message, // Text version doesn't need HTML sanitization
       html: `
         <div style="font-family: monospace; padding: 20px; background: #000; color: #fff;">
           <h2 style="color: #C59401;">INCOMING TRANSMISSION</h2>
-          <p><strong>SOURCE:</strong> ${name || 'Anonymous'}</p>
+          <p><strong>SOURCE:</strong> ${sanitizedName}</p>
           <hr style="border: 1px solid #333;" />
-          <p style="white-space: pre-wrap;">${message}</p>
+          <p style="white-space: pre-wrap;">${sanitizedMessage}</p>
           <hr style="border: 1px solid #333;" />
           <p style="font-size: 10px; color: #666;">Sent from abed.page</p>
         </div>
