@@ -1,0 +1,25 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age listed as '17.5-year-old'
+- Why it may be outdated: Age is time-sensitive. The birthdate is listed as July 18, 2008 in 'IdentityPanel.tsx'. The hardcoded '17.5' value across multiple files ('About.tsx', 'LLMs.md', 'llms.txt', 'api/genai.js', 'services/gemini.ts') will go out of date, and likely already is or will be very soon.
+- Confidence: High
+- Evidence location(s): 'components/About.tsx' line 71, 'public/LLMs.md' line 19, 'llms.txt' line 18, 'api/genai.js' line 8, 'services/gemini.ts' line 6.
+
+- Item: Timeline '2025 - Present - UDST' & 'Sep 2025 - Present'
+- Why it may be outdated: Future dates in the past/present tense. Assuming the current year is around 2024 or early 2025, saying 'Sep 2025 - Present' implies an event starting in Sep 2025 is already in the past or currently ongoing. If it is already Sep 2025 or later, it's correct but still a time-sensitive marker. If it's before Sep 2025, it's incorrect.
+- Confidence: Medium
+- Evidence location(s): 'public/LLMs.md' lines 58, 66; 'llms.txt' lines 57, 65.
+
+3. Questions for Owner
+- Your age is hardcoded as '17.5-year-old' in several files (About.tsx, LLMs.md, API files). Should this be replaced with a date-stable phrasing (e.g. 'born in 2008' or dynamically calculated) to avoid becoming outdated?
+- The timeline lists 'Sep 2025 - Present' for UDST. If it is not yet September 2025, should this be marked as 'Upcoming' or future tense, or is this correct?
+- You are listed as 'currently living in Qatar'. Is this still accurate?
+
+4. Recommended Non-Visual Next Actions
+- Replace the hardcoded '17.5-year-old' references with a dynamic calculation or a date-stable phrase in 'components/About.tsx', 'public/LLMs.md', 'llms.txt', 'api/genai.js', and 'services/gemini.ts'.
+- Review the dates for the UDST timeline in 'LLMs.md' and 'llms.txt' to ensure they reflect the correct chronological status.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
