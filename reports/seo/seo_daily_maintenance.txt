@@ -1,0 +1,28 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Live site text and component source files containing identity wording.
+- API and integration files (api/genai.js, services/gemini.ts) defining the AI persona.
+- Downloadable/public LLM text instructions (llms.txt, public/LLMs.md).
+- Search for fragile temporal wording like "17.5", "currently", and "this year".
+
+3. Today’s Decision
+Replaced fragile copy related to exact age ("17.5-year-old") and temporary status ("currently living in Qatar", "currently upgrading") with evergreen wording. This prevents the search snippet and AI context from going stale and avoids having to continuously perform updates.
+
+4. Changes Made
+- components/About.tsx: Replaced "17.5-year-old" with "an" and "currently living" with "based in"
+- api/genai.js: Replaced "17.5-year-old" and "currently living"
+- services/gemini.ts: Replaced "17.5-year-old" and "currently living"
+- llms.txt: Replaced "17.5-year-old" and "currently living"
+- public/LLMs.md: Replaced "17.5-year-old" and "currently living"
+- components/SkillTree.tsx: Replaced "currently upgrading" with "actively upgrading"
+
+5. Why This Was Worth Doing
+Reduces the maintenance burden and prevents search snippets (or AI responses acting on behalf of the owner) from displaying outdated information. Evergreen copy improves entity clarity and the overall quality of snippets on Google search results.
+
+6. Anti-Repetition Check
+Did not rewrite meta descriptions, and did not add any new alias names, as the current canonical variants map cleanly.
+
+7. Next Best Opportunity
+Review internal link clarity for the `/projects` page to ensure that anchor texts accurately represent the projects.
