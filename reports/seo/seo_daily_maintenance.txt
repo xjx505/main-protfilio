@@ -1,0 +1,25 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Priority B: live site metadata and crawl files, stale identity wording.
+- Found fragile copy ("17.5-year-old" and "currently living in Qatar") across multiple components and LLM instruction files.
+
+3. Today's Decision
+Removed fragile age and location wording, replacing it with evergreen copy ("an" and "based in Qatar") to prevent snippet durability issues and avoid requiring manual age updates every year.
+
+4. Changes Made
+- components/About.tsx
+- public/LLMs.md
+- llms.txt
+- api/genai.js
+- services/gemini.ts
+
+5. Why This Was Worth Doing
+Improves snippet quality by ensuring search snippets and AI responses remain factually accurate over time without hardcoded fragility that weakens entity relevance.
+
+6. Anti-Repetition Check
+Did not rewrite meta descriptions, edit titles, or spam Search Console requests. This was a targeted pass on internal copy based on newly discovered fragile wording.
+
+7. Next Best Opportunity
+Review internal link clarity for important pages or check broken sameAs / external identity references.
