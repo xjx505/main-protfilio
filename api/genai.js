@@ -57,7 +57,7 @@ export default async function handler(req, res) {
   }
 
   // 1. Rate Limiting Check
-  const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
+  const ip = req.headers['x-real-ip'] || req.socket.remoteAddress || 'unknown';
   const userAgent = req.headers['user-agent'] || 'unknown';
   const identifier = `${ip}-${userAgent}`;
   
@@ -69,7 +69,10 @@ export default async function handler(req, res) {
   if (!input) return res.status(400).json({ error: 'Missing input' });
 
   // 2. API Key Check (Server-Side Only)
-  const apiKey = process.env.API_KEY || 'AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns';
+  const apiKey = process.env.API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({ reply: "My brain connection is a bit fuzzy right now. Try again?" });
+  }
 
   try {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;

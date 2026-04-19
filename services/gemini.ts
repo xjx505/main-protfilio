@@ -60,19 +60,21 @@ export const sendMessageToGemini = async (message: string): Promise<string> => {
       return "You've reached the limit of 25 questions for today! Please come back tomorrow.";
     }
 
-    // Hardcoded API key to ensure it works in production without environment variables
-    const apiKey = "AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns";
-
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: PRIMARY_MODEL,
-      contents: message,
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-      }
+    const response = await fetch('/api/genai', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ input: message })
     });
 
-    return response.text || "I'm thinking, but the words aren't forming. Try asking again.";
+    const data = await response.json();
+    if (!response.ok) {
+        console.error("Connection failed:", data.error);
+        return data.reply || "Connection Fault: Unable to reach the AI core. Please check your internet connection.";
+    }
+
+    return data.reply || "I'm thinking, but the words aren't forming. Try asking again.";
 
   } catch (error: any) {
     console.error("Connection failed:", error);
