@@ -1,0 +1,40 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age claim ("17.5-year-old").
+  Why it may be outdated: Highly specific age fractions become stale quickly; current year is 2026.
+  Confidence: High
+  Evidence location(s): components/About.tsx
+- Item: "University GPA pending first-term (Jan 2026)".
+  Why it may be outdated: The system date is April 2026, meaning the first term has passed.
+  Confidence: High
+  Evidence location(s): public/cv.html
+- Item: Experience roles ending in 2025 with no newer roles.
+  Why it may be outdated: Robotics Instructor ended in 12/2025 and Science Research Group in 05/2025; no 2026 updates.
+  Confidence: Medium
+  Evidence location(s): public/cv.html
+- Item: Ongoing project "Social Robotics & Computer Vision" marked "2023 - Present".
+  Why it may be outdated: The word "Present" may be stale if the project concluded before 2026.
+  Confidence: Low
+  Evidence location(s): public/cv.html
+- Item: "I am currently upgrading these skills."
+  Why it may be outdated: The word "currently" is a time-sensitive relative phrase.
+  Confidence: Low
+  Evidence location(s): components/SkillTree.tsx
+
+3. Questions for Owner
+- Is your age still 17.5, or should age references be removed entirely in favor of date-stable phrasing?
+- Since we are past January 2026, should the "University GPA pending first-term (Jan 2026)" note on your CV be updated?
+- Is the "Social Robotics & Computer Vision" project still ongoing, or should it be marked completed/paused?
+- Do you have any new roles, achievements, or projects from 2026 to add?
+- Are you still "currently upgrading" the skills mentioned in the Skill Tree, or is that note stale?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- update biography facts and CV
+- refresh project status text
+- replace outdated timeline wording for GPA
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
