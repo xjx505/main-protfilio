@@ -1,0 +1,28 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Live site text (components/About.tsx, public/LLMs.md, llms.txt, components/SkillTree.tsx, components/guidance/GlobalRobot.tsx)
+- Server-side and client-side prompt text (api/genai.js, services/gemini.ts)
+- Snippet-causing text across the repository
+
+3. Today’s Decision
+Replaced fragile copy (e.g., "17.5-year-old", "currently living in Qatar", "currently upgrading") with evergreen wording (e.g., "based in Qatar", "actively upgrading", removing the specific age). This ensures that snippets and AI knowledge bases remain durable and do not become stale over time.
+
+4. Changes Made
+- components/About.tsx
+- api/genai.js
+- services/gemini.ts
+- public/LLMs.md
+- llms.txt
+- components/SkillTree.tsx
+- components/guidance/GlobalRobot.tsx
+
+5. Why This Was Worth Doing
+Replacing fragile copy with evergreen wording directly improves snippet quality and consistency, preventing the site from displaying outdated factual information over time in search results or AI summaries. This improves entity clarity and relevance.
+
+6. Anti-Repetition Check
+Did not rewrite meta descriptions, canonicals, or structured data, as there was no evidence that they needed updating. Did not add more name aliases, as coverage is already adequate.
+
+7. Next Best Opportunity
+Review external links (sameAs) and structured data identity alignment to see if there is missing coverage or inconsistencies across platforms.
