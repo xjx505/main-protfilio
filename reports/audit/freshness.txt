@@ -1,0 +1,30 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age / Profile references ("17.5-year-old")
+- Why it may be outdated: Uses a specific fractional age ("17.5") across multiple files (`About.tsx`, `llms.txt`, `public/LLMs.md`, `services/gemini.ts`, `api/genai.js`, `GlobalRobot.tsx`), which becomes stale very quickly.
+- Confidence: High
+- Evidence location(s): `components/About.tsx`, `public/LLMs.md`, `llms.txt`, `services/gemini.ts`, `api/genai.js`, `components/guidance/GlobalRobot.tsx` (says "17 years old").
+
+- Item: Timeline / Education Status
+- Why it may be outdated: `public/LLMs.md` and `public/cv.html` reference "Jassim Bin Hamad (Aug 2023 - June 2025)" and "UDST (Sep 2025 - Present)". The overlap or future-facing "Present" date for Sep 2025 may become logically inconsistent if current date approaches or passes these bounds.
+- Confidence: Medium
+- Evidence location(s): `public/LLMs.md`, `public/cv.html`
+
+- Item: "Currently living in Qatar"
+- Why it may be outdated: Sourced from `services/gemini.ts` and `api/genai.js` ("currently living in Qatar"). Status may have changed.
+- Confidence: Low
+- Evidence location(s): `services/gemini.ts`, `api/genai.js`
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should these specific age references be replaced with a date-stable phrasing (e.g., birth year or removal of age entirely)?
+- In your education timeline, are the dates for Jassim Bin Hamad (ending June 2025) and UDST (starting Sep 2025) still accurate and appropriately framed for the current date?
+- Are you still currently living in Qatar, and should the AI personas continue to state this?
+
+4. Recommended Non-Visual Next Actions
+- Replace the fractional age "17.5" and "17" with an evergreen approach (like birth year calculation or removing the age detail) in all biography texts and AI prompts to prevent future staleness.
+- Review and update the education dates in `cv.html` and `LLMs.md` if the transition to UDST has occurred or dates have shifted.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
