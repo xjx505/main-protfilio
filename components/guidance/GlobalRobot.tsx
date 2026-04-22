@@ -51,7 +51,7 @@ const PRESENTATION_SEQUENCE: PresentationStep[] = [
 
     // 4. JOURNEY TIMELINE
     { action: 'scroll', targetId: 'journey', duration: 1000 },
-    { action: 'speak', targetId: 'journey-init', text: "The System Timeline. It is currently encrypted.", duration: 1000, offsetX: 0, offsetY: -150 },
+    { action: 'speak', targetId: 'journey-init', text: "The System Timeline. It is encrypted.", duration: 1000, offsetX: 0, offsetY: -150 },
     { action: 'click', targetId: 'journey-init', duration: 3500 }, 
     { action: 'speak', text: "Decryption successful. Just a little visual flare. Here is his history from Palestine to Qatar.", duration: 3000, offsetX: 400, offsetY: 0 }, 
     { action: 'speak', targetId: 'timeline-item-0', text: "Present day: Studying IT at UDST. Building the future.", duration: 3000, offsetX: -350, offsetY: 0 },

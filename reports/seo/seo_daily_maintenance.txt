@@ -1,0 +1,26 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+Priority B: live site metadata, crawl files, and site wording. Identified stale identity wording ("17.5-year-old", "currently living", "currently upgrading") that weakens entity relevance and snippet durability over time.
+
+3. Today’s Decision
+Replaced fragile copy containing age ("17.5") and transient references ("currently") with evergreen phrasing across UI components and AI documentation files. This creates a more stable entity association.
+
+4. Changes Made
+- components/About.tsx
+- api/genai.js
+- services/gemini.ts
+- public/LLMs.md
+- llms.txt
+- components/SkillTree.tsx
+- components/guidance/GlobalRobot.tsx
+
+5. Why This Was Worth Doing
+Removes hardcoded temporal facts that require manual maintenance and can lead to snippet degradation or inconsistent AI persona facts over time. Evergreen wording is safer, more robust for entity clarity, and does not require constant updating.
+
+6. Anti-Repetition Check
+Intentional avoidance of altering layout, making scattered small edits across different sections, or adding more name variants which had adequate coverage previously. First pass of updating age/current references based on daily tasks rules.
+
+7. Next Best Opportunity
+Review external links and SameAs declarations to ensure identity graph remains strongly connected.
