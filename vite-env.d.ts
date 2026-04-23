@@ -23,7 +23,10 @@ interface Process {
 }
 
 interface ImportMeta {
-  readonly env: Record<string, any>;
+  readonly env: Record<string, any> & {
+    readonly VITE_FIREBASE_API_KEY: string;
+    readonly VITE_GEMINI_API_KEY: string;
+  };
 }
 
 declare module 'meshline' {
