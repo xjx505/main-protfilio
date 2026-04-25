@@ -1,0 +1,4 @@
+## 2024-04-25 - Hardcoded API Key Exposure in Client Files
+**Vulnerability:** A hardcoded Gemini API key (`AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns`) was exposed in the client-side bundle in `services/gemini.ts` and also used as a fallback in the backend endpoint `api/genai.js`.
+**Learning:** Client-side files are fully exposed to the end-user. Relying on frontend proxying without removing the key from the frontend bundle fails to secure the key. Backend proxies must strictly use environment variables (`process.env.API_KEY`) without hardcoded fallbacks to prevent accidental exposure via repository leaks.
+**Prevention:** Ensure all sensitive API calls are proxied through a secure backend (e.g., `/api/genai.js`) and that credentials are only stored in backend environment variables (`.env`). Fail securely if environment variables are missing to preserve UI functionality.
