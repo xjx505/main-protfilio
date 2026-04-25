@@ -16,9 +16,9 @@
 - **Terminal Greeting:** `root@abed:~$ Hello World.`
 
 **About Me:**
-I Build Reality from Scrap. I’m Abedalraheem Alagha, a 17.5-year-old Information Technology student at the University of Doha for Science and Technology (UDST).
+I Build Reality from Scrap. I’m Abedalraheem Alagha, a young Information Technology student at the University of Doha for Science and Technology (UDST).
 
-- **Background:** Originally from Gaza, Palestine, currently living in Qatar.
+- **Background:** Originally from Gaza, Palestine, living in Qatar.
 - **Interests:** I enjoy making art, especially origami and assemblage art, and I’m passionate about coding. I’m mostly into the hacking and problem-solving side of programming, but I also like building websites and working with mini computers and single-board systems (like Arduino and ESP32).
 - **Motivation:** Driven by curiosity and learning new skills, combining critical thinking inspired by my dad, creativity from working with electronic scrap, and hands-on computer experience gained through hackathons and personal projects.
 

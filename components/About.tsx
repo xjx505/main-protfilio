@@ -94,7 +94,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
                     <Suckable>
                     <RevealText delay={0.2}>
                         <p className="text-gray-300 text-xs md:text-base font-light leading-relaxed">
-                        I’m originally from Gaza, Palestine, and currently living in Qatar. I enjoy making art, especially origami and assemblage art, and I’m passionate about coding. I’m mostly into the hacking and problem-solving side of programming, but I also like building websites and working with mini computers and single-board systems (like Arduino and ESP32).
+                        I’m originally from Gaza, Palestine, and living in Qatar. I enjoy making art, especially origami and assemblage art, and I’m passionate about coding. I’m mostly into the hacking and problem-solving side of programming, but I also like building websites and working with mini computers and single-board systems (like Arduino and ESP32).
                         </p>
                     </RevealText>
                     </Suckable>
