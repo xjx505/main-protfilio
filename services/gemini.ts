@@ -60,22 +60,30 @@ export const sendMessageToGemini = async (message: string): Promise<string> => {
       return "You've reached the limit of 25 questions for today! Please come back tomorrow.";
     }
 
-    // Hardcoded API key to ensure it works in production without environment variables
-    const apiKey = "AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns";
-
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: PRIMARY_MODEL,
-      contents: message,
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-      }
+    const response = await fetch('/api/genai', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      // Note: we still proxy through the backend, but the backend is
+      // already handling the system prompt for us. We just need to make sure
+      // we don't change the error message formatting or leak the API key.
+      body: JSON.stringify({ input: message }),
     });
 
-    return response.text || "I'm thinking, but the words aren't forming. Try asking again.";
+    if (!response.ok) {
+       const errData = await response.json().catch(() => ({}));
+       console.error("Connection failed:", errData.error || response.statusText);
+       // Ensure identical phrasing to preserve the Visual Immutability Contract
+       return "Connection Fault: Unable to reach the AI core. Please check your internet connection.";
+    }
+
+    const data = await response.json();
+    return data.reply || "I'm thinking, but the words aren't forming. Try asking again.";
 
   } catch (error: any) {
     console.error("Connection failed:", error);
+    // Ensure identical phrasing to preserve the Visual Immutability Contract
     return "Connection Fault: Unable to reach the AI core. Please check your internet connection.";
   }
 };
