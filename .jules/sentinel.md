@@ -1,0 +1,4 @@
+## 2025-05-01 - Client-Side API Key Exposure
+**Vulnerability:** A hardcoded Gemini API key (`AIza...`) was exposed in the frontend bundle in `services/gemini.ts` because it was intentionally added to ensure production functionality when environment variables were missing. It was also included as a fallback in the `api/genai.js` handler.
+**Learning:** In Vite/React applications, any secret hardcoded in client-side TypeScript or exposed via `VITE_` variables will be included in the public bundle. Replacing it with an env var isn't enough; it must be proxied through a secure backend route. Further, server endpoints must not have hardcoded secret fallbacks.
+**Prevention:** Never use `VITE_` prefixes for API credentials. Always use a serverless backend proxy (like `/api/genai`) to handle API requests that require sensitive keys.
