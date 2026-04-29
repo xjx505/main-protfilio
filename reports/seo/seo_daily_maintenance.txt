@@ -1,0 +1,26 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Live site metadata and on-page text (Priority B)
+- Checked for stale identity wording that weakens relevance and snippet durability
+
+3. Today’s Decision
+Removed fragile age-based wording ("17.5-year-old", "17 years old", "at 17") across the identity files and replaced it with evergreen wording. This prevents the snippets from quickly becoming out-of-date and follows the exact instruction: "replace fragile copy like age, 'currently 17.5', 'this year', 'recently' [...] with evergreen wording".
+
+4. Changes Made
+- components/About.tsx
+- api/genai.js
+- services/gemini.ts
+- llms.txt
+- public/LLMs.md
+- components/guidance/GlobalRobot.tsx
+
+5. Why This Was Worth Doing
+Snippets containing a specific age naturally decay and appear stale in search results. Replacing the age with evergreen terms ("an Information Technology student", "at a young age") prevents search engines from caching and displaying inaccurate data as time progresses, thus improving entity clarity and snippet quality.
+
+6. Anti-Repetition Check
+Did not modify or spray name variations, as coverage was not identified as the most pressing need. Did not regenerate metadata descriptions, or issue indexing requests today because the primary work was on-page content durability.
+
+7. Next Best Opportunity
+Review internal linking and the prominence of the approved aliases in metadata tags if coverage checks find a deficiency.
