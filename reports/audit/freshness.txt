@@ -1,0 +1,26 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age
+  Why it may be outdated: Specified exactly as "17.5-year-old". This will quickly become stale and require manual updating.
+  Confidence: High
+  Evidence location(s): components/About.tsx (line 71), public/LLMs.md (line 19), llms.txt (line 18), api/genai.js (line 8), services/gemini.ts (line 6)
+
+- Item: Timeline / Education Dates
+  Why it may be outdated: Future dates are listed as if they are in the past or present. Specifically, "Sep 2025 - Present" and "June 2025" graduation but currently the year is likely not past September 2025 (or if it is, "17.5" conflicts with these dates).
+  Confidence: High
+  Evidence location(s): constants.ts (lines 38, 71, 77), public/LLMs.md (lines 58, 65, 66), llms.txt (lines 57, 64, 65), public/cv.html (lines 249, 259)
+
+3. Questions for Owner
+- Is your age (currently listed as "17.5") still accurate, or should we update it to a date-stable phrasing (like a birth year or general age)?
+- Are the timeline dates for UDST ("Sep 2025 - Present") and Jassim Bin Hamad ("Aug 2023 - June 2025") accurate, or should they be adjusted based on the current date?
+- Are you still "currently living in Qatar" and is the "17.5-year-old IT student" description still fully up to date?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing (e.g., year of birth)
+- update timeline dates to reflect the correct current timeline and education status
+- update biography facts across all files to ensure consistency
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
