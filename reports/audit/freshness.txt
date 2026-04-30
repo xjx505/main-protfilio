@@ -1,0 +1,24 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age listed as '17.5-year-old'
+- Why it may be outdated: Specific decimal age is highly fragile and quickly goes out of date. It implies a very precise time that has likely passed since publication.
+- Confidence: High
+- Evidence location(s): `components/About.tsx` (line 71), `llms.txt` (line 18), `public/LLMs.md` (line 19), `api/genai.js` (line 8)
+
+- Item: Date 'June 2025' and 'Sep 2025 - Present' in Timeline/Education
+- Why it may be outdated: As we are (presumably based on context) currently running this audit, these dates are either very recent or in the future depending on the actual current date, and framing Sep 2025 as 'Present' or June 2025 as a past/recent event needs verification of the current reality.
+- Confidence: Medium
+- Evidence location(s): `constants.ts` (lines 38, 71, 77), `llms.txt` (lines 57, 64, 65), `public/LLMs.md` (lines 58, 65, 66)
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should age references be removed entirely or updated to a stable format (e.g., birth year)?
+- Have you officially started your IT Student role at UDST (listed as Sep 2025 - Present), and have you completed your time at Jassim Bin Hamad (listed as ending June 2025)?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- update timeline facts based on whether Sep 2025 has occurred yet
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
