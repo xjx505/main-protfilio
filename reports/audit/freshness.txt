@@ -1,0 +1,32 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Specific Age ("17.5-year-old")
+- Why it may be outdated: Age is inherently time-sensitive and "17.5" will quickly become factually incorrect. It is better to use a birth date or more stable phrase.
+- Confidence: High
+- Evidence location(s): public/LLMs.md, services/gemini.ts, components/About.tsx, api/genai.js, llms.txt
+
+- Item: "Currently living in Qatar"
+- Why it may be outdated: Residence status can change, and using "currently" requires regular updates.
+- Confidence: Medium
+- Evidence location(s): public/LLMs.md, services/gemini.ts, components/About.tsx, api/genai.js
+
+- Item: Student Status ("student at UDST", "2025 - Present")
+- Why it may be outdated: Graduation or change of program can make this stale. Using "Present" or "currently" means this needs an eventual update.
+- Confidence: Medium
+- Evidence location(s): public/LLMs.md, llms.txt, components/About.tsx
+
+3. Questions for Owner
+- Is your age ("17.5-year-old") still stated correctly anywhere on the site, or should age references be replaced with date-stable phrasing?
+- Are you still a student at the University of Doha for Science and Technology (UDST)?
+- Are you still currently living in Qatar, or should this wording be adjusted?
+- Is the 28-page research paper at QRDI InnoLight still your most relevant/latest major publication?
+- Are your projects such as the Assemblage (Scrap Art) still ongoing or correctly marked?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- refresh current student and residency status text if changed
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
