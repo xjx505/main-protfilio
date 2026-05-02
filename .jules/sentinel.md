@@ -1,0 +1,4 @@
+## 2025-05-02 - Removed Client-Side Hardcoded API Key
+**Vulnerability:** The Gemini API key was hardcoded in `services/gemini.ts` and `api/genai.js`, exposing it to all users via the client bundle and source control.
+**Learning:** Hardcoding API keys directly in client-side code bypasses secure server-side execution. Fallbacks that embed secrets in the frontend (or backend source) guarantee key leakage. We must proxy requests through backend endpoints, storing the keys in environment variables, and fail gracefully if they are missing to avoid visual regressions.
+**Prevention:** Use a backend proxy architecture (like `/api/genai`) to manage external API interactions and keys. Enforce environment variable usage without hardcoded fallbacks and ensure error handling matches the success UI schema.
