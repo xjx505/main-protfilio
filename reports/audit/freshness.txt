@@ -1,0 +1,30 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Age / '17.5-year-old' claims
+  Why it may be outdated: The exact age 17.5 is highly specific and ages rapidly. Depending on the author's true birthdate, this is very likely outdated or will be soon.
+  Confidence: High
+  Evidence location(s): `api/genai.js` (Line 8), `services/gemini.ts` (Line 6)
+
+- Item: University Start Date ('Sep 2025 - Present')
+  Why it may be outdated: Claims the university role is 'Present' but started in 'Sep 2025'. If the current date is before Sep 2025, 'Present' is incorrect. If the current date is past Sep 2025, the phrasing is fine but we should check if they actually started.
+  Confidence: Medium
+  Evidence location(s): `constants.ts` (Line 42, 70), `public/LLMs.md` (Line 58, 66)
+
+- Item: High School End Date ('Aug 2023 - June 2025')
+  Why it may be outdated: The education timeline lists 'Jassim Bin Hamad' as ending in 'June 2025'. We need to confirm if this date has passed or is still accurate.
+  Confidence: Medium
+  Evidence location(s): `constants.ts` (Line 64)
+
+3. Questions for Owner
+- Your age is hardcoded as '17.5-year-old' in the AI integration prompts. Is this still accurate, or would you prefer date-stable phrasing like 'an undergraduate' or 'a student born in [Year]'?
+- Your education timeline lists UDST as 'Sep 2025 - Present'. Is this timeframe still accurate for your current status?
+- Your Jassim Bin Hamad school dates are listed as ending in 'June 2025'. Has this completed as expected?
+
+4. Recommended Non-Visual Next Actions
+- Replace the fragile '17.5-year-old' string in backend/service system prompts with an evergreen phrasing or dynamic calculation if possible without affecting frontend.
+- Update the timeframes in `constants.ts` for UDST and Jassim Bin Hamad if they are no longer accurate representations of the present state.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
