@@ -1,0 +1,4 @@
+## 2025-05-03 - [CRITICAL] Fixed Hardcoded Gemini API Key Exposure
+**Vulnerability:** A hardcoded Gemini API key (`AIzaSyA...`) was present directly in the client-side `services/gemini.ts` file, leading to secrets exposure when the frontend is bundled. It was also hardcoded as a fallback in the backend `api/genai.js` proxy route.
+**Learning:** This architectural flaw emerged from the attempt to prioritize production reliability and error masking over secrets management, resulting in an exposed key.
+**Prevention:** Always proxy external AI service calls that require credentials through a secure backend API endpoint rather than making them directly from the client. Ensure no hardcoded fallback strings are present in serverless functions; use strict environment variable validation and fail gracefully (e.g. mock responses matching the expected format) to maintain UI stability during errors.
