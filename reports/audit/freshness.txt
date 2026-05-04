@@ -1,0 +1,27 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age and "currently" claims
+- Why it may be outdated: Hardcoded as "17.5-year-old" or "17 years old", which becomes stale exactly 6 months after being written. Uses "currently living in Qatar" and "currently upgrading these skills".
+- Confidence: High
+- Evidence location(s): components/About.tsx, public/LLMs.md, llms.txt, api/genai.js, components/guidance/GlobalRobot.tsx, components/SkillTree.tsx
+
+- Item: Experience and Education Timeline Dates
+- Why it may be outdated: Mentions roles and education with dates up to 2025 (e.g. "UDST (Sep 2025 - Present)", "Head of Science Research Group (04/2024 - 05/2025)", "Robotics Instructor (09/2025 - 12/2025)"). Since we are auditing, some of these dates may have passed or statuses changed.
+- Confidence: Medium
+- Evidence location(s): constants.ts, public/LLMs.md, llms.txt, public/cv.html
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should all age references be replaced with date-stable phrasing like your birth year or current academic stage?
+- Are the timeline dates for UDST (starting Sep 2025) and your Robotics Instructor role (ending Dec 2025) still accurate, or have these periods ended/started?
+- Is your tenure as the Research Department Head for the Science Research Group complete (listed as ending 05/2025)?
+- Is the "currently upgrading these skills" note in the Skill Tree still applicable, or can it be made evergreen?
+
+4. Recommended Non-Visual Next Actions
+- Replace hardcoded age references with dynamic date math or date-stable phrasing (e.g., "an IT undergraduate").
+- Update timeline statuses for roles ending in 2025 to reflect if they are completed or still ongoing.
+- Remove the word "currently" from location and skill statements to make them evergreen.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
