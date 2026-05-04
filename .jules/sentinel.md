@@ -1,0 +1,4 @@
+## 2025-03-01 - Exposed Client-Side API Key & IP Spoofing Risk
+**Vulnerability:** The Gemini API key and SYSTEM_PROMPT were hardcoded on the client-side (`services/gemini.ts`), exposing them to users. Additionally, the backend rate limiter (`api/genai.js`) used the spoofable `x-forwarded-for` header, and hardcoded a fallback key.
+**Learning:** Third-party API keys and sensitive prompts must be secured on a backend. Rate limiters relying on headers like `x-forwarded-for` are vulnerable to bypass. Removing fallbacks without preserving the exact return format breaks visual immutability.
+**Prevention:** Always use backend proxies for API calls. Use `x-real-ip` in Vercel environments. When removing hardcoded keys on the backend, ensure errors fail gracefully by returning expected payload formats (e.g. `{ reply: "..." }`).
