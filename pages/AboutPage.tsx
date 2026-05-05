@@ -14,7 +14,7 @@ const AboutPage: React.FC = () => {
   return (
     <div className="pt-32 pb-20 min-h-screen">
       <Helmet>
-        <title>About Abedalraheem Alagha | Background & Skills</title>
+        <title>About Abedalraheem Alagha (عبد الرحيم) | Background & Skills</title>
         <meta name="description" content="Learn about Abedalraheem Alagha, an IT student and robotics researcher in Qatar. Discover his background, technical skills, and professional journey." />
         <link rel="canonical" href="https://abed.page/about" />
         <script type="application/ld+json">
