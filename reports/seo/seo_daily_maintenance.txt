@@ -1,0 +1,26 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Live site metadata and on-page copy
+- AI persona identity text (LLMs.md, llms.txt, API configuration)
+- The memory states: "If you find fragile copy like age, 'currently 17.5', 'this year', 'recently', or similar phrasing that harms snippet durability, replace it with evergreen wording when safe."
+
+3. Today’s Decision
+Replaced the fragile exact age snippet "17.5-year-old" with the evergreen phrasing "an undergraduate" across the site and associated LLM definitions to prevent outdated facts from surfacing in search snippets and AI interactions over time.
+
+4. Changes Made
+- components/About.tsx
+- public/LLMs.md
+- llms.txt
+- api/genai.js
+- services/gemini.ts
+
+5. Why This Was Worth Doing
+Reduces the risk of generating stale search snippets over time. Since age inevitably changes, having an exact age hardcoded causes the snippet to become demonstrably false over time, hurting entity clarity and trust. Moving to evergreen wording improves snippet durability.
+
+6. Anti-Repetition Check
+No previous reports exist yet, but directly addressing Priority 4 (Weak homepage identity copy and stale snippet-causing text) using the Rule for Stale Wording ensures a lasting structural fix without needing future repetitive edits.
+
+7. Next Best Opportunity
+Reviewing alias coverage for "Abedalraheem Alagha" and approved variants across metadata or structured data (if necessary).
