@@ -1,0 +1,32 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Hardcoded exact age ("17", "17.5 years old")
+  - Why it may be outdated: Age inherently changes. The specific exactness ("17.5") is extremely brittle and will become stale rapidly.
+  - Confidence: High
+  - Evidence location(s): `api/genai.js` (lines 8, 14), `services/gemini.ts` (lines 6, 12), `public/LLMs.md` (line 19), `components/guidance/GlobalRobot.tsx` (line 29)
+
+- Item: "currently living in Qatar" / "currently encrypted"
+  - Why it may be outdated: "Currently" is a relative time phrase. Statuses change over time.
+  - Confidence: Medium
+  - Evidence location(s): `public/LLMs.md` (line 21), `api/genai.js` (line 8), `services/gemini.ts` (line 6), `components/guidance/GlobalRobot.tsx` (line 54)
+
+- Item: "recently" / "latest" usage
+  - Why it may be outdated: Implicit relative time phrases can become rapidly stale without an anchor date.
+  - Confidence: Low/Medium
+  - Evidence location(s): `public/LLMs.md` and other timeline areas (to be generalized)
+
+3. Questions for Owner
+- Your exact age ("17", "17.5") is hardcoded in the AI prompts (`api/genai.js`, `services/gemini.ts`), `public/LLMs.md`, and `GlobalRobot.tsx`. Should this be removed entirely in favor of an evergreen phrase (e.g., "an undergraduate IT student"), or do you want to keep updating it manually?
+- The timeline references "currently encrypted" in `GlobalRobot.tsx`—is there a plan to unveil this soon, or should the phrasing remain as-is?
+- Is your location "currently living in Qatar" still accurate and intended to remain in the persona definitions?
+- Are the current research/project milestones (e.g., the 28-page QRDI InnoLite paper) still your latest and most primary achievements, or should new work be added?
+
+4. Recommended Non-Visual Next Actions
+- Replace the hardcoded "17.5-year-old" in AI system prompts (`api/genai.js`, `services/gemini.ts`) and `public/LLMs.md` with date-stable phrasing (e.g., "an undergraduate IT student").
+- Replace "17 years old" in `components/guidance/GlobalRobot.tsx` with a stable descriptor.
+- Ensure any downloaded `cv.html` and public docs stay perfectly aligned with the AI prompt facts.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
