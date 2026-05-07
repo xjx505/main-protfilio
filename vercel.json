@@ -1,5 +1,8 @@
 
 {
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "https://www.abed.page/:path*",
@@ -34,7 +37,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.tailwindcss.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ibb.co https://images.weserv.nl https://placehold.co https://*.google.com https://*.googleapis.com; connect-src 'self' https://generativelanguage.googleapis.com https://www.google-analytics.com https://esm.sh; frame-src 'self' https://animated-paletas-105138.netlify.app/;"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.tailwindcss.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ibb.co https://images.weserv.nl https://placehold.co https://*.google.com https://*.googleapis.com; connect-src 'self' https://generativelanguage.googleapis.com https://www.google-analytics.com https://esm.sh; frame-src 'self' https://animated-paletas-105138.netlify.app/;"
         }
       ]
     },
