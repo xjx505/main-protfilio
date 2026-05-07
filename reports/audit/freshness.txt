@@ -1,0 +1,30 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Current year in timelines vs current year
+- Why it may be outdated: The codebase has entries saying "Sep 2025 - Present" for UDST in `constants.ts` and `public/LLMs.md`. However, `public/cv.html` has "09/2025 – 12/2025", which implies it ended in 2025, while the system date is now 2026.
+- Confidence: High
+- Evidence location(s): `constants.ts` (lines 38, 77), `public/LLMs.md` (lines 58, 66), `public/cv.html` (line 259)
+
+- Item: "Currently living in Qatar" / 17.5 years old
+- Why it may be outdated: The AI prompt and `LLMs.md` hardcode age as 17.5, and "currently living in Qatar" uses relative present wording. Given the current year is 2026, the age 17.5 is likely stale, as timelines start from 2013 (Primary School).
+- Confidence: High
+- Evidence location(s): `api/genai.js` (line 8), `public/LLMs.md` (lines 19, 21), `components/About.tsx` (line 97)
+
+3. Questions for Owner
+- Since the current year is 2026, are you still at UDST, and should the "Present" and timeline entries in `constants.ts` and `public/LLMs.md` be updated?
+- `public/cv.html` lists UDST from "09/2025 – 12/2025". Did your program end in Dec 2025 or is it still ongoing?
+- The site and AI prompt hardcode your age as 17.5. Given the passage of time, what is your correct current age or should we switch to a date-stable format (e.g., year of birth)?
+- You use the phrase "currently living in Qatar" in multiple places. Are you still residing in Qatar?
+- Is the public CV file (`public/cv.html`) fully up-to-date with your latest achievements and education for 2026?
+
+4. Recommended Non-Visual Next Actions
+- Update biography facts (age, location).
+- Refresh education timeline status text (UDST).
+- Replace outdated timeline wording ("Sep 2025 - Present" vs "09/2025 – 12/2025" conflict).
+- Update the AI prompt in `api/genai.js` with the correct age and status.
+- Ensure `public/LLMs.md` and `public/cv.html` are consistent with `constants.ts`.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
