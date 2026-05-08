@@ -1,0 +1,34 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Explicit Age references (17, 17.5)
+  - Why it may be outdated: Age changes every year. Currently hardcoded as 17 in GlobalRobot.tsx and 17.5 in api/genai.js. The birthDate in IdentityPanel.tsx is July 18, 2008, meaning the person is likely older than 17.5 now or soon will be.
+  - Confidence: High
+  - Evidence location(s): components/guidance/GlobalRobot.tsx, api/genai.js, components/ui/IdentityPanel.tsx
+
+- Item: "Currently upgrading these skills"
+  - Why it may be outdated: SkillTree.tsx says "Note: I am currently upgrading these skills. Work in progress." This might be outdated if the skill upgrades are completed.
+  - Confidence: Medium
+  - Evidence location(s): components/SkillTree.tsx
+
+- Item: Timeframes in constants.ts
+  - Why it may be outdated: EDUCATION and EXPERIENCES have "2025 - Present" for UDST. If time has passed significantly, "Present" could be stale, or more recent experiences might be missing.
+  - Confidence: Low
+  - Evidence location(s): constants.ts
+
+3. Questions for Owner
+- The site hardcodes your age as 17 in GlobalRobot.tsx and 17.5 in api/genai.js. Since your birthdate is July 18, 2008 (per IdentityPanel.tsx), should these hardcoded ages be replaced with dynamic date-based calculations or evergreen phrasing?
+- The Skill Tree section states you are "currently upgrading these skills. Work in progress." Is this still accurate, or have those updates been completed?
+- Are you still pursuing your IT degree at UDST, or are there newer experiences/roles that should be added to the constants file?
+- Does the "Zombie PC" project or "Self-Driving RC Car" have newer milestones or updates that should be reflected?
+- Is the downloaded résumé/CV file linked on the site still your most current version?
+
+4. Recommended Non-Visual Next Actions
+- replace hardcoded age references with dynamic or evergreen wording
+- review and update project status text in constants
+- verify résumé link target is the latest version
+- remove "currently" phrasing if skill upgrading is no longer a work in progress
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
