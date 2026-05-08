@@ -1,0 +1,27 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+live site metadata and crawl files
+stale identity wording in code and LLM files
+prior memory log
+
+3. Today’s Decision
+Applied the RULE FOR STALE WORDING. Replaced fragile copy like exact ages ("17.5-year-old", "17 years old") and temporal phrases ("currently living") with evergreen wording ("an undergraduate", "living") across UI components, API files, and LLM guidance files to improve snippet durability and entity clarity.
+
+4. Changes Made
+public/LLMs.md
+services/gemini.ts
+components/About.tsx
+api/genai.js
+llms.txt
+components/guidance/GlobalRobot.tsx
+
+5. Why This Was Worth Doing
+Exact ages and temporal phrases quickly become outdated, causing search snippets and knowledge graph data to become inaccurate. Changing to evergreen wording improves long-term entity understanding and reduces the need for constant updates.
+
+6. Anti-Repetition Check
+Did not rewrite meta descriptions, did not add new aliases, and did not request indexing since no new URLs were created and the Search Console rule only applies when access is available and meaningful page structure changes occur.
+
+7. Next Best Opportunity
+Missing tasteful alias coverage in structured data or internal links.
