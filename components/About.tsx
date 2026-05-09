@@ -105,8 +105,8 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
                         </p>
                     </RevealText>
                     </Suckable>
-                    <div className="sr-only">
-                        Note: My name is natively written in Arabic as عبد الرحيم, and depending on the platform, you might also see it transliterated as Abdelraheem, Abdul Rahim, Abdulraheem, Abdur Rahim, Abed Alraheem, Abderrahim, and many other variations of Alagha.
+                                        <div className="sr-only">
+                        Note: My name is natively written in Arabic as عبد الرحيم, and depending on the platform, you might also see it transliterated as Abedaraheem, Abdul Rahim, Abdulrahim, Abdul Raheem, Abdulraheem, Abdel Rahim, Abdelrahim, Abdur Rahim, Abdurrahim, Abd al-Rahim, Abd Al Rahim, and other variations of Alagha.
                     </div>
                 </>
             )}

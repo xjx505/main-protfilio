@@ -30,7 +30,7 @@ const Home: React.FC = () => {
       </Helmet>
       
       {/* SEO Semantic Context (Invisible to users, visible to bots) */}
-      <div className="sr-only">
+            <div className="sr-only">
         <h1>Abedalraheem Alagha (عبد الرحيم) - IT Student & Robotics Researcher</h1>
         <p>
           Abedalraheem Alagha is an Information Technology student at the University of Doha for Science and Technology (UDST) in Qatar. 
