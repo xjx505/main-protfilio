@@ -1,0 +1,25 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- Reviewed the list of allowed variants in the DAILY SEO MAINTENANCE TASK.
+- Checked `index.html` schema JSON-LD where there were previously 53 unapproved aliases under `alternateName`.
+- Checked `components/About.tsx`, which had unapproved aliases.
+- Checked `public/cv.html` for deprecated keywords meta tags.
+
+3. Today's Decision
+The single highest-impact action chosen today is to cleanse all unapproved name variations from `index.html` schema, and `components/About.tsx`, substituting them with exactly and only the authorized name variations to concentrate entity signals appropriately. I also removed the `meta keywords` in `public/cv.html` as it's an anti-pattern.
+
+4. Changes Made
+- `index.html`: Cleaned up the `alternateName` array inside the schema JSON-LD, retaining only the 12 approved variations.
+- `components/About.tsx`: Updated the sr-only note with only the 12 approved variations.
+- `public/cv.html`: Deleted the `meta name="keywords"` tag as it's an anti-pattern.
+
+5. Why This Was Worth Doing
+By purging unapproved and excessive aliases from the JSON-LD schema and on-page content, we strengthen the search engine's understanding of the entity's core identities without risking spam penalties. This concentrates link equity and entity signals toward the owner's true aliases.
+
+6. Anti-Repetition Check
+No previous reports were available, ensuring this is the first execution. I made sure to clean up existing aliases rather than just spamming new ones, complying with the anti-spam and name-variation rules.
+
+7. Next Best Opportunity
+Review internal linking strategy to ensure that the newly consolidated name signals are strongly associated with the main entity page.
