@@ -1,0 +1,31 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Age and "Currently": The age is hardcoded as "17.5-year-old" and states "currently living in Qatar" in multiple places (`api/genai.js`, `llms.txt`, `components/About.tsx`). This implies the age claim will become stale, and "currently" statements are relative-time phrases that should be confirmed.
+  - Why it may be outdated: 17.5 is highly specific and likely to be stale soon if not already. "currently living" is a time-bound claim.
+  - Confidence: High
+  - Evidence location(s): `api/genai.js` line 8, `llms.txt` line 18, `components/About.tsx` line 97.
+- Timeline "Currently" and Dates: Several files list "2025 - Present - UDST" for education (`constants.ts`, `llms.txt`). While this might be current, "Present" and "2025" dates warrant a check since time progresses.
+  - Why it may be outdated: Uses "Present" or future-facing year which is a relative-time marker.
+  - Confidence: Medium
+  - Evidence location(s): `constants.ts`, `llms.txt` line 57 & 64.
+- Ongoing/Work In Progress Skills: `components/SkillTree.tsx` claims "Note: I am currently upgrading these skills. Work in progress."
+  - Why it may be outdated: "Currently upgrading" is a relative time phrase.
+  - Confidence: Medium
+  - Evidence location(s): `components/SkillTree.tsx` line 653.
+
+3. Questions for Owner
+- Is your age (17.5 years old) still accurate, or should age references be removed entirely in favor of date-stable phrasing?
+- Are you still "currently living in Qatar" and attending UDST, or have your location or educational status changed?
+- Should the "currently upgrading these skills. Work in progress" note in the Skill Tree be removed or updated if the upgrades are complete?
+- Is your Autonomous Vehicle research (the "main project") still ongoing, or should it be marked completed/paused?
+- Are there any new projects or achievements you'd like to feature instead of the current items (e.g., Zombie PC, Rubber Ducky)?
+
+4. Recommended Non-Visual Next Actions
+- remove highly specific age-based wording (17.5 years old) in favor of date-stable phrasing
+- replace relative phrases like "currently living" or "currently upgrading" with evergreen alternatives
+- verify education end-dates and update "Present" tags if graduated or moved
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
