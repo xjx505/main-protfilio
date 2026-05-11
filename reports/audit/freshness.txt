@@ -1,0 +1,33 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Exact Age Reference ("17.5-year-old")
+- Why it may be outdated: Ages change linearly; "17.5" is highly fragile and already potentially outdated depending on the current date. It appears in the main UI and AI instructions.
+- Confidence: High
+- Evidence location(s): `components/About.tsx`, `api/genai.js`, `services/gemini.ts`
+
+- Item: "Currently living in Qatar" and "IT Student at UDST"
+- Why it may be outdated: Relies on current status. While likely true given the graduation year (2025-Present in constants.ts), it's worth verifying if the status has shifted.
+- Confidence: Low
+- Evidence location(s): `components/About.tsx`, `api/genai.js`, `services/gemini.ts`, `public/LLMs.md`, `constants.ts`
+
+- Item: High School Timeline Dates
+- Why it may be outdated: `constants.ts` lists "Jassim Bin Hamad" as "Aug 2023 - June 2025" and UDST as "Sep 2025 - Present". Depending on the exact current date, this timeline may need to be strictly defined as past vs present.
+- Confidence: Medium
+- Evidence location(s): `constants.ts` (EDUCATION array)
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should all age references be replaced with date-stable phrasing (e.g., "an undergraduate IT student")?
+- Are you currently actively enrolled at UDST as of the current date, and should the "2025 - Present" timeline remain as is?
+- Is the "Jassim Bin Hamad" graduation timeline ("June 2025") now in the past and officially complete?
+- Are there any new projects, awards, or recent milestones from UDST that should be added to the portfolio?
+- Is the 28-page QRDI research paper still your most recent major research output, or is there newer research to highlight?
+
+4. Recommended Non-Visual Next Actions
+- Replace exact age ("17.5") with an evergreen phrase like "an undergraduate" in `components/About.tsx`, `api/genai.js`, and `services/gemini.ts`.
+- Update the EDUCATION timeline in `constants.ts` to reflect the transition from High School to University if June 2025 has passed.
+- Standardize the spelling of the research program ("QRDI InnoLite" vs "QRDI InnoLight") between `api/genai.js` and `services/gemini.ts` to ensure AI consistency.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
