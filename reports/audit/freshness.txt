@@ -1,0 +1,33 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age stated as "17.5-year-old"
+- Why it may be outdated: Specific fractional ages quickly become incorrect.
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `public/LLMs.md`, `llms.txt`
+
+- Item: Present roles/timelines ("2025 - Present" / "Sep 2025 - Present")
+- Why it may be outdated: Multiple roles listed as present (e.g., UDST). Need to verify if the student is still actively studying and whether "Sep 2025 - Present" is a future-dated typo or correct.
+- Confidence: Medium
+- Evidence location(s): `constants.ts`, `public/LLMs.md`, `llms.txt`
+
+- Item: "Currently living in Qatar"
+- Why it may be outdated: Residence location might change. Need to verify.
+- Confidence: Medium
+- Evidence location(s): `api/genai.js`, `public/LLMs.md`, `llms.txt`
+
+3. Questions for Owner
+- Is your age still "17.5", or should this be updated to a date-stable phrasing like "an undergraduate"?
+- Is "Sep 2025 - Present" for your UDST education correct, or is there a typo in the start year?
+- Are you still currently living in Qatar, and actively pursuing your IT degree at UDST?
+- Should the "2023 – Present" timeline in your CV for personal projects be updated with any newer milestones?
+- Do any of the projects marked as "Present" or "Ongoing" need to be marked as completed?
+
+4. Recommended Non-Visual Next Actions
+- Replace the exact age "17.5-year-old" with evergreen phrasing in the LLM definitions and system prompts.
+- Confirm and adjust the "Sep 2025" start dates if they are typos.
+- Review project milestones for 2024/2025 updates.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
