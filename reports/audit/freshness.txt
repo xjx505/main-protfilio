@@ -1,0 +1,31 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Exact age references ("17.5-year-old", "17 years old").
+  - Why it may be outdated: Ages change constantly; hardcoded exact ages quickly become stale.
+  - Confidence: High
+  - Evidence location(s): `services/gemini.ts`, `api/genai.js`, `components/guidance/GlobalRobot.tsx`, `public/LLMs.md`.
+- Item: High school graduation dates ("Aug 2023 - June 2025" for Jassim Bin Hamad).
+  - Why it may be outdated: If the current date approaches or passes June 2025, this will look stale, especially alongside "Sep 2025 - Present" for UDST. It creates a narrow window where the timeline looks factually incorrect if not updated on exactly that date.
+  - Confidence: Medium
+  - Evidence location(s): `constants.ts` (EDUCATION array).
+- Item: "Currently living in Qatar" and "Currently upgrading these skills" language.
+  - Why it may be outdated: "Currently" is a fragile time phrase that requires manual checking to ensure it remains true.
+  - Confidence: Medium
+  - Evidence location(s): `components/About.tsx`, `components/SkillTree.tsx`, `public/LLMs.md`.
+
+3. Questions for Owner
+- Is your age still stated correctly anywhere on the site (17.5 / 17), or should age references be removed entirely in favor of evergreen phrasing?
+- Are you still on track for the dates listed for Jassim Bin Hamad (ending June 2025) and UDST (starting Sep 2025), or do these need adjustment?
+- Should the "currently living in Qatar" and "currently upgrading these skills" language be rewritten to be more date-stable?
+- Is the "Self-Driving RC Car" project still ongoing, or should its latest milestones be updated?
+- Is the linked CV (`public/cv.html`) up to date with your latest accomplishments and timelines?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing across all text files and prompts
+- review and adjust education timeline dates in `constants.ts` and `public/cv.html` for evergreen framing
+- refresh status wording ("currently", "present") to minimize future maintenance
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
