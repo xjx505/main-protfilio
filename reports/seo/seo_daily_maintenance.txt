@@ -1,0 +1,22 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- live site metadata and crawl files
+- snippets and text copy that might contain fragile factual statements
+
+3. Today's Decision
+Discovered fragile wording ("17.5-year-old" and "17 years old") scattered across identity facts and metadata (e.g. LLMs.md, about section, api, guidance data). This violates the "Stale Wording" rule as it creates snippet durability issues as the owner ages. I decided to replace this with the evergreen wording "undergraduate" / "an undergraduate".
+
+4. Changes Made
+- Changed "17.5-year-old" to "undergraduate" in `public/LLMs.md`, `llms.txt`, `components/About.tsx`, `api/genai.js`, and `services/gemini.ts`.
+- Changed "17 years old." to "an undergraduate." in `components/guidance/GlobalRobot.tsx`.
+
+5. Why This Was Worth Doing
+Snippets and search context won't be suddenly incorrect next month or year. It aligns with the owner's status as an IT student in university and improves branded search relevance by focusing on evergreen identity statements instead of fragile ones.
+
+6. Anti-Repetition Check
+I did not rewrite the meta description or add any new aliases, as coverage seems sufficient and previous work has likely been done in that area.
+
+7. Next Best Opportunity
+Review internal link clarity and anchor text for the research projects.
