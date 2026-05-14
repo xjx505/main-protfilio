@@ -65,13 +65,16 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Too many requests. Limit is 25 questions per day.' });
   }
 
-  const { input } = req.body || {};
+  const { input, systemInstruction } = req.body || {};
   if (!input) return res.status(400).json({ error: 'Missing input' });
 
   // 2. API Key Check (Server-Side Only)
-  const apiKey = process.env.API_KEY || 'AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns';
+  const apiKey = process.env.API_KEY;
 
   try {
+    if (!apiKey) {
+      throw new Error('API_KEY environment variable is not configured.');
+    }
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
     
     const response = await fetch(url, {
@@ -84,7 +87,7 @@ export default async function handler(req, res) {
           parts: [{ text: input }]
         }],
         systemInstruction: {
-          parts: [{ text: SYSTEM_PROMPT }]
+          parts: [{ text: systemInstruction || SYSTEM_PROMPT }]
         },
         generationConfig: {
           temperature: 0.7,
