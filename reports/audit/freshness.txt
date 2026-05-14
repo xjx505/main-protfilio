@@ -1,0 +1,25 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Age (17.5 years old)
+- Why it may be outdated: Uses a specific fractional age (17.5) which quickly becomes outdated compared to a date-of-birth or evergreen phrasing (e.g., an undergraduate). Found in AI instructions and LLMs context.
+- Confidence: High
+- Evidence location(s): api/genai.js, public/LLMs.md, llms.txt
+
+- Item: "Currently living in Qatar" and "currently upgrading these skills"
+- Why it may be outdated: Uses "currently" which may become stale if location or skill focus changes.
+- Confidence: Medium
+- Evidence location(s): components/About.tsx, components/SkillTree.tsx, api/genai.js, public/LLMs.md, llms.txt
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should these references be replaced with date-stable phrasing (like 'an undergraduate') to avoid becoming quickly outdated?
+- Are you still currently living in Qatar, or has your location changed?
+- Are you still 'currently upgrading' the IoT skills mentioned in the Skill Tree?
+
+4. Recommended Non-Visual Next Actions
+- Replace exact fractional age (17.5) with evergreen phrasing (e.g., an undergraduate student) across AI prompts and context files.
+- Update location status if it has changed, or remove "currently" for a more stable "living in Qatar".
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
