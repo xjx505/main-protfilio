@@ -1,0 +1,5 @@
+Visual Impact Assessment: Guaranteed zero user-facing impact
+
+Files to touch:
+1. services/gemini.ts: Modifying how data is fetched from the server; the returned response schema and values remain unchanged.
+2. api/genai.js: Removing a hardcoded API key from backend server code. If the key is missing, it fails gracefully throwing an error inside the try-catch block, resulting in a pre-existing 500 JSON schema returned, maintaining UI stability.

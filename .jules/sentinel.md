@@ -1,0 +1,4 @@
+## 2024-05-18 - [Exposed GenAI API Key in Source]
+**Vulnerability:** A hardcoded Google GenAI API key was found in `services/gemini.ts` and `api/genai.js`.
+**Learning:** Hardcoding secrets inside source files poses a critical risk of exposing the key to unauthorized use, which can lead to quota exhaustion and financial impact. Even if it was meant for "production without environment variables," it's a severe anti-pattern, especially since `services/gemini.ts` runs on the client-side. The Strict Visual Immutability Contract is in place, so the *visual behavior* when a key is missing must be preserved.
+**Prevention:** Always use environment variables for sensitive keys and securely proxy API requests through the backend where the key is securely injected from the environment. Remove any fallback hardcoded keys.
