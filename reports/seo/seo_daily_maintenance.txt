@@ -1,0 +1,20 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+Live site metadata and crawl files, stale identity wording in About section, AI prompts, and LLM text files.
+
+3. Today's Decision
+Action chosen: Remove the fragile copy "a 17.5-year-old" across multiple files to ensure snippet durability over time.
+
+4. Changes Made
+public/LLMs.md, services/gemini.ts, components/About.tsx, api/genai.js, and llms.txt.
+
+5. Why This Was Worth Doing
+Replaces fragile exact-age text with evergreen identity copy ("an undergraduate"). This prevents stale snippets in Google search results and ensures consistent identity understanding over time without needing constant updates.
+
+6. Anti-Repetition Check
+Did not repeat index requests or name-variant spraying. The "stale copy" replace action targets files that have not been modified for this text before.
+
+7. Next Best Opportunity
+Review internal link clarity or broken canonical signals.
