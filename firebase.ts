@@ -1,13 +1,11 @@
-
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, getDocs, where, setDoc, doc, getDocFromServer } from 'firebase/firestore';
 import { getAuth, signInAnonymously, setPersistence, browserLocalPersistence, onAuthStateChanged } from 'firebase/auth';
 
-// Hardcoded Firebase configuration for production reliability
 const firebaseConfig = {
   projectId: "gen-lang-client-0187126137",
   appId: "1:56563545698:web:d4120f04c0a586cc7c033b",
-  apiKey: "AIzaSyC3wzgXdcPkmZQmcNHPdlXIpQ1QSM0xmzw",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: "gen-lang-client-0187126137.firebaseapp.com",
   storageBucket: "gen-lang-client-0187126137.firebasestorage.app",
   messagingSenderId: "56563545698",
