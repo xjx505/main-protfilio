@@ -1,0 +1,27 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Previous daily SEO logs (none found)
+- Searched codebase for stale phrasing (found exact ages "17.5-year-old", "17 years old" violating Rule for Stale Wording)
+
+3. Today's Decision
+Replaced fragile copy detailing specific ages with the evergreen wording "undergraduate". This ensures snippet durability and aligns with the Rule for Stale Wording constraint which harms snippet generation. This action targets Priority 4 (Weak homepage identity copy and stale snippet-causing text).
+
+4. Changes Made
+Modified the following files:
+- public/LLMs.md
+- services/gemini.ts
+- components/About.tsx
+- api/genai.js
+- llms.txt
+- components/guidance/GlobalRobot.tsx
+
+5. Why This Was Worth Doing
+Snippets displaying exact ages become technically obsolete as the year progresses, causing SERP display inconsistencies or misleading users. By upgrading to "undergraduate", the entity copy remains durably accurate over time, improving entity clarity.
+
+6. Anti-Repetition Check
+First execution of this task; no repeating actions. Checked all listed files to ensure this change wasn't redundant and was comprehensive.
+
+7. Next Best Opportunity
+Review and add schema markup for missing/approved name variants to improve alias coverage (Priority 6).
