@@ -1,0 +1,18 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Hardcoded exact age.
+  - Why it may be outdated: Uses highly specific static age ("17.5-year-old" / "17 years old") which will expire as time passes.
+  - Confidence: High
+  - Evidence location(s): `api/genai.js` ("17.5-year-old") and `components/guidance/GlobalRobot.tsx` ("17 years old").
+
+3. Questions for Owner
+- Are you still 17.5 years old, or should age references be updated to a date-stable phrasing (e.g. year of birth or "undergraduate")?
+- In `components/guidance/GlobalRobot.tsx`, the robot introduces you as "17 years old". Should this be synced with the 17.5 in `genai.js`, or removed entirely for stability?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
