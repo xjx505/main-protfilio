@@ -1,0 +1,44 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Exact Age
+- Why it may be outdated: "17.5-year-old" is very fragile and specific. It likely became inaccurate shortly after being written.
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`
+
+- Item: University/School status
+- Why it may be outdated: `constants.ts` says "Pursuing a degree in Information Technology" at UDST for 2025-Present, but the prompt in `api/genai.js` and `services/gemini.ts` says "I am applying to CMU-Q (Carnegie Mellon University in Qatar). It's my dream school". Which one is current?
+- Confidence: High
+- Evidence location(s): `constants.ts`, `api/genai.js`, `services/gemini.ts`
+
+- Item: Exact year / Relative dates
+- Why it may be outdated: In `components/constants.ts` under `EDUCATION`, `UDST` has timeframe "Sep 2025 - Present" but `Jassim Bin Hamad` has timeframe "Aug 2023 - June 2025". Are we past June 2025?
+- Confidence: Medium
+- Evidence location(s): `constants.ts`
+
+- Item: Relative timeframe "currently"
+- Why it may be outdated: "currently living in Qatar", "currently working on" language in `llms.txt`, `api/genai.js`, `services/gemini.ts`, `components/About.tsx`.
+- Confidence: Low
+- Evidence location(s): Multiple files
+
+- Item: QRDI spelling discrepancy
+- Why it may be outdated: `api/genai.js` says `QRDI InnoLite` but `services/gemini.ts` says `QRDI InnoLight`. This is a consistency problem.
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`
+
+3. Questions for Owner
+- Should we replace the specific age ("17.5-year-old") in the AI prompts with a date-stable phrase (e.g., "an undergraduate" or "an IT student")?
+- Are you currently attending UDST or applying to CMU-Q? The AI prompts and `constants.ts` are conflicting.
+- Can we align the spelling of the QRDI publication? Is it "InnoLite" (as in api/genai.js) or "InnoLight" (as in services/gemini.ts)?
+- Is the "Sep 2025 - Present" timeline in constants.ts accurate for UDST, or does that need to be adjusted based on the current date?
+- Are the relative phrases like "currently living in Qatar" still accurate and preferred, or should we switch to something less time-dependent?
+
+4. Recommended Non-Visual Next Actions
+- update biography facts in AI prompts to remove exact age.
+- replace outdated timeline wording in `constants.ts` and AI prompts to reflect accurate school status.
+- fix the spelling inconsistency of QRDI InnoLite/InnoLight across files.
+- remove age-based wording in favor of date-stable phrasing.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
