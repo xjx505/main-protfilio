@@ -1,0 +1,24 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+Priority B: live site metadata, snippet-causing text, and stale identity wording across UI, AI system prompts, and static markdown assets. Found multiple instances of fragile copy ("17.5-year-old", "17 years old").
+
+3. Today's Decision
+Replaced fragile exact-age wording ("17.5-year-old", "17 years old") with evergreen phrasing ("undergraduate" / "an undergraduate.") in the site's copy, API files, and context files. This directly follows the Rule for Stale Wording to improve snippet durability and entity understanding.
+
+4. Changes Made
+api/genai.js
+public/LLMs.md
+services/gemini.ts
+components/guidance/GlobalRobot.tsx
+components/About.tsx
+
+5. Why This Was Worth Doing
+Replacing exact ages with evergreen copy ("undergraduate") prevents snippet-causing text from becoming stale, ensures the entity profile stays accurate longer, and prevents the AI from hallucinating incorrect ages as time passes.
+
+6. Anti-Repetition Check
+Did not modify the exact approved aliases or attempt to inject them randomly into headings today. Did not duplicate yesterday's edits (since this is the first execution).
+
+7. Next Best Opportunity
+Missing alias coverage in structured data, or missing tastefull alias coverage if current is lacking.
