@@ -1,0 +1,3 @@
+Guaranteed zero user-facing impact
+Target files: components/ReviewSection.tsx
+Justification: Modifying console.error and error object generation logic does not affect any user-visible UI elements, rendering, formatting, or styling.
