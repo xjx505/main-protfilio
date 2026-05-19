@@ -28,19 +28,6 @@ const Home: React.FC = () => {
         <meta name="description" content="Explore the official portfolio of Abedalraheem Alagha (عبد الرحيم), an IT student and robotics researcher in Qatar specializing in autonomous systems, Python, and creative fabrication." />
         <link rel="canonical" href="https://abed.page/" />
       </Helmet>
-      
-      {/* SEO Semantic Context (Invisible to users, visible to bots) */}
-      <div className="sr-only">
-        <h1>Abedalraheem Alagha (عبد الرحيم) - IT Student & Robotics Researcher</h1>
-        <p>
-          Abedalraheem Alagha is an Information Technology student at the University of Doha for Science and Technology (UDST) in Qatar. 
-          He specializes in autonomous vehicles, computer vision, and social robotics. His technical stack includes Python, C++, ROS, 
-          YOLOv8, and LiDAR integration on edge devices like the Jetson Nano, ESP32, and Arduino. He is a published researcher with 
-          QRDI InnoLite, focusing on sustainable tech and machine learning. He also has experience as a Robotics Instructor at the 
-          Qatar Foundation and led the Science Research Group. His skills span web development (React, HTML, CSS), embedded systems, 
-          IoT, and cybersecurity.
-        </p>
-      </div>
 
       <Hero />
       <Marquee />
