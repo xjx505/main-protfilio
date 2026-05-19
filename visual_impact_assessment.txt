@@ -1,0 +1,6 @@
+Guaranteed zero user-facing impact
+
+Target files:
+- components/ReviewSection.tsx
+
+Justification: The `authInfo` property is strictly used for logging details in the console or passed internally to the ErrorBoundary. The UI only checks `parsed.operationType` in `ErrorBoundary.tsx` to render errors. Stripping PII from the logs avoids exposing sensitive data while preserving identical presentation of error boundaries to the user.
