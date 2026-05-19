@@ -1,0 +1,23 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- Priority B: snippet-quality issues and stale identity wording (hidden text blocks using .sr-only and display: none).
+- Priority B: bloated alternateName schema in JSON-LD.
+
+3. Today's Decision
+Removed all hidden text blocks (violating SPAM/ABUSE rules) from frontend components and public assets, and streamlined the bloated Name-Variation array in JSON-LD down to the exact 12 approved variants to clean up indexing blockers and avoid unnatural alias stuffing.
+
+4. Changes Made
+- Modified index.html to truncate alternateName array to approved variants.
+- Modified pages/Home.tsx, components/About.tsx, components/Hero.tsx, components/Contact.tsx to remove .sr-only hidden text and fix h1 semantics.
+- Modified public/cv.html to remove hidden name variation section.
+
+5. Why This Was Worth Doing
+Hidden text violates Google's spam policies and risks algorithmic suppression. The bloated name variation array far exceeded minimum placements, diluting entity clarity and risking keyword stuffing flags.
+
+6. Anti-Repetition Check
+Did not just rewrite meta descriptions or alter identity sentences. Specifically eliminated structural spam signals.
+
+7. Next Best Opportunity
+Missing or weak structured data for identity (Priority 3) or stale snippet-causing text (Priority 4).

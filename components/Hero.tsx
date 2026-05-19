@@ -13,11 +13,6 @@ const Hero: React.FC = () => {
 
   return (
     <section id="intro" className="relative flex flex-col justify-start overflow-hidden px-6 md:px-12 lg:px-24 pb-20 border-b border-white/5 min-h-[90vh]">
-      
-      {/* 
-        INVISIBLE SEO HEADER 
-      */}
-      <h1 className="sr-only">Abedalraheem Alagha | Official Portfolio</h1>
 
       <InteractiveGrid className="z-0" />
 
@@ -43,9 +38,9 @@ const Hero: React.FC = () => {
           
           <Suckable className="mb-6 md:mb-8 flex justify-center lg:justify-start">
             <RevealText delay={0}>
-              <h2 className={`font-display text-sm md:text-2xl lg:text-4xl font-medium tracking-wide px-4 py-2 ${isWindows ? 'bg-[#c0c0c0] text-black border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white rounded-none' : 'text-gray-400 border border-white/10 rounded-full bg-black/30 backdrop-blur-sm'}`}>
+              <h1 className={`font-display text-sm md:text-2xl lg:text-4xl font-medium tracking-wide px-4 py-2 ${isWindows ? 'bg-[#c0c0c0] text-black border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white rounded-none' : 'text-gray-400 border border-white/10 rounded-full bg-black/30 backdrop-blur-sm'}`}>
                 <span className={`${isWindows ? 'text-[#000080]' : 'text-accent'} mr-2`}>{isWindows ? 'C:\\>' : 'root@abed:~$'}</span> {isWindows ? 'HELLO_WORLD.EXE' : 'Hello World.'}
-              </h2>
+              </h1>
             </RevealText>
           </Suckable>
 
