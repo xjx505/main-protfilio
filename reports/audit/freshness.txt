@@ -1,0 +1,61 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Exact age claim ("17.5-year-old")
+  Why it may be outdated: Age constantly changes and is highly fragile.
+  Confidence: High
+  Evidence location(s): llms.txt
+
+- Item: Current location claim ("currently living in Qatar")
+  Why it may be outdated: Residency status might change.
+  Confidence: Medium
+  Evidence location(s): llms.txt
+
+- Item: Exact age claim ("17.5-year-old")
+  Why it may be outdated: Age constantly changes and is highly fragile.
+  Confidence: High
+  Evidence location(s): components/About.tsx
+
+- Item: Current location claim ("currently living in Qatar")
+  Why it may be outdated: Residency status might change.
+  Confidence: Medium
+  Evidence location(s): components/About.tsx
+
+- Item: Exact age claim ("17.5-year-old")
+  Why it may be outdated: Age constantly changes and is highly fragile.
+  Confidence: High
+  Evidence location(s): api/genai.js
+
+- Item: Current location claim ("currently living in Qatar")
+  Why it may be outdated: Residency status might change.
+  Confidence: Medium
+  Evidence location(s): api/genai.js
+
+- Item: Exact age claim ("17.5-year-old")
+  Why it may be outdated: Age constantly changes and is highly fragile.
+  Confidence: High
+  Evidence location(s): services/gemini.ts
+
+- Item: Current location claim ("currently living in Qatar")
+  Why it may be outdated: Residency status might change.
+  Confidence: Medium
+  Evidence location(s): services/gemini.ts
+
+- Item: Ongoing learning claim ("currently upgrading these skills")
+  Why it may be outdated: "Currently" implies a point in time.
+  Confidence: Medium
+  Evidence location(s): components/SkillTree.tsx
+
+3. Questions for Owner
+- Is your exact age ('17.5-year-old') still accurate, or should this be replaced with a date-stable phrase (like 'an undergraduate' or birth year)?
+- Are you still 'currently living in Qatar'?
+- Is the statement 'currently upgrading these skills' still the best representation of your current focus?
+
+4. Recommended Non-Visual Next Actions
+- Remove exact age references in favor of evergreen phrasing (e.g., 'a student').
+- Verify the location statement is still accurate.
+- Adjust 'currently' phrasing to be more timeless.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
