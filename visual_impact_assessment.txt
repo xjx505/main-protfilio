@@ -1,0 +1,8 @@
+Guaranteed zero user-facing impact (excluding intended evergreen wording change).
+
+Target files:
+- public/LLMs.md: Non-visual file. Safe.
+- services/gemini.ts: Non-visual API file. Safe.
+- api/genai.js: Non-visual backend file. Safe.
+- llms.txt: Non-visual text file. Safe.
+- components/About.tsx: Changing "a 17.5-year-old" to "an undergraduate". Allowed text change, maintains existing layout and structure. Safe.
