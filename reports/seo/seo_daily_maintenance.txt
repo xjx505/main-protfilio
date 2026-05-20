@@ -1,0 +1,25 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Found fragile age text ("17.5-year-old") in public/LLMs.md, services/gemini.ts, components/About.tsx, api/genai.js, and llms.txt.
+- Stale phrasing like exact ages leads to snippet degradation and requires constant manual updating.
+
+3. Today's Decision
+Action: Replace fragile "17.5-year-old" phrasing with evergreen wording ("an undergraduate") across the codebase to adhere to the Rule for Stale Wording and improve identity robustness.
+
+4. Changes Made
+- public/LLMs.md
+- services/gemini.ts
+- components/About.tsx
+- api/genai.js
+- llms.txt
+
+5. Why This Was Worth Doing
+Replacing fragile age copy with evergreen text ensures snippet durability and consistent entity presentation over time. This prevents search results from showing outdated personal facts, maintaining the site's authority and relevance for the owner's identity.
+
+6. Anti-Repetition Check
+First run. No repetition.
+
+7. Next Best Opportunity
+Review alias coverage across all pages to ensure the approved name variations are naturally and appropriately integrated without keyword stuffing.
