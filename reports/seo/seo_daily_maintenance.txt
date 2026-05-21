@@ -1,0 +1,25 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+Priority B: Stale identity wording ("17.5-year-old") found across frontend copy (components/About.tsx) and AI/LLM instruction files (public/LLMs.md, services/gemini.ts, api/genai.js, llms.txt).
+
+3. Today’s Decision
+Replaced the fragile, snippet-harming specific age wording ("17.5-year-old") with evergreen phrasing ("an undergraduate"). This follows the Rule for Stale Wording to improve snippet durability and entity clarity.
+
+4. Changes Made
+Modified the following files:
+- public/LLMs.md
+- services/gemini.ts
+- components/About.tsx
+- api/genai.js
+- llms.txt
+
+5. Why This Was Worth Doing
+Specific age figures become outdated rapidly and cause search snippets to look stale or factually inconsistent over time. Evergreen copy improves snippet durability and maintains entity clarity without needing constant maintenance.
+
+6. Anti-Repetition Check
+Did not repeat recent index requests or duplicate alias injections. The focus was entirely on evergreen entity copy update. No prior SEO run has addressed this specific fragile copy.
+
+7. Next Best Opportunity
+Review and potentially improve open graph meta signals for key projects if they lack specific descriptive copy.
