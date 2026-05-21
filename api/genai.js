@@ -69,9 +69,11 @@ export default async function handler(req, res) {
   if (!input) return res.status(400).json({ error: 'Missing input' });
 
   // 2. API Key Check (Server-Side Only)
-  const apiKey = process.env.API_KEY || 'AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns';
-
   try {
+    const apiKey = process.env.API_KEY;
+    if (!apiKey) {
+      throw new Error('Missing API_KEY environment variable');
+    }
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
     
     const response = await fetch(url, {
