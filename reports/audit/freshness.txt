@@ -1,0 +1,36 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Exact age "17.5-year-old" / "17 years old"
+- Why it may be outdated: Time-sensitive wording that will inevitably become stale.
+- Confidence: High
+- Evidence location(s): public/LLMs.md:19, services/gemini.ts:6, components/About.tsx:71, components/guidance/GlobalRobot.tsx:29, api/genai.js:8
+
+- Item: "currently living in Qatar"
+- Why it may be outdated: Location status might change, though maybe less volatile than age. Also includes "currently".
+- Confidence: Medium
+- Evidence location(s): public/LLMs.md:21, services/gemini.ts:6, components/About.tsx:97, api/genai.js:8
+
+- Item: "Note: I am currently upgrading these skills. Work in progress."
+- Why it may be outdated: Status update that may no longer be true.
+- Confidence: Medium
+- Evidence location(s): components/SkillTree.tsx:653
+
+- Item: "The System Timeline. It is currently encrypted."
+- Why it may be outdated: Status might have changed.
+- Confidence: Low
+- Evidence location(s): components/guidance/GlobalRobot.tsx:54
+
+3. Questions for Owner
+- Should the exact age of "17.5" and "17" be replaced with a date-stable phrase across the site and API prompts?
+- Are you still an Information Technology student at the University of Doha for Science and Technology?
+- Are you still residing in Qatar, or has your location changed?
+- Are you still actively "upgrading" the skills mentioned in the Skill Tree section, or should that note be updated/removed?
+
+4. Recommended Non-Visual Next Actions
+- Replace explicit age references ("17.5-year-old") with stable phrases (e.g., "Information Technology student") across all text files.
+- Consider removing or adjusting "currently" references if they no longer apply.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
