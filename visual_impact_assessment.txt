@@ -1,0 +1,8 @@
+Guaranteed zero user-facing impact
+Target files:
+- api/genai.js: Replaces fragile age/location wording in backend system prompt.
+- services/gemini.ts: Replaces fragile age/location wording in client-side system prompt string without altering logic.
+- llms.txt: Updates text-only file for LLM scrapers.
+- public/LLMs.md: Updates markdown text for LLM scrapers.
+- components/About.tsx: Replaces fragile "currently living" wording in existing text node without altering HTML/JSX layout structure.
+- components/SkillTree.tsx: Replaces fragile "currently upgrading" wording in existing text node without altering HTML/JSX layout structure.

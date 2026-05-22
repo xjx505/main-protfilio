@@ -650,7 +650,7 @@ const SkillTree: React.FC = () => {
       {/* UPGRADE NOTE - Applies to both views */}
       <div className="mt-8 text-center pointer-events-auto relative z-20 px-4">
           <p className="text-gray-500 font-mono text-[9px] md:text-xs uppercase tracking-wider bg-card/50 px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/5 inline-block backdrop-blur-sm">
-              Note: I am currently upgrading these skills. Work in progress.
+              Note: I am continually upgrading these skills. Work in progress.
           </p>
       </div>
 
