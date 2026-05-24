@@ -1,0 +1,4 @@
+## 2023-10-24 - Remove hardcoded GenAI API key
+**Vulnerability:** A hardcoded Google Gemini API key was found in `api/genai.js` as a fallback, which would leak the secret if the serverless function ever exposed source or was migrated.
+**Learning:** Hardcoded fallbacks are dangerous. It was likely placed there for local dev convenience or a mistaken attempt at production resilience. Under the Visual Immutability Contract, failing securely via `throw new Error()` inside the existing `try...catch` block ensures that missing env variables trigger the masked JSON fallback (`{ reply: "My brain connection is a bit fuzzy right now. Try again?" }`) instead of unhandled 500 errors that break the UI structure.
+**Prevention:** Always use environment variables for secrets. Ensure API keys are validated early in serverless functions (inside the try/catch) to trigger planned fallback schemas rather than crashing the handler.
