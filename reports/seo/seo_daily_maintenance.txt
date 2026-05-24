@@ -1,0 +1,25 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Priority B: live site metadata and on-page text
+- snippet-quality issues: Stale identity wording ("17.5-year-old" and "17 years old") discovered in components/About.tsx, components/guidance/GlobalRobot.tsx, api/genai.js, services/gemini.ts, and public/LLMs.md.
+
+3. Today's Decision
+Replaced fragile, age-specific terminology with evergreen terms ("an undergraduate"). This prevents the snippets and LLM context from becoming factually incorrect as time passes, meeting the "Rule for Stale Wording".
+
+4. Changes Made
+- public/LLMs.md
+- components/About.tsx
+- components/guidance/GlobalRobot.tsx
+- api/genai.js
+- services/gemini.ts
+
+5. Why This Was Worth Doing
+Fixing stale age copy directly improves entity clarity and ensures long-term snippet durability. It avoids the site presenting outdated facts in search results or generative summaries.
+
+6. Anti-Repetition Check
+No prior daily SEO run was found in memory. Replaced text directly to ensure evergreen entity context, deliberately avoiding adding more aliases or repeatedly rewriting meta descriptions.
+
+7. Next Best Opportunity
+Verify indexing and structured data signals via Google Search Console to monitor the propagation of the evergreen identity copy.
