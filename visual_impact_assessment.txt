@@ -1,0 +1,3 @@
+Visual Impact Assessment: Guaranteed zero user-facing impact.
+Target files: api/genai.js
+Justification: Modifying backend serverless function error handling logic and removing a hardcoded API key. The endpoint will still return the visually immutable JSON response format (`{ reply: "My brain connection is a bit fuzzy right now. Try again?" }`) upon failure, which the frontend gracefully handles without visual changes.
