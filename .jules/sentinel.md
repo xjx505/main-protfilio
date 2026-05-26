@@ -1,0 +1,4 @@
+## 2025-02-28 - Removed hardcoded API_KEY from genai endpoint
+**Vulnerability:** A hardcoded Google Gemini API key was present as a fallback in `api/genai.js`, which would be pushed to the repository and could be exploited to bypass server-side rate limits and incur unauthorized usage charges.
+**Learning:** Fallback variables for environments without configuration management can accidentally leak production secrets in serverless API routes. Removing them directly might crash the route, so throwing an explicit Error is needed to leverage existing error handling and mask it gracefully.
+**Prevention:** Use strictly enforced environment variables via `process.env`. If a key is missing, throw an error inside the `try...catch` block so the fallback JSON payload is returned instead of crashing with a 500 HTML response.
