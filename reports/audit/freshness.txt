@@ -1,0 +1,37 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age / Persona Definition
+  - Why it may be outdated: Listed specifically as "17.5-year-old" in multiple AI configuration files. This is a very fragile, time-sensitive fact.
+  - Confidence: High
+  - Evidence location(s): `api/genai.js`, `services/gemini.ts`
+
+- Item: University Timeline
+  - Why it may be outdated: "UDST (Sep 2025 - Present)" in `constants.ts` / "IT Student (2025 - Present - UDST)". September 2025 is in the future relative to typical current timelines, suggesting it might be an expected future event framed as "Present" or there's a timeline mismatch.
+  - Confidence: High
+  - Evidence location(s): `constants.ts`, `public/LLMs.md`
+
+- Item: High School Timeline
+  - Why it may be outdated: "Jassim Bin Hamad (Aug 2023 - June 2025)" is marked as a past/ending event, while the bio in `LLMs.md` and `cv.html` might not clearly transition this status if it is currently June 2025 or later.
+  - Confidence: Medium
+  - Evidence location(s): `constants.ts`
+
+- Item: Resume/CV expected dates
+  - Why it may be outdated: The `public/cv.html` says "University GPA pending first-term (Jan 2026)". This might be outdated or too forward-looking.
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`
+
+3. Questions for Owner
+- Since your age is hardcoded as "17.5-year-old" for the AI persona, should we update this to a date-stable phrasing (like "a university student") or what is your current age?
+- Your education timeline lists "UDST (Sep 2025 - Present)", but Sep 2025 may be in the future. Should this be updated to "Expected Sep 2025" or are you currently attending?
+- The CV mentions "University GPA pending first-term (Jan 2026)". Is this timeline still accurate, or does it need adjustment based on your current enrollment status?
+- Your High School timeline says "Jassim Bin Hamad (Aug 2023 - June 2025)". Have you officially graduated, and should we update the language to reflect this?
+
+4. Recommended Non-Visual Next Actions
+- Update the AI system prompts to use evergreen language for age.
+- Adjust timeline wording in `constants.ts` and `public/LLMs.md` to clarify current vs. future educational statuses.
+- Update `public/cv.html` with accurate enrollment/graduation dates.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
