@@ -1,0 +1,4 @@
+## 2024-05-24 - HTML Injection in Serverless Email Endpoint
+**Vulnerability:** The `/api/contact.js` endpoint accepted `name` and `message` strings directly from POST requests and interpolated them unescaped into HTML strings using Nodemailer, enabling HTML injection in the email body.
+**Learning:** Even serverless endpoints acting as pass-throughs for third-party services (like sending emails) are susceptible to injection attacks if they assemble HTML dynamically. Furthermore, missing explicit string coercion in sanitization functions allows type-bypass vulnerabilities via arrays or objects.
+**Prevention:** Implement a standard HTML escaping utility function (e.g., `sanitizeHTML`) that enforces strict string coercion (`String(str)`) before applying regex-based entity replacement on all user-supplied content injected into HTML templates.
