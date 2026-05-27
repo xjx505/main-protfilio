@@ -1,0 +1,27 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Crawl/index files (`robots.txt`, `sitemap.xml`)
+- Component files and copy, scanning for fragile snippet-harming wording
+- Alias coverage across site content
+- Homepage identity structured data and primary meta elements
+
+3. Today's Decision
+Discovered fragile, exact-age copy ("17.5-year-old") hardcoded across multiple critical files (`components/About.tsx`, `llms.txt`, `public/LLMs.md`, `services/gemini.ts`, `api/genai.js`). Decided to replace this with the evergreen wording ("an undergraduate").
+
+4. Changes Made
+- Modified `components/About.tsx`
+- Modified `llms.txt`
+- Modified `public/LLMs.md`
+- Modified `services/gemini.ts`
+- Modified `api/genai.js`
+
+5. Why This Was Worth Doing
+Exact-age claims in the site copy degrade snippet quality quickly as they go stale. Moving to "undergraduate" stabilizes the relevance and accuracy of entity extraction over the next few years, directly adhering to the Rule for Stale Wording and ensuring consistency across AI instructions and site metadata.
+
+6. Anti-Repetition Check
+Did not attempt any meta description rewrites, title tag edits, or indexing requests, recognizing there's no evidence of indexing changes or needs yet. Did not force alias additions, as current alias coverage appears sufficient and doesn't need unnecessary padding.
+
+7. Next Best Opportunity
+Review external links/sameAs properties and internal structure to check if more distinct anchor text is needed for specific key pages, assuming the owner hasn't shifted priorities.
