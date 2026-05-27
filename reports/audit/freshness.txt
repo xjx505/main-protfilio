@@ -1,0 +1,26 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Exact Age ("17.5-year-old")
+- Why it may be outdated: Ages, particularly those using fractional values ("17.5"), are highly fragile and quickly become inaccurate over time.
+- Confidence: High
+- Evidence location(s): `components/About.tsx:71`, `public/LLMs.md:19`, `api/genai.js:8`, `services/gemini.ts:6`, `llms.txt:18`
+
+- Item: University Status and Application Target ("UDST" vs "CMU-Q")
+- Why it may be outdated: Multiple locations state the owner is a "student at UDST" (e.g. 2025 - Present), yet AI system prompts claim they are "applying to CMU-Q (Carnegie Mellon University in Qatar)" as their "dream school." This creates a conflict between current status and active application goals.
+- Confidence: High
+- Evidence location(s): `components/About.tsx`, `llms.txt`, `public/LLMs.md`, `pages/Home.tsx` (UDST) vs `api/genai.js:20`, `services/gemini.ts:18` (CMU-Q)
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should all age references be replaced with date-stable phrasing (e.g., birth year or just "undergraduate student")?
+- Are you currently enrolled at UDST, or are you actively applying to CMU-Q as stated in the AI persona instructions? How should this be standardized across the portfolio?
+- Is the timeline statement "2025 - Present" for UDST accurate given the current date?
+- Are the references to "currently living in Qatar" still accurate?
+
+4. Recommended Non-Visual Next Actions
+- Replace the fragile "17.5-year-old" string across all files (including API prompts, LLM texts, and About component) with evergreen wording like "an undergraduate" or just "Information Technology student", pending owner confirmation.
+- Standardize the university affiliation across the site and API prompts to resolve the UDST vs. CMU-Q conflict.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
