@@ -6,7 +6,7 @@ Moderate improvement completed
 - stale identity wording ("17.5-year-old" found in multiple files)
 
 3. Today's Decision
-Replaced fragile, rapidly dating copy ("17.5-year-old") with evergreen phrasing ("undergraduate") across UI components, markdown profiles, and AI instructions.
+Replaced fragile, rapidly dating copy ("17.5-year-old") with evergreen phrasing ("an undergraduate") across UI components, markdown profiles, and AI instructions.
 
 4. Changes Made
 - components/About.tsx
