@@ -1,0 +1,44 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age claim
+- Why it may be outdated: The prompt in `api/genai.js` and `services/gemini.ts` lists Abed as "17.5-year-old". A fractional age is fragile and very quickly goes out of date.
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`
+
+- Item: "Currently working on" / Project status
+- Why it may be outdated: The "Self-Driving RC Car" project is mentioned as ongoing and there are mentions of building the future of autonomous systems, but the paper states he "published a 28-page research paper", implying some conclusion. The `public/cv.html` says 2023-Present for "Social Robotics & Computer Vision". The `public/LLMs.md` says "student at UDST, building the future of autonomous systems."
+- Confidence: Medium
+- Evidence location(s): `public/cv.html`, `public/LLMs.md`, `constants.ts`
+
+- Item: High School Timeline / Graduation Year
+- Why it may be outdated: `constants.ts` and `public/LLMs.md` state "Jassim Bin Hamad (Aug 2023 - June 2025)", which would mean high school graduation is around June 2025. It also states "UDST (Sep 2025 - Present)". We do not know what the current date is compared to these dates, but hardcoding "Present" for a future date (Sep 2025) is problematic if it is currently before Sep 2025, or confusing if it is past that date. `public/cv.html` says UDST Expected 2030 and GPA pending first-term (Jan 2026).
+- Confidence: High
+- Evidence location(s): `constants.ts`, `public/LLMs.md`, `public/cv.html`
+
+- Item: Robotics Instructor internship status
+- Why it may be outdated: `public/cv.html` says "09/2025 - 12/2025" for Robotics Instructor at Qatar Foundation School. If it's currently 2024, this date is in the future but described as a completed/ongoing internship experience.
+- Confidence: Medium
+- Evidence location(s): `public/cv.html`
+
+- Item: Spelling consistency of QRDI InnoLite / InnoLight
+- Why it may be outdated/inconsistent: `api/genai.js` says "QRDI InnoLite. (Spelled exactly: I-n-n-o-L-i-t-e)". `services/gemini.ts` says "QRDI InnoLight. (Spelled exactly: I-n-n-o-L-i-g-h-t)". `public/cv.html` says "QRDI InnoLight" and `index.html` says "QRDI InnoLite".
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`, `public/cv.html`, `index.html`
+
+3. Questions for Owner
+- Should the specific age "17.5" in the AI prompts be replaced with an evergreen statement like "an undergraduate student", or is the exact age still accurate?
+- Are the dates for UDST (Sep 2025 - Present) and the Robotics Instructor internship (09/2025 - 12/2025) correct, or are they future dates that need adjustment?
+- What is the correct spelling of the research organization: "QRDI InnoLite" or "QRDI InnoLight"? There is a discrepancy between files.
+- Is the "Self-Driving RC Car" project still ongoing ("Present"), or should it be marked as completed?
+- Is the CV file `public/cv.html` still the latest version, considering the future dates listed for education and internships?
+
+4. Recommended Non-Visual Next Actions
+- Replace the fragile age wording ("17.5-year-old") in the AI prompts with a stable alternative once confirmed.
+- Unify the spelling of QRDI InnoLite / InnoLight across `api/genai.js`, `services/gemini.ts`, `index.html`, and `public/cv.html` based on the owner's answer.
+- Correct the timeline dates in `constants.ts`, `public/LLMs.md`, and `public/cv.html` if they are incorrectly listed in the future.
+- Update project statuses if they have been completed or paused.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
