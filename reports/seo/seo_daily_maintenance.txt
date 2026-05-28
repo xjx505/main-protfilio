@@ -1,0 +1,25 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- live site metadata and crawl files (Priority B)
+- stale identity wording ("17.5-year-old" found in multiple files)
+
+3. Today's Decision
+Replaced fragile, rapidly dating copy ("17.5-year-old") with evergreen phrasing ("undergraduate") across UI components, markdown profiles, and AI instructions.
+
+4. Changes Made
+- components/About.tsx
+- public/LLMs.md
+- llms.txt
+- services/gemini.ts
+- api/genai.js
+
+5. Why This Was Worth Doing
+Removes fragile text that harms snippet durability. Search engines and AI overviews extracting profile facts will now find stable, evergreen phrasing instead of an exact age that quickly becomes incorrect, improving entity consistency over time.
+
+6. Anti-Repetition Check
+No previous reports exist. Action chosen targets a systemic copy issue rather than repeating low-impact meta tag tweaks.
+
+7. Next Best Opportunity
+Missing tasteful alias coverage / identity structured data expansion.
