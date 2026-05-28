@@ -1,0 +1,6 @@
+Visual Impact Assessment
+Guaranteed zero user-facing impact
+
+Target Files:
+- .jules/sentinel.md: A backend markdown file for internal developer notes.
+- api/genai.js: A serverless backend endpoint isolated from the frontend DOM/CSS; the logic change preserves the fallback JSON schema used by the UI.
