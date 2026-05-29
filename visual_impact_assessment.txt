@@ -1,0 +1,4 @@
+Guaranteed zero user-facing impact.
+Files changed:
+- components/ReviewSection.tsx: Safe. Removed sensitive user data from console logs and internal error payloads, which does not affect UI rendering or text structure.
+- .jules/sentinel.md: Safe. Internal non-deployed documentation file.
