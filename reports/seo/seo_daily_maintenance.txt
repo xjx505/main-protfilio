@@ -1,0 +1,26 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Live site text in `components/About.tsx`, `components/guidance/GlobalRobot.tsx`, `api/genai.js`, `services/gemini.ts`, and `public/LLMs.md`.
+- Snippet-causing text across the application.
+- Found fragile age copy ("17.5-year-old" and "17 years old").
+
+3. Today's Decision
+Replaced fragile exact-age text ("17.5-year-old" / "17 years old") with evergreen wording ("undergraduate" / "An undergraduate.") across the frontend components, API scripts, and documentation files to improve snippet durability and consistency.
+
+4. Changes Made
+- `components/About.tsx`
+- `components/guidance/GlobalRobot.tsx`
+- `api/genai.js`
+- `services/gemini.ts`
+- `public/LLMs.md`
+
+5. Why This Was Worth Doing
+Exact ages become factually incorrect over time and harm snippet durability in search results. Replacing them with evergreen text like "undergraduate" ensures the snippet remains accurate and maintains entity clarity over a multi-year timeframe.
+
+6. Anti-Repetition Check
+I did not repeat any meta description rewrites or pointless alias stuffing, as no evidence was found to justify them, focusing solely on the newly identified stale identity wording issue.
+
+7. Next Best Opportunity
+Review and potentially clean up stale alias variants across `components/NameVariants.tsx` to maintain search understanding coverage optimally.
