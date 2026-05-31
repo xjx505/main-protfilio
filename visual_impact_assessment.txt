@@ -1,0 +1,7 @@
+Guaranteed zero user-facing impact.
+Files changed:
+- public/LLMs.md: Static markdown, zero layout impact.
+- llms.txt: Static text, zero layout impact.
+- components/About.tsx: Replacing text content only, zero layout impact.
+- services/gemini.ts: Updating prompt string only, zero layout impact.
+- api/genai.js: Updating prompt string only, zero layout impact.

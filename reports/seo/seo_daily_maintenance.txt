@@ -1,0 +1,24 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+Priority B: stale identity wording
+
+3. Today's Decision
+Replace the fragile '17.5-year-old' copy with the evergreen 'an undergraduate' to ensure snippet durability over time.
+
+4. Changes Made
+public/LLMs.md
+llms.txt
+components/About.tsx
+services/gemini.ts
+api/genai.js
+
+5. Why This Was Worth Doing
+Removes fragile text that harms snippet durability over time as it goes out of date.
+
+6. Anti-Repetition Check
+Did not rewrite meta descriptions, edit the same identity sentence unnecessarily, or add more aliases.
+
+7. Next Best Opportunity
+Missing or broken robots/sitemap/canonical signals, or alias coverage if there are still valuable variants missing.
