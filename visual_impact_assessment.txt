@@ -1,0 +1,3 @@
+Guaranteed zero user-facing impact.
+Files touched:
+- components/ReviewSection.tsx: The modification strictly removes sensitive Personally Identifiable Information (PII) extraction and attachment from the `handleFirestoreError` payload. This data was only used for error logs. Removing it does not change the UI structure, content, styles, animations, or the visible error feedback provided to the user.
