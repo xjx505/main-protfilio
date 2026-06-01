@@ -1,0 +1,24 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Priority B: Stale identity wording ("17.5-year-old") found across codebase (api/genai.js, services/gemini.ts, public/LLMs.md, components/About.tsx) that harms snippet durability.
+- Rule for Stale Wording: Replace exact ages with evergreen phrasing ("an undergraduate").
+
+3. Today's Decision
+Replaced the fragile, hardcoded string "17.5-year-old" with the evergreen phrase "an undergraduate" across AI configurations, LLMs.md, and the About component to ensure snippet durability and factual consistency as time passes.
+
+4. Changes Made
+- api/genai.js
+- services/gemini.ts
+- public/LLMs.md
+- components/About.tsx
+
+5. Why This Was Worth Doing
+Updating fragile age-related copy ensures that as time passes, search snippets and LLM interactions remain accurate without requiring constant manual updates. "undergraduate IT student" is an evergreen entity descriptor that strengthens identity association long-term.
+
+6. Anti-Repetition Check
+I did not rewrite meta descriptions, robots.txt, or sitemap.xml, as they were not the highest priority. I did not add any new name variations to avoid alias spamming. I focused strictly on stale entity wording.
+
+7. Next Best Opportunity
+Review indexing blockers or missing canonical/robots signals if new Search Console data becomes available, or evaluate the homepage identity copy for further structural improvements.
