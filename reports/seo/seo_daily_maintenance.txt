@@ -1,0 +1,25 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+Priority B: live site metadata, snippet-quality issues, stale identity wording
+
+3. Today's Decision
+Replaced fragile stale wording "17.5-year-old" and "17 years old" with evergreen wording "undergraduate" and "An undergraduate student." across identity copy, including component files, API, AI services, and text files. This improves snippet durability and prevents out-of-date content from appearing in search results over time.
+
+4. Changes Made
+api/genai.js
+components/About.tsx
+components/guidance/GlobalRobot.tsx
+llms.txt
+public/LLMs.md
+services/gemini.ts
+
+5. Why This Was Worth Doing
+By removing fragile, age-specific copy, we ensure the site's identity statements remain accurate and evergreen. This improves entity clarity and prevents stale snippet generation in search results.
+
+6. Anti-Repetition Check
+This is the first run, so there is no repetition to avoid. Future runs will reference this.
+
+7. Next Best Opportunity
+Review indexing blockers and crawl clarity for priority aliases.
