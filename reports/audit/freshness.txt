@@ -1,0 +1,30 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Age ("17.5-year-old")
+- Why it may be outdated: Ages change and fractions of a year quickly become inaccurate.
+- Confidence: High
+- Evidence location(s): `services/gemini.ts` ("You are a 17.5-year-old IT student")
+
+- Item: "Currently living in Qatar" and "Student at UDST"
+- Why it may be outdated: While possibly still true, "currently" references need periodic validation. Also, the CV notes "Jassim Bin Hamad (Aug 2023 - June 2025)" and "UDST (Sep 2025 - Present)". It is currently June 2024, but UDST says "Sep 2025 - Present".
+- Confidence: Medium
+- Evidence location(s): `public/LLMs.md`, `constants.ts`, `services/gemini.ts`
+
+- Item: "Applying to CMU-Q"
+- Why it may be outdated: Application seasons pass, and the outcome may now be known.
+- Confidence: Medium
+- Evidence location(s): `services/gemini.ts`
+
+3. Questions for Owner
+- Is the age "17.5-year-old" in the AI prompt still accurate, or should it be updated to an age-stable phrase (like a birth year)?
+- The timeline for UDST is listed as "Sep 2025 - Present", but Jassim Bin Hamad is "Aug 2023 - June 2025". Are you currently at Jassim Bin Hamad or UDST?
+- Are you still in the process of applying to CMU-Q, or has this status changed?
+
+4. Recommended Non-Visual Next Actions
+- update biography facts (age, current school) in internal prompts and LLMs.md
+- replace age-based wording with date-stable phrasing where possible
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
