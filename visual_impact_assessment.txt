@@ -1,0 +1,3 @@
+Guaranteed zero user-facing impact for backend/LLM files, non-visual impact for frontend files.
+Target files: components/About.tsx, public/LLMs.md, services/gemini.ts, api/genai.js, llms.txt
+Justification: Replacing fragile age text with evergreen copy "an undergraduate". The only frontend component is About.tsx which changes a single word and does not affect the layout or structure. Other files are backend prompts or markdown files.
