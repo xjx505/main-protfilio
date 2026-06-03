@@ -1,0 +1,4 @@
+Visual Impact Assessment: Guaranteed zero user-facing impact.
+Target Files:
+- api/genai.js: Backend serverless endpoint; modifications to error handling securely return the same fallback JSON schema, preserving identical frontend behavior.
+- .jules/sentinel.md: Internal documentation file; not part of the build or deployed application.
