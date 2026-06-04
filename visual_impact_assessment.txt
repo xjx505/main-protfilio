@@ -1,0 +1,7 @@
+Visual Impact Assessment
+Guaranteed zero user-facing impact.
+Files targeted: api/genai.js
+Justification: This is a backend API route; enforcing the environment variable securely within the try-catch block ensures it fails with the expected JSON fallback schema, maintaining the visual immutability contract.
+Files changed: api/genai.js
+Why non-user-facing: Server-side validation logic does not affect frontend UI or styles.
+Risks considered and rejected: Crashing the function outside the try-catch block was rejected as it would cause an unformatted 500 HTML error page which visually alters the frontend handling.
