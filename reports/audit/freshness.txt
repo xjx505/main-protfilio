@@ -1,0 +1,26 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Age / Age-like claims
+- Why it may be outdated: The portfolio mentions the age "17.5-year-old" in multiple places (`api/genai.js`, `services/gemini.ts`, `components/About.tsx`) and "17 years old" in `components/guidance/GlobalRobot.tsx`. This is a time-sensitive claim that will become factually incorrect.
+- Confidence: High
+- Evidence location(s): `api/genai.js` (line 12), `services/gemini.ts` (line 10), `components/About.tsx` (line 62), `components/guidance/GlobalRobot.tsx` (line 27).
+
+- Item: Timeline "Present" Dates
+- Why it may be outdated: The `constants.ts` file under `EXPERIENCES` lists "2025 - Present" for the "IT Student" role at "UDST" and under `EDUCATION` lists "Sep 2025 - Present" for "UDST". Wait, it's 2024 right now (as per other entries up to 2024, or maybe it's mid 2024). But wait, maybe the dates are accurate. However, hardcoding "Present" might become stale if the user graduates or changes roles. In `constants.ts`, the Jassim Bin Hamad education ends in "June 2025", and UDST starts "Sep 2025 - Present". This might mean the user is preparing to start in Sep 2025, or they are already a student and made a typo with the year.
+- Confidence: Medium
+- Evidence location(s): `constants.ts` (EXPERIENCES and EDUCATION constants).
+
+3. Questions for Owner
+- Is your age of "17.5-year-old" (or 17) still accurate, or should age references be removed in favor of a date-stable phrasing?
+- Are the dates in your Education timeline for UDST ("Sep 2025 - Present") correct, or should they be updated to reflect the current year?
+- Is the "Self-Driving RC Car" project still ongoing and supported by the UDST research grant, or are there new milestones/status updates to add?
+
+4. Recommended Non-Visual Next Actions
+- Remove age-based wording across AI persona files and the About section in favor of date-stable phrasing (e.g., "IT student").
+- Review and update timeline dates in `constants.ts` to ensure chronological accuracy for your education.
+- Refresh project status text for your research and hardware projects if there are new developments.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
