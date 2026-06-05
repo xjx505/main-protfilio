@@ -1,0 +1,8 @@
+Guaranteed zero user-facing impact.
+Files targeted:
+- components/guidance/GlobalRobot.tsx (Changing spoken text string in the guidance robot)
+- public/LLMs.md (Changing markdown text file consumed by LLMs)
+- api/genai.js (Changing API backend system prompt)
+- services/gemini.ts (Changing API client fallback system prompt)
+Justification:
+Replacing specific ages ("17.5-year-old", "17 years old") with evergreen wording ("an undergraduate") in system prompts and spoken script arrays does not modify UI layout, spacing, colors, or visible elements, safely adhering to the Visual Immutability Contract.

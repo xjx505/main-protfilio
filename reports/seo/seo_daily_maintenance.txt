@@ -1,0 +1,24 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Live site metadata and crawl files
+- Stale identity wording ("17.5-year-old", "17 years old") identified in components/guidance/GlobalRobot.tsx, public/LLMs.md, api/genai.js, and services/gemini.ts.
+
+3. Today's Decision
+Replaced fragile copy stating exact age ("17.5-year-old", "17 years old", "17") with evergreen wording ("an undergraduate", "as a student") to ensure snippet durability over time.
+
+4. Changes Made
+- components/guidance/GlobalRobot.tsx
+- public/LLMs.md
+- api/genai.js
+- services/gemini.ts
+
+5. Why This Was Worth Doing
+Removes fragile text causing snippets to go out-of-date, ensuring the AI persona facts and search index wording are permanently valid and more durable for entity clarity.
+
+6. Anti-Repetition Check
+No previous reports exist so no repetition occurred.
+
+7. Next Best Opportunity
+Missing or broken robots/sitemap/canonical signals, or Missing tasteful alias coverage.
