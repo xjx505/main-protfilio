@@ -1,0 +1,20 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+Live site metadata, crawl files, and stale identity wording across codebase (searched for "17.5-year-old").
+
+3. Today's Decision
+Replaced fragile age wording ("17.5-year-old") with evergreen phrasing ("an undergraduate") in user-facing components, AI prompts, and LLMs.md text to improve snippet durability and align with the Rule for Stale Wording.
+
+4. Changes Made
+Modified components/About.tsx, public/LLMs.md, api/genai.js, services/gemini.ts
+
+5. Why This Was Worth Doing
+Eliminates a fragile temporal fact that causes search snippet decay and ensures consistency across the UI, downloadable assets, and LLM instructions.
+
+6. Anti-Repetition Check
+Did not rewrite meta descriptions, add new aliases, or adjust structured data schema.
+
+7. Next Best Opportunity
+Review indexing and sitemap coverage for structural pages.
