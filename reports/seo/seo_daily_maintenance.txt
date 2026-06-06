@@ -1,0 +1,24 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Priority B: Stale identity wording ("17.5-year-old") found across main homepage component (`components/About.tsx`), LLM public files (`public/LLMs.md`, `llms.txt`), and backend AI config files (`services/gemini.ts`, `api/genai.js`).
+
+3. Today's Decision
+Replaced the fragile age wording ("17.5-year-old") with evergreen phrasing ("an undergraduate") across the codebase to ensure snippet durability over time and prevent stale facts from being generated or surfaced in snippets.
+
+4. Changes Made
+- `components/About.tsx`
+- `public/LLMs.md`
+- `llms.txt`
+- `services/gemini.ts`
+- `api/genai.js`
+
+5. Why This Was Worth Doing
+Eliminates snippet fragility and identity drift. Explicit age strings become stale annually and affect branded snippet accuracy and factual grounding for entity understanding.
+
+6. Anti-Repetition Check
+Intentionally avoided creating new variant coverage, since `alternateName` and `NameVariants.tsx` are already populated and adequate.
+
+7. Next Best Opportunity
+Missing tasteful alias coverage for remaining pages or internal linking improvements, assuming indexing and canonicalization remain healthy.
