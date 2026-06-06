@@ -1,0 +1,44 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age claim ("17.5-year-old")
+- Why it may be outdated: Fragile, highly specific age format is likely stale over time and spans multiple files (components/About.tsx, llms.txt, public/LLMs.md, api/genai.js, services/gemini.ts).
+- Confidence: High
+- Evidence location(s): components/About.tsx, llms.txt, public/LLMs.md, api/genai.js, services/gemini.ts
+
+- Item: Research paper spelling inconsistency
+- Why it may be outdated: api/genai.js spells it "QRDI InnoLite", but services/gemini.ts spells it "QRDI InnoLight", and public/cv.html uses both in the same section ("QRDI InnoLite" then "QRDI InnoLight").
+- Confidence: High
+- Evidence location(s): api/genai.js, services/gemini.ts, public/cv.html
+
+- Item: "Currently" living in Qatar / "Originally" from Gaza
+- Why it may be outdated: Uses time-sensitive language ("currently") across multiple AI persona and content files.
+- Confidence: Medium
+- Evidence location(s): llms.txt, public/LLMs.md, api/genai.js, services/gemini.ts, components/About.tsx
+
+- Item: Future dates presented as past/current
+- Why it may be outdated: `public/cv.html` says "University GPA pending first-term (Jan 2026)" but other files (like `constants.ts`) say IT Student is "Sep 2025 - Present" and "2025 - Present".
+- Confidence: Medium
+- Evidence location(s): public/cv.html, constants.ts
+
+- Item: Inconsistent current status dates
+- Why it may be outdated: constants.ts lists "Aug 2023 - June 2025" and then "Sep 2025 - Present". public/cv.html has roles ending in 2025. It is unclear what the exact present date/status is.
+- Confidence: High
+- Evidence location(s): constants.ts, public/cv.html
+
+3. Questions for Owner
+- Your age is listed exactly as "17.5" in multiple places (About.tsx, LLM personas, etc.). Should this be changed to an evergreen term like "an undergraduate" or updated?
+- The spelling for your published research venue is inconsistent ("QRDI InnoLite" vs "QRDI InnoLight"). Which one is correct so it can be standardized?
+- The CV states your GPA is pending the first term in "Jan 2026", but other timelines indicate your university started in Sep 2025. Are these dates still accurate?
+- Your "Science Research Group" Head role in the CV ended in "05/2025", and your "Robotics Instructor" role ended in "12/2025". Should these be updated or moved to past experience?
+- You use the word "currently" regarding your living situation in Qatar. Is this still true, or should we use date-stable wording?
+
+4. Recommended Non-Visual Next Actions
+- Replace the exact age ("17.5") with an evergreen term (e.g., "university student" or "undergraduate").
+- Standardize the spelling of the research venue (QRDI InnoLite vs InnoLight) across all files.
+- Update timeline dates and roles in constants.ts and public/cv.html to reflect the current year accurately.
+- Remove fragile "currently" language from biography sections and AI personas in favor of stable phrasing.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
