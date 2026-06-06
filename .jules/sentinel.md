@@ -1,0 +1,4 @@
+## 2024-06-06 - Enforcing Environment Variables in Serverless Endpoints while Preserving Fallback Schemas
+**Vulnerability:** A hardcoded generative AI API key ('AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns') was present in `api/genai.js` as a fallback.
+**Learning:** When enforcing missing environment variables in serverless API handlers (like `api/genai.js`), throwing an error outside the main `try...catch` block causes the function to crash entirely and return an unformatted 500 HTML error page, violating the expected JSON schema and potentially causing UI breakage. The error must be thrown inside the existing `try...catch` block to preserve visual immutability on 500 errors.
+**Prevention:** Always place validation logic that throws errors within the main `try...catch` block of a serverless handler, or ensure a global error handler catches all exceptions and formats them correctly according to the expected schema.
