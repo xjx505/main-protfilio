@@ -1,0 +1,35 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Specific age ("17 years old", "17.5-year-old")
+  - Why it may be outdated: Ages become outdated within a year.
+  - Confidence: High
+  - Evidence location(s): components/guidance/GlobalRobot.tsx, llms.txt, public/LLMs.md
+- Item: Current education status ("17.5-year-old Information Technology student at the University of Doha for Science and Technology (UDST)") and conflicting dates ("Jassim Bin Hamad (Aug 2023 - June 2025)", "UDST (Sep 2025 - Present)")
+  - Why it may be outdated: The dates indicate the student might still be in high school (Jassim Bin Hamad until June 2025) while simultaneously claiming to be a "FULL-TIME STUDENT" at UDST (Sep 2025 - Present). The "Present" date for UDST is set in the future (Sep 2025), which is chronologically inconsistent if viewed before Sept 2025.
+  - Confidence: High
+  - Evidence location(s): constants.ts, public/cv.html, llms.txt, public/LLMs.md
+- Item: Internship / Research Dates ("04/2024 – 05/2025" for Researcher, "09/2025 – 12/2025" for Mentorship Internship)
+  - Why it may be outdated: The Mentorship dates in CV are entirely in the future (Sep-Dec 2025), which might imply they are planned or that the year is incorrect. The Research role ends in May 2025, which may require status updates as it approaches.
+  - Confidence: Medium
+  - Evidence location(s): public/cv.html
+- Item: "Currently" / "Present" claims ("Currently living in Qatar", "Student at UDST, building the future")
+  - Why it may be outdated: These are inherently fragile to time and may conflict with the "Sep 2025 - Present" timeline if the user is not yet at UDST.
+  - Confidence: Medium
+  - Evidence location(s): components/About.tsx, llms.txt, public/LLMs.md
+
+3. Questions for Owner
+- Are you currently attending UDST, or will you start in September 2025? If starting later, should we rephrase your current status to reflect high school (Jassim Bin Hamad)?
+- Your age is listed as "17" and "17.5" in various places. Would you prefer replacing this with date-stable phrasing (like your birth year or "an undergraduate")?
+- The CV lists a mentorship internship from "09/2025 – 12/2025". Are these dates correct, or should they be updated to past/current dates?
+- Is the AV Research project still ongoing ("2023 – Present" in CV, but "04/2024 – 05/2025" under Researcher experience)?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing across AI prompts, global robot, and markdown files.
+- update timeline wording for UDST and Jassim Bin Hamad to reflect actual current enrollment status.
+- refresh project status text for AV Research.
+- review internship/mentorship dates in the CV.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
