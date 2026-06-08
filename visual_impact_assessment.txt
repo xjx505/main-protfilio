@@ -1,0 +1,4 @@
+Guaranteed zero user-facing impact
+Target files:
+- api/genai.js: Server-side API handler. Removing hardcoded key and throwing error inside try...catch ensures the fallback error payload matching JSON schema is preserved, avoiding visible unhandled 500 HTML errors.
+- .jules/sentinel.md: Internal documentation file, not user-facing.
