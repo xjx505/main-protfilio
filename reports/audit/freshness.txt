@@ -1,0 +1,33 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age listed as "17.5-year-old" / "17"
+- Why it may be outdated: Ages change rapidly. "17.5" is highly specific and likely stale.
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`, `llms.txt`, `public/LLMs.md`, `components/About.tsx`
+
+- Item: "currently living in Qatar"
+- Why it may be outdated: Living situations can change. The word "currently" is a time-sensitive flag.
+- Confidence: Medium
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`, `llms.txt`, `public/LLMs.md`
+
+- Item: "Beginner Programmer (2022)" and "Imam Khatib Middle School (Aug 2019 - Turkey)"
+- Why it may be outdated: These dates are years in the past. Are these still the most relevant timeline markers, or is there newer information missing?
+- Confidence: Low
+- Evidence location(s): `llms.txt`
+
+3. Questions for Owner
+- Is your age still "17.5", or should we replace this with a date-stable phrasing (e.g., "an undergraduate" or calculating from a birth year)?
+- Are you still currently living in Qatar, or has your location changed?
+- Should the timeline events from 2019 and 2022 be updated to include more recent milestones from 2023 or 2024?
+- Are you still a student at the University of Doha for Science and Technology (UDST)?
+- Is the 28-page research paper at QRDI still your most recent major publication, or are there newer papers to feature?
+
+4. Recommended Non-Visual Next Actions
+- Replace the hardcoded "17.5-year-old" and "17" with a date-stable age calculation or evergreen phrasing across all persona definitions (`api/genai.js`, `services/gemini.ts`, `llms.txt`, `public/LLMs.md`, `components/About.tsx`).
+- Review the `llms.txt` timeline and add entries for the current year.
+- Update the location text if no longer in Qatar, removing the word "currently" to make it more evergreen.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
