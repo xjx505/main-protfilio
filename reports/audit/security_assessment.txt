@@ -1,0 +1,14 @@
+VISUAL IMPACT ASSESSMENT
+Cannot guarantee zero user-facing impact; no change made.
+
+REASONING
+The target file `components/ReviewSection.tsx` is located in the `/components` directory, which is explicitly listed as a protected surface under the Strict Visual Immutability Contract. Modifying TSX files directly is forbidden as they are part of the frozen user-facing presentation layer.
+
+SECURITY FINDING
+Vulnerability: Full `auth.currentUser` object leakage in serialized error messages thrown from `components/ReviewSection.tsx` inside `handleFirestoreError`.
+Location: `components/ReviewSection.tsx` (lines ~86-98).
+Impact: Exposes PII like emails and Firebase UIDs to potentially external monitoring or browser console logs if the error propagates to the client.
+Recommended Fix (When Allowed): Replace the full auth object payload with a minimal metadata mapping: `{ isAuthenticated: !!auth.currentUser, isAnonymous: auth.currentUser?.isAnonymous }`.
+
+ACTION TAKEN
+No code was modified in the repository to strictly enforce the zero visual change policy. This security analysis report was generated instead.
