@@ -1,0 +1,31 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age "17.5-year-old" / "17 years old"
+- Why it may be outdated: Time-sensitive text is hardcoded across components/About.tsx, public/LLMs.md, api/genai.js, and components/guidance/GlobalRobot.tsx. As time passes, this becomes factually incorrect.
+- Confidence: High
+- Evidence location(s): components/About.tsx, public/LLMs.md, api/genai.js, components/guidance/GlobalRobot.tsx
+
+- Item: Timeline "Sep 2025 - Present"
+- Why it may be outdated: The education timeline in constants.ts claims "Sep 2025 - Present" for UDST, but the current date is before Sep 2025, or if it is currently after, it might be correct but looks suspicious as a future date or indicates it was written recently with a future date in mind.
+- Confidence: Medium
+- Evidence location(s): constants.ts
+
+- Item: "Currently living in Qatar"
+- Why it may be outdated: "Currently" statements become stale.
+- Confidence: Low
+- Evidence location(s): components/About.tsx, public/LLMs.md, api/genai.js
+
+3. Questions for Owner
+- Is your age (currently listed as "17.5" and "17" in various places) still accurate, or should age references be removed entirely in favor of an evergreen phrase?
+- The timeline for UDST is listed as "Sep 2025 - Present" in constants.ts. Is this date accurate, or should it be updated to reflect the actual start date?
+- Are you still "currently living in Qatar", and should we keep the word "currently"?
+
+4. Recommended Non-Visual Next Actions
+- Replace hardcoded age references with a date-stable phrase (e.g., "Information Technology student") across all UI and AI persona files.
+- Update timeline entry in constants.ts if the 2025 date is incorrect.
+- Remove the word "currently" from location statements to make them evergreen.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
