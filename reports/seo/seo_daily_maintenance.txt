@@ -1,0 +1,27 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Checked prior daily SEO maintenance run context (none found/clean slate).
+- Scanned repository for fragile/stale phrasing causing snippet durability issues (found "17.5-year-old" scattered across multiple files).
+- Reviewed "RULE FOR STALE WORDING" memory guidelines which explicitly call out "17.5" as a fragile fact to replace with "evergreen wording".
+
+3. Today's Decision
+Action: Replace all instances of "17.5-year-old" and related age-specific phrases ("at 17") with "an undergraduate" or "at a young age".
+Reasoning: "17.5-year-old" is fragile copy that degrades over time and hurts snippet accuracy. Replacing it with "an undergraduate" creates evergreen copy that does not need constant maintenance and improves long-term identity durability.
+
+4. Changes Made
+- public/LLMs.md
+- services/gemini.ts
+- components/About.tsx
+- api/genai.js
+- llms.txt
+
+5. Why This Was Worth Doing
+Strengthens entity clarity by removing rapidly stale facts from AI prompts, standard SEO meta tags, and visible on-page copy, ensuring search engine snippets and LLM overviews remain accurate without constant future touch-ups.
+
+6. Anti-Repetition Check
+No previous daily run reports found; no repetition of past work.
+
+7. Next Best Opportunity
+Review indexing blockers and schema structure in `index.html` and `vite.config.ts` for additional low-hanging structural entity improvements.
