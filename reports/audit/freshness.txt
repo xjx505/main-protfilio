@@ -1,0 +1,25 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Age / Persona definition
+- Why it may be outdated: The exact age "17.5-year-old" is hardcoded in multiple persona/AI files. It will inevitably become stale. Using date-stable phrasing is better.
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`, `llms.txt`
+
+- Item: "Currently living in Qatar" / "Currently working on" phrasing
+- Why it may be outdated: Uses "currently" which may rot if location/status changes without a timestamp.
+- Confidence: Medium
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`, `llms.txt`
+
+3. Questions for Owner
+- Should the hardcoded age "17.5" in the AI personas and `llms.txt` be updated to a date-stable phrase (e.g., "an undergraduate IT student" or a dynamic calculation)?
+- Are you still currently living in Qatar and at UDST, or have any of those details changed?
+- Are the project statuses for the research paper (QRDI InnoLite) and the assemblage/origami portfolios fully up to date, or is there recent work missing?
+
+4. Recommended Non-Visual Next Actions
+- Replace the fragile age string ("17.5-year-old") in `api/genai.js`, `services/gemini.ts`, and `llms.txt` with an evergreen descriptor once confirmed.
+- Verify that the downloadable files linked on the site (if any) are the latest versions compared to the achievements listed.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
