@@ -1,0 +1,6 @@
+Visual Impact Assessment
+Guaranteed zero user-facing impact
+
+Files to touch:
+1. api/genai.js: Modifies backend serverless handler logic for API keys and errors, which does not execute in the browser or affect frontend rendering.
+2. .jules/sentinel.md: Markdown documentation file for internal security learnings, which is never loaded or visible to the user.
