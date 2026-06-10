@@ -1,0 +1,21 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- live site metadata and crawl files
+- stale identity wording (searched for "currently", "years old", "recently", "age")
+
+3. Today's Decision
+Found fragile copy in GlobalRobot.tsx ("17 years old") and removed it to create evergreen wording, satisfying Priority 4 & 8.
+
+4. Changes Made
+components/guidance/GlobalRobot.tsx
+
+5. Why This Was Worth Doing
+Removing fragile exact ages prevents snippet staleness and out-of-date descriptions from appearing in search results over time, improving entity clarity.
+
+6. Anti-Repetition Check
+Did not repeat index requests or canonical checks; focused purely on discovering new stale text variations.
+
+7. Next Best Opportunity
+Review sameAs external references for broken links or check alias coverage in structured data.
