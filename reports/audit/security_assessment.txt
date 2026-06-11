@@ -1,0 +1,9 @@
+1. Security Vulnerability Assessment
+2. Files affected:
+   - components/ReviewSection.tsx
+3. Description:
+   - The error handler in components/ReviewSection.tsx logs the full auth.currentUser object, including sensitive PII like email and provider data, to the browser console and throws it as an error message.
+4. Attempted Fix:
+   - Tried to replace the logging logic to omit sensitive data.
+5. Aborted Fix:
+   - Because components/ReviewSection.tsx is a protected presentation layer file under the Strict Visual Immutability Contract, no modifications could be applied to it. The code has been restored.
