@@ -1,0 +1,22 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- live site metadata and crawl files
+- Spam/Abuse rules regarding hidden text
+- pages/Home.tsx codebase inspection
+
+3. Today's Decision
+Removed the hidden SEO block (`.sr-only`) in `pages/Home.tsx` to comply with the strict anti-spam policy against keyword stuffing and hidden text, preventing potential search engine penalties.
+
+4. Changes Made
+- pages/Home.tsx
+
+5. Why This Was Worth Doing
+Hidden text for SEO is a strong negative signal that can result in a manual penalty or algorithmic demotion by Google. Removing it protects the site's discoverability and entity clarity.
+
+6. Anti-Repetition Check
+No previous reports exist. Did not make arbitrary meta tag tweaks or unnecessary alias additions.
+
+7. Next Best Opportunity
+Update stale and fragile wording (e.g., "currently living") in `components/About.tsx` to evergreen phrasing to improve snippet durability.

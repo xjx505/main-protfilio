@@ -1,0 +1,9 @@
+Visual Impact Assessment:
+Guaranteed zero user-facing impact.
+Target files:
+- pages/Home.tsx: Safe because the modification only removes a hidden `.sr-only` element designed exclusively for bots, which has no visual rendering.
+
+After changes:
+Files changed: pages/Home.tsx.
+Why non-user-facing: The element removed had a CSS class that explicitly hid it from user presentation.
+Risks considered and rejected: Considered the risk of losing indexing keywords, but rejected because hidden text violates Google Spam/Abuse guidelines and replacing it with visible layout changes violates the Strict Visual Immutability Contract. The entity signals are already properly encoded in `index.html` via JSON-LD.
