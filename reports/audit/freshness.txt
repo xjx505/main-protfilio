@@ -1,0 +1,43 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Hardcoded exact age "17.5-year-old"
+  Why it may be outdated: Fragile wording; age changes constantly and 17.5 relies on a specific snapshot in time.
+  Confidence: High
+  Evidence location: `components/About.tsx` (Line 71)
+
+- Item: Hardcoded exact age "17 years old"
+  Why it may be outdated: Fragile wording; age changes constantly.
+  Confidence: High
+  Evidence location: `components/guidance/GlobalRobot.tsx` (Line 29)
+
+- Item: "Currently living in Qatar" and "currently upgrading these skills"
+  Why it may be outdated: "Currently" is relative and can become stale if status changes.
+  Confidence: Medium
+  Evidence location: `components/About.tsx` (Line 97), `components/SkillTree.tsx` (Line 274)
+
+- Item: "2025 - Present" and "Sep 2025 - Present" for UDST IT Student status
+  Why it may be outdated: The year 2025 is either current or upcoming, but "Sep 2025" implies a future start date that might not make sense depending on the current date, or requires confirmation if it represents an anticipated enrollment.
+  Confidence: Medium
+  Evidence location: `constants.ts` (Lines 44, 82)
+
+- Item: "Aug 2023 - June 2025" for Jassim Bin Hamad High School
+  Why it may be outdated: Depending on current date, graduation might have already occurred or is imminent.
+  Confidence: Medium
+  Evidence location: `constants.ts` (Line 76)
+
+3. Questions for Owner
+- Should the hardcoded ages ("17.5" and "17") be removed or replaced with an automated calculation based on birthdate or a stable descriptor (e.g., "Undergraduate IT student")?
+- For the UDST education entry, is "Sep 2025 - Present" accurate, or should it be updated if your enrollment has already begun or is confirmed for the future?
+- Is the graduation date for Jassim Bin Hamad ("June 2025") still accurate, and should the phrasing reflect that you have graduated once that date passes?
+- Are the "currently living in Qatar" and "currently upgrading these skills" statements still accurate?
+- Are the featured projects in `constants.ts` (like the Self-Driving RC Car and Scrap Robot Art) still the most up-to-date representation of your work, or are there newer milestones?
+
+4. Recommended Non-Visual Next Actions
+- Replace hardcoded ages with a robust, evergreen phrase (e.g., "Undergraduate IT student").
+- Verify and update the "2025 - Present" timeline entries to ensure accuracy relative to the current term.
+- Review the use of relative time words ("currently") to ensure they remain factually correct.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
