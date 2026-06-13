@@ -1,0 +1,3 @@
+Visual Impact Assessment: Guaranteed zero user-facing impact
+Files to touch: api/genai.js, .jules/sentinel.md
+Justification: api/genai.js is a server-side endpoint where throwing the error inside the existing try-catch preserves the predefined JSON error fallback handled by the client; .jules/sentinel.md is an internal developer journal that is not bundled or served to users.
