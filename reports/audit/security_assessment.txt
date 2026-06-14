@@ -1,0 +1,10 @@
+Guaranteed zero user-facing impact.
+Visual Impact Assessment: Cannot guarantee zero user-facing impact; no change made.
+
+Files targeted: components/ReviewSection.tsx
+
+Justification:
+The `components/ReviewSection.tsx` file contains a PII leakage vulnerability where the entire `auth.currentUser` object is serialized and logged upon a Firestore error. However, as this file is part of the protected presentation layer, code modifications are strictly forbidden under the Strict Visual Immutability Contract to prevent any possible user-facing impact.
+
+Finding:
+A security vulnerability (PII leakage) was discovered in `components/ReviewSection.tsx`. The error handler for `setDoc` exceptions serializes and logs the entire Firebase `auth.currentUser` object, exposing sensitive PII such as email addresses, provider details, and authentication tokens into the client-side console and potentially remote monitoring tools.
