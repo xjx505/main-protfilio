@@ -1,0 +1,21 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- `index.html` schema configuration contained >50 name variants in `alternateName` array, most of which were not part of the approved pool.
+- Project guidelines ("Name-variation work", "Approved Name Variation Pool") emphasize a clean identity mapping without "spraying aliases".
+
+3. Today's Decision
+Pruned the bloated `alternateName` list in `index.html`'s JSON-LD Schema to strictly match the approved name variation pool. This removes noise and unnatural keyword repetition while focusing authority on the correct variants.
+
+4. Changes Made
+- `index.html`
+
+5. Why This Was Worth Doing
+Strengthens identity clarity (Schema `Person`) by mapping the site to the owner's exact canonical and approved alias names, avoiding algorithmic confusion from 50+ auto-generated permutations.
+
+6. Anti-Repetition Check
+First time correcting schema name bloat. The alias coverage is now optimized to the precise approved list and does not need further expansion at this time.
+
+7. Next Best Opportunity
+Reviewing and standardizing the sameAs / external identity references (if necessary), or analyzing page title/meta descriptions against the primary canonical name.
