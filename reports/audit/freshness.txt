@@ -1,0 +1,28 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: University GPA status on CV
+- Why it may be outdated: CV states "University GPA pending first-term (Jan 2026)". It is currently June 2026, so the first term should be completed and a GPA should be available.
+- Confidence: High
+- Evidence location(s): `public/cv.html` line 205.
+
+- Item: Robotics Instructor Internship
+- Why it may be outdated: Listed on CV with dates "09/2025 – 12/2025". This is in the past, so it should not be an active/ongoing role, though it correctly lists an end date. Need to know if this was extended or is fully complete.
+- Confidence: Medium
+- Evidence location(s): `public/cv.html` line 241.
+
+3. Questions for Owner
+- Your CV mentions a pending university GPA for Jan 2026. Since it is now past Jan 2026, do you have an updated GPA to include, or should the pending note be removed?
+- You are listed as an IT Student at UDST (2025 - Present). Are there any recent projects or specific courses from the past semester to add to your portfolio/CV?
+- The Robotics Instructor role ended in Dec 2025. Was this extended, or is there a newer internship/role you would like to add?
+- In the "Research & Publications" section, your role is listed as "Lead Researcher" from "2023 - 2024". Are there any newer publications or ongoing research projects for 2025/2026?
+
+4. Recommended Non-Visual Next Actions
+- update the CV file to reflect the completed first term and include the new GPA.
+- review the 'present' timeline items in `constants.ts` to ensure they are still active.
+- add any new skills or technologies learned during the first year of university.
+- update project list if there are new projects from recent coursework.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
