@@ -1,0 +1,4 @@
+Visual Impact Assessment: Guaranteed zero user-facing impact.
+Files to touch:
+- api/genai.js: This is a backend serverless route; changes are isolated to internal logic and do not affect client-side rendering.
+- .jules/sentinel.md: This is an internal developer documentation file.
