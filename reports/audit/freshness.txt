@@ -1,0 +1,38 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Exact age "17.5-year-old" in AI prompts (api/genai.js, services/gemini.ts).
+  Why it may be outdated: Ages become outdated automatically; hardcoding "17.5" is highly fragile and likely stale or will be soon.
+  Confidence: High
+  Evidence location(s): `api/genai.js`, `services/gemini.ts`
+
+- Item: "Currently living in Qatar" in bio and AI prompt text.
+  Why it may be outdated: Uses "currently", which decays over time if circumstances change.
+  Confidence: Medium
+  Evidence location(s): `public/LLMs.md`, `components/About.tsx`, `api/genai.js`, `services/gemini.ts`
+
+- Item: "IT Student (2025 - Present - UDST)" & "Jassim Bin Hamad (Aug 2023 - June 2025)"
+  Why it may be outdated: Assumes transition to UDST in Sep 2025 and graduation in June 2025. It's either a future event framed as current, or the dates need validation based on the current real-world date.
+  Confidence: High
+  Evidence location(s): `public/LLMs.md`
+
+- Item: "currently upgrading these skills" note in SkillTree.
+  Why it may be outdated: Uses "currently" and "Work in progress" which often stay up indefinitely and become stale.
+  Confidence: Medium
+  Evidence location(s): `components/SkillTree.tsx`
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should age references be removed entirely in favor of date-stable phrasing?
+- Are you still currently living in Qatar?
+- Is the timeline for transitioning to UDST (Sep 2025) still accurate, and have you graduated from Jassim Bin Hamad (June 2025)?
+- Are you still "currently upgrading" the skills listed in the SkillTree, or can this placeholder be removed?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing (e.g. birth year or removal of age).
+- replace "currently living in Qatar" with "based in Qatar".
+- refresh education status text to match actual current enrollment.
+- remove "currently upgrading" wording if the upgrades are completed.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
