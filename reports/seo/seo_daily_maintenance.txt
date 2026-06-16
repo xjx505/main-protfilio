@@ -1,0 +1,25 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Stale identity wording (e.g., exact age "17.5" and temporal states like "currently living") was found directly in `components/About.tsx`, `llms.txt`, `public/LLMs.md`, `api/genai.js`, and `services/gemini.ts`.
+- Memory specifically highlighted these fragile text patterns as harming snippet durability.
+
+3. Today’s Decision
+Replaced fragile copy ("17.5-year-old" and "currently living") with evergreen wording ("an" and "based in") across both frontend and backend/LLM context files to improve snippet durability over time without violating hard design constraints.
+
+4. Changes Made
+- components/About.tsx
+- public/LLMs.md
+- llms.txt
+- api/genai.js
+- services/gemini.ts
+
+5. Why This Was Worth Doing
+Reduces the risk of search snippets and entity understanding becoming factually incorrect as time passes, which improves branded search relevance and entity clarity without requiring ongoing manual text updates.
+
+6. Anti-Repetition Check
+Did not modify `index.html` canonicals, meta tags, or add additional name variants, as coverage is already strong. Avoided spammy alias placements. Only targeted stale wording as explicitly permitted in the task guidelines.
+
+7. Next Best Opportunity
+Review broken or missing sameAs / external identity references, or internally verify schema.org markup if any other components reference hardcoded fragile text.
