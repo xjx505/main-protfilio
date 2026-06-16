@@ -1,0 +1,33 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age ("17.5-year-old")
+  Why it may be outdated: The system date is 2026, and high school graduation was listed as 2025. An age of 17.5 is likely outdated.
+  Confidence: High
+  Evidence location(s): components/About.tsx, public/LLMs.md, api/genai.js
+
+- Item: Experience dates framed as future or current
+  Why it may be outdated: CV lists "09/2025 – 12/2025" for Robotics Instructor and "04/2024 – 05/2025" for Science Research Group. It is now 2026, so these are in the past.
+  Confidence: High
+  Evidence location(s): public/cv.html
+
+- Item: "Currently upgrading" skills
+  Why it may be outdated: The note "Note: I am currently upgrading these skills. Work in progress." may be stale depending on how long it has been there.
+  Confidence: Medium
+  Evidence location(s): components/SkillTree.tsx
+
+3. Questions for Owner
+- Is your age still 17.5, or should the age references in About, LLMs.md, and genai.js be updated or removed entirely?
+- Are the roles in your CV (Robotics Instructor 09/2025–12/2025 and Research Department Head 04/2024–05/2025) now completed, and should they be updated to reflect past experience?
+- Are you still a student at UDST, and is your expected graduation still 2030?
+- Is the "currently upgrading these skills" note on the Skill Tree still accurate, or have those skills been upgraded?
+
+4. Recommended Non-Visual Next Actions
+- update biography facts (age, current status) across all files
+- refresh timeline wording for roles that have concluded
+- update CV dates and formatting for completed roles
+- remove age-based wording in favor of date-stable phrasing
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
