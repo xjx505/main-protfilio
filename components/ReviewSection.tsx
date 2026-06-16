@@ -85,18 +85,11 @@ const ReviewSection: React.FC = () => {
   const handleFirestoreError = (error: unknown, operationType: string, path: string | null) => {
     const errInfo = {
       error: error instanceof Error ? error.message : String(error),
+      // SECURITY: Excluded PII (email, provider data) from logs, keeping safe IDs for debugging
       authInfo: {
         userId: auth.currentUser?.uid,
-        email: auth.currentUser?.email,
-        emailVerified: auth.currentUser?.emailVerified,
         isAnonymous: auth.currentUser?.isAnonymous,
         tenantId: auth.currentUser?.tenantId,
-        providerInfo: auth.currentUser?.providerData.map(provider => ({
-          providerId: provider.providerId,
-          displayName: provider.displayName,
-          email: provider.email,
-          photoUrl: provider.photoURL
-        })) || []
       },
       operationType,
       path
