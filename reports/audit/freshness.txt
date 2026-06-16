@@ -1,0 +1,28 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Specific Age ("17.5-year-old")
+- Why it may be outdated: Using a specific fractional age (17.5) is highly time-sensitive and quickly becomes stale. It's better to use a birth year or date-stable wording.
+- Confidence: High
+- Evidence location(s): `public/LLMs.md`, `components/About.tsx`, `api/genai.js`, `llms.txt`
+
+- Item: "Currently living in Qatar"
+- Why it may be outdated: "Currently" implies a temporary or present state that might have changed. "Based in Qatar" is more stable.
+- Confidence: Medium
+- Evidence location(s): `public/LLMs.md`, `components/About.tsx`, `api/genai.js`, `llms.txt`
+
+3. Questions for Owner
+- Should the specific age "17.5-year-old" be removed or replaced with a more date-stable phrase (like "Information Technology student") across the site and LLM files?
+- Is "currently living in Qatar" still accurate, or should it be updated to a more permanent phrasing like "based in Qatar"?
+- Are there any recent projects, achievements, or roles from the past 6 months that should be added to the portfolio?
+- Is the resume/CV linked on the site still the most up-to-date version?
+- Are you still a student at the University of Doha for Science and Technology (UDST)?
+
+4. Recommended Non-Visual Next Actions
+- Replace the fractional age ("17.5-year-old") with an evergreen statement.
+- Review and update the "currently living in Qatar" phrasing if necessary.
+- Update project statuses and add any new achievements or roles.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
