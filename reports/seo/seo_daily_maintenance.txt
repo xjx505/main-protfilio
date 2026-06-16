@@ -1,0 +1,24 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+live site metadata and crawl files
+manual search visibility checks for approved variants
+
+3. Today's Decision
+Removed hidden text (`sr-only` blocks) used for SEO keyword stuffing across multiple components. This violated the Spam/Abuse rules and could result in search engine penalties.
+
+4. Changes Made
+pages/Home.tsx
+components/Hero.tsx
+components/About.tsx
+components/Contact.tsx
+
+5. Why This Was Worth Doing
+Removing hidden text prevents search engine penalties for keyword stuffing and spam tactics, protecting the site's overall indexing and discoverability.
+
+6. Anti-Repetition Check
+This is the first time these hidden text blocks are being removed.
+
+7. Next Best Opportunity
+Review schema markup for entity identity completeness.
