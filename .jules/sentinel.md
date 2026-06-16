@@ -1,0 +1,4 @@
+## 2024-04-24 - Found Hardcoded Gemini API Key in Frontend
+**Vulnerability:** A hardcoded Google Gemini API key ('AIzaSy...') is exposed in the frontend client code at `services/gemini.ts`. This allows anyone inspecting the website's source code to extract the key and use it, potentially running up massive bills or violating terms of service.
+**Learning:** Hardcoded API keys are a critical vulnerability, especially in frontend code (like React/Vite) where they are fully visible to end-users. The proxy endpoint `/api/genai` was established but not utilized by the frontend code, leading to client-side API key leakage.
+**Prevention:** Always proxy API requests that require secret keys through a backend server. Ensure frontend client-side code never directly authenticates using sensitive, billable credentials. Use environment variables strictly on the server side.
