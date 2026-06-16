@@ -1,0 +1,20 @@
+1. Daily SEO Verdict
+Blocked pending owner input
+
+2. Evidence Reviewed
+Reviewed previous audit output (reports/audit/freshness.txt) showing potentially stale copy including age (17.5 years old), CMU-Q application status, education dates in public/cv.html and public/LLMs.md, and ongoing status of an older project.
+
+3. Today's Decision
+No direct changes justified today. The findings require owner clarification to avoid hallucinating facts or inadvertently introducing errors.
+
+4. Changes Made
+No repository files changed.
+
+5. Why This Was Worth Doing
+Updating the LLM prompt and portfolio with stale facts would harm credibility. Refraining from doing so ensures facts are updated correctly and safely according to the strict guidelines.
+
+6. Anti-Repetition Check
+Acknowledged previous findings in freshness.txt but not re-reporting duplicate queries without updates.
+
+7. Next Best Opportunity
+Once factual inputs on application status, true age, and timeline dates are provided, updating the gen AI prompt rules and relevant text in the portfolio.
