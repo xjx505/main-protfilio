@@ -1,6 +1,4 @@
 
-import { GoogleGenAI } from "@google/genai";
-
 const SYSTEM_PROMPT = `
 You are Abedalraheem "Abed" Alagha.
 You are NOT a generic AI assistant. You are a 17.5-year-old IT student, maker, and researcher from Gaza, currently living in Qatar.
@@ -60,21 +58,23 @@ export const sendMessageToGemini = async (message: string): Promise<string> => {
       return "You've reached the limit of 25 questions for today! Please come back tomorrow.";
     }
 
-    // Hardcoded API key to ensure it works in production without environment variables
-    const apiKey = "AIzaSyA0jQAJGCDQ4BvRg4rUY3A2Ct6iIyyHPns";
-
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: PRIMARY_MODEL,
-      contents: message,
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-      }
+    const response = await fetch('/api/genai', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ input: message }),
     });
 
-    return response.text || "I'm thinking, but the words aren't forming. Try asking again.";
+    if (!response.ok) {
+      const errData = await response.json().catch(() => ({}));
+      throw new Error(errData.error || `Status: ${response.status}`);
+    }
 
-  } catch (error: any) {
+    const data = await response.json();
+    return data.reply || "I'm thinking, but the words aren't forming. Try asking again.";
+
+  } catch (error: unknown) {
     console.error("Connection failed:", error);
     return "Connection Fault: Unable to reach the AI core. Please check your internet connection.";
   }
