@@ -1,0 +1,4 @@
+## 2024-04-28 - [Client-Side Hardcoded Secret and IP Spoofing Prevention]
+**Vulnerability:** A hardcoded Google GenAI API key in the client-side `services/gemini.ts` bundle exposed sensitive credentials, while the rate-limiting in backend proxy endpoint (`api/genai.js`) relied on the spoofable `x-forwarded-for` header.
+**Learning:** Hardcoding API keys in frontend bundles exposes them to users, risking abuse. Similarly, proxying requests securely on the backend requires robust rate-limiting schemas like Vercel's `x-real-ip` which isn't easily spoofed by attackers to bypass request caps.
+**Prevention:** Always manage secrets exclusively via environment variables on backend proxy routes. Proxy client-side HTTP calls through these routes. Use `x-real-ip` (when hosted on platforms like Vercel) instead of `x-forwarded-for` for tracking request origins for rate-limits.
