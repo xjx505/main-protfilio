@@ -1,0 +1,4 @@
+## 2026-03-15 - [HTML Injection in Email Delivery via Contact Form]
+**Vulnerability:** Unsanitized user inputs (name and message) from the contact form were being directly interpolated into an HTML email template. An attacker could exploit this by inputting malicious HTML tags, which would be rendered by the recipient's email client, leading to HTML injection and potentially XSS or deceptive content mimicking the system.
+**Learning:** Because the backend email service operates as a trusted sender, it must properly encode and escape user-supplied data before inserting it into any HTML payload to ensure the payload remains plain text format in terms of behavior.
+**Prevention:** Always apply an HTML escaping function to user-generated string inputs specifically before embedding them into `html` properties of outgoing emails (like `sendMail` payloads).
