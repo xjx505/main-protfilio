@@ -1,0 +1,39 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Current Age
+- Why it may be outdated: The portfolio states "17.5-year-old" and "17 years old". Age is inherently time-sensitive and will become outdated, requiring frequent manual updates. It's listed in multiple places (`components/About.tsx`, `components/guidance/GlobalRobot.tsx`, `api/genai.js`, `services/gemini.ts`, `public/LLMs.md`, `llms.txt`).
+- Confidence: High
+- Evidence location(s): `components/About.tsx`, `components/guidance/GlobalRobot.tsx`, `api/genai.js`, `services/gemini.ts`, `public/LLMs.md`, `llms.txt`
+
+- Item: Future dates marked as past/ongoing
+- Why it may be outdated: "Sep 2025" is listed as a start date for UDST but the phrase "Sep 2025 - Present" implies September 2025 has already occurred. Also, "09/2025 – 12/2025" in CV for Robotics Instructor. Depending on the current date, this might be in the future, yet it's treated as ongoing/present or completed.
+- Confidence: High
+- Evidence location(s): `constants.ts`, `public/LLMs.md`, `llms.txt`, `public/cv.html`
+
+- Item: Ongoing Project Status
+- Why it may be outdated: "Social Robotics & Computer Vision | Lead Developer" is listed as "2023 – Present" in the CV. This might need to be verified if the project is still ongoing or has concluded.
+- Confidence: Medium
+- Evidence location(s): `public/cv.html`
+
+- Item: Skill upgrading status
+- Why it may be outdated: The phrase "Note: I am currently upgrading these skills. Work in progress." in SkillTree might become stale if those skills have since been upgraded.
+- Confidence: Low
+- Evidence location(s): `components/SkillTree.tsx`
+
+3. Questions for Owner
+- Should the specific age "17.5" and "17" be replaced with a static birth year or removed entirely to avoid needing frequent updates?
+- Has your study at UDST (marked "Sep 2025 - Present") already begun, or should this be adjusted to reflect a future start date?
+- Is the "Social Robotics & Computer Vision" project still ongoing ("2023 - Present"), or has it concluded?
+- Are you still "currently upgrading" the skills mentioned in the Skill Tree, or can that note be removed?
+- The CV mentions a Robotics Instructor role from "09/2025 – 12/2025". Is this a future planned role, or is the year a typo?
+
+4. Recommended Non-Visual Next Actions
+- Replace specific age strings (like "17.5-year-old" and "17 years old") with date-stable phrasing.
+- Review and correct timeline dates, specifically "Sep 2025 - Present" and "09/2025 - 12/2025".
+- Update the status of "Present" projects in the CV to an end year if they are completed.
+- Remove "currently upgrading" language from the Skill Tree if the upgrades are finished.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
