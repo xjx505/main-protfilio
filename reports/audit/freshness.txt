@@ -1,0 +1,25 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age Reference
+  Why it may be outdated: Mentions '17 years old' exactly. Age statements inherently become stale.
+  Confidence: High
+  Evidence location(s): components/guidance/GlobalRobot.tsx
+
+- Item: Current Education Status / Dates
+  Why it may be outdated: Mentions Jassim Bin Hamad 'Aug 2023 - June 2025' and 'Present day: Studying IT at UDST' which implies future or current overlaps.
+  Confidence: Medium
+  Evidence location(s): constants.ts, components/guidance/GlobalRobot.tsx
+
+3. Questions for Owner
+- Is your age ('17 years old') still correct, or should it be updated/removed to be date-stable?
+- Are you still attending Jassim Bin Hamad (Aug 2023 - June 2025), and is that timeline still accurate?
+- Are you currently studying IT at UDST, or does that start in Sep 2025 as mentioned in constants.ts?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- update biography facts and school timeline
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
