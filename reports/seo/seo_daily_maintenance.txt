@@ -1,0 +1,27 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+Priority B: live site metadata and crawl files, stale identity wording. Checked components, api, services, and text assets for fragile copy ("17.5", "currently").
+
+3. Today’s Decision
+Replaced fragile wording ("17.5-year-old", "currently living", "currently upgrading", "currently encrypted") with evergreen wording ("an IT student", "based in", "upgrading", "encrypted") across entity files to prevent snippet staleness and improve entity consistency.
+
+4. Changes Made
+Modified:
+- api/genai.js
+- services/gemini.ts
+- components/About.tsx
+- public/LLMs.md
+- components/SkillTree.tsx
+- components/guidance/GlobalRobot.tsx
+- llms.txt
+
+5. Why This Was Worth Doing
+Fragile wording like exact ages ("17.5") or temporary states ("currently") harms snippet durability in search results and requires continuous maintenance. Evergreen wording improves long-term identity understanding.
+
+6. Anti-Repetition Check
+This is the first run establishing evergreen copy. No repetitive meta tag rewriting or alias stuffing was performed.
+
+7. Next Best Opportunity
+Review internal link clarity for important pages or check for missing canonical signals.
