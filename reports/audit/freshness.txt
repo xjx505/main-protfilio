@@ -1,0 +1,38 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age ("17.5-year-old")
+  - Why it may be outdated: Age is time-sensitive and "17.5" is highly specific, meaning it becomes stale very quickly.
+  - Confidence: High
+  - Evidence location(s): `api/genai.js` (SYSTEM_PROMPT: "You are a 17.5-year-old IT student")
+
+- Item: "current" age / timeframe reference
+  - Why it may be outdated: `components/About.tsx` references "currently living in Qatar", `constants.ts` says "2025 - Present" for UDST and lists "Aug 2023 - June 2025" for Jassim Bin Hamad.
+  - Confidence: Medium
+  - Evidence location(s): `constants.ts` (EDUCATION array, EXPERIENCES array), `components/About.tsx`.
+
+- Item: Expected graduation year
+  - Why it may be outdated: `public/cv.html` says "Expected 2030" for Bachelor of Science in Information Technology, but also mentions "pending first-term (Jan 2026)". Also mentions "09/2025 – 12/2025" for Robotics Instructor which is in the future relative to typical current dates.
+  - Confidence: Medium
+  - Evidence location(s): `public/cv.html`
+
+- Item: "Currently working on" / "ongoing" project statuses
+  - Why it may be outdated: `llms.txt` and `public/LLMs.md` list `autonomous_rover` as "IN_DEVELOPMENT".
+  - Confidence: Low
+  - Evidence location(s): `llms.txt`, `public/LLMs.md`
+
+3. Questions for Owner
+- Is your age ("17.5-year-old") still accurate in the AI prompt, or should it be updated to a specific age or date-stable wording?
+- The timeline lists Jassim Bin Hamad school as ending in "June 2025" and UDST starting "Sep 2025". Are these dates correct and should they remain as is?
+- The cv.html lists the Robotics Instructor role as "09/2025 – 12/2025". Is this role upcoming or has the date passed?
+- Is the autonomous rover project still "IN_DEVELOPMENT" as stated in the project JSON?
+- Is the linked cv.html the most up-to-date version of your resume?
+
+4. Recommended Non-Visual Next Actions
+- update biography facts (like age in api/genai.js) to date-stable phrasing.
+- refresh project status text for "autonomous_rover" if its status has changed.
+- replace outdated timeline wording in cv.html and constants.ts if the dates have passed.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
