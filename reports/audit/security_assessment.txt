@@ -1,0 +1,6 @@
+Security Assessment Report
+
+Finding: PII Leakage in Client-Side Component
+Location: components/ReviewSection.tsx
+Description: The `handleFirestoreError` function explicitly constructs an `errInfo` object containing sensitive PII such as email and provider information, and then explicitly logs this object to `console.error` and throws it as an error payload string.
+Action Taken: Code modifications aborted. The file is a protected presentation layer file under the Strict Visual Immutability Contract. The vulnerability is documented here instead of being patched to avoid any risk of user-facing changes.
