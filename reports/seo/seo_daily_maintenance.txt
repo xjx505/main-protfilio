@@ -1,0 +1,26 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+Priority B: stale identity wording
+
+3. Today’s Decision
+Replaced fragile copy like "17.5-year-old", "currently living", "currently", and "this year" across the codebase with evergreen wording. This prevents the text from becoming outdated and causing snippet degradation in search results over time.
+
+4. Changes Made
+- components/About.tsx
+- public/LLMs.md
+- llms.txt
+- api/genai.js
+- services/gemini.ts
+- components/SkillTree.tsx
+- components/guidance/GlobalRobot.tsx
+
+5. Why This Was Worth Doing
+Fragile copy (like specific ages or "currently" tags) in identity paragraphs harms snippet durability. Search engines may penalize or drop stale information. Replacing these with evergreen statements ensures search understanding of the entity remains strong without needing constant manual updates.
+
+6. Anti-Repetition Check
+No previous reports were available, but this change addresses a fundamental copy issue across multiple file types (UI, APIs, markdown) that won't need to be repeated.
+
+7. Next Best Opportunity
+Missing tasteful alias coverage (if we find more approved aliases that naturally fit into the copy) or weak title/meta/open graph signals.
