@@ -1,0 +1,35 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age listed as "17.5-year-old" or "17 years old"
+  Why it may be outdated: Ages change every year and will naturally become inaccurate.
+  Confidence: High
+  Evidence location(s): `public/LLMs.md`, `llms.txt`, `api/genai.js`, `services/gemini.ts`, `components/guidance/GlobalRobot.tsx`
+- Item: High school graduation date "June 2025" and university start "Sep 2025"
+  Why it may be outdated: If we are past June or September 2025, or if the current date is 2025, the user might have started or graduated, and the language "currently living", "17.5-year-old", and "applying to CMU-Q" all suggest it was written in 2024 or earlier when they were still preparing for university.
+  Confidence: High
+  Evidence location(s): `public/LLMs.md`, `llms.txt`, `constants.ts`, `public/cv.html`
+- Item: "I am applying to CMU-Q"
+  Why it may be outdated: College application status changes. "Applying" implies an ongoing action that might be resolved (accepted/rejected/enrolled).
+  Confidence: High
+  Evidence location(s): `api/genai.js`, `services/gemini.ts`
+- Item: IT Student at UDST "Sep 2025 - Present"
+  Why it may be outdated: "Sep 2025" is listed as a future/start date but marked "Present", while another line says "applying to CMU-Q".
+  Confidence: High
+  Evidence location(s): `constants.ts`, `llms.txt`, `public/LLMs.md`
+
+3. Questions for Owner
+- Is your age ("17.5" or "17") still correct, or should we replace it with a birth year or date-stable phrasing?
+- Are you still "applying to CMU-Q" or have you received a decision/enrolled?
+- Have you officially started studying at UDST as of "Sep 2025", or is that a future expectation?
+- Did you graduate from Jassim Bin Hamad in June 2025, and are the dates in your timeline still accurate?
+- Can we clarify your current university enrollment status given the references to both CMU-Q and UDST?
+
+4. Recommended Non-Visual Next Actions
+- Replace age references with date-stable phrasing or birth year.
+- Update university application/enrollment status in AI persona and timeline.
+- Verify timeline dates for Jassim Bin Hamad and UDST.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
