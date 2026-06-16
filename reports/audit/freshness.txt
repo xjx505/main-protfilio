@@ -1,0 +1,40 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Specific age references (e.g., "17.5-year-old")
+- Why it may be outdated: Age changes over time; explicit decimal age is likely already stale.
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `services/gemini.ts`
+
+- Item: Present-continuous wording ("currently living in Qatar", "currently upgrading these skills")
+- Why it may be outdated: Location or activity states may have shifted over time without being updated.
+- Confidence: Medium
+- Evidence location(s): `components/About.tsx`, `components/SkillTree.tsx`, `api/genai.js`, `services/gemini.ts`, `public/LLMs.md`
+
+- Item: Jassim Bin Hamad end date ("June 2025") and UDST start date ("Sep 2025")
+- Why it may be outdated: Depending on current date, these may be in the past or fast approaching, making "prepared for university" or future-tense mentions stale.
+- Confidence: Medium
+- Evidence location(s): `constants.ts`, `public/LLMs.md`, `public/cv.html`
+
+- Item: Future-oriented dates in CV ("Expected 2030", "09/2025 – 12/2025")
+- Why it may be outdated: Future dates in CV indicate it may need updating if those dates have passed.
+- Confidence: Medium
+- Evidence location(s): `public/cv.html`
+
+3. Questions for Owner
+- Is your age still exactly 17.5, or should age references be removed entirely in favor of birth year or date-stable phrasing?
+- Are you still "currently living in Qatar" and "currently upgrading these skills", or has your location/focus changed?
+- Have the dates for Jassim Bin Hamad (June 2025) and UDST (Sep 2025) passed, requiring an update from future/expected to past/current tense?
+- Is the public CV (cv.html) with dates like "09/2025 – 12/2025" and "Expected 2030" the most current version?
+- Is the "Building Autonomous Vehicles" research and "Social Robotics" project information still your latest accomplishments, or is there newer work?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- update biography facts to reflect current location and status
+- refresh project and education timelines to use past/present tense correctly relative to today
+- update CV dates and verify the latest version is hosted
+- replace "currently" references with date-stable language where possible
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
