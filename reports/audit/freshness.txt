@@ -1,0 +1,31 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Highly specific age claim ("17.5-year-old")
+- Why it may be outdated: Age includes a half-year increment which goes stale very quickly.
+- Confidence: High
+- Evidence location(s): `api/genai.js`, `public/LLMs.md`, `llms.txt`, `services/gemini.ts`, `components/About.tsx`
+
+- Item: Future dates marked as "Present" ("2025 - Present" and "Sep 2025 - Present")
+- Why it may be outdated: In the current context, 2025 may still be in the future, meaning "Present" is factually incorrect for an ongoing timeline item that hasn't started yet.
+- Confidence: Medium
+- Evidence location(s): `constants.ts` (EXPERIENCES and EDUCATION arrays)
+
+- Item: "Work in progress" and "currently upgrading" claims
+- Why it may be outdated: Skills marked as currently being upgraded might have already been achieved or paused.
+- Confidence: Medium
+- Evidence location(s): `components/SkillTree.tsx`
+
+3. Questions for Owner
+- Are you still exactly 17.5 years old, or should we switch to a birth-date based calculation or update to a standard integer?
+- Is "Sep 2025 - Present" for the UDST timeline correct, or should it be marked as an upcoming future date if we haven't reached September 2025 yet?
+- Are you still "currently upgrading" the skills mentioned in the Skill Tree, or should that note be removed?
+
+4. Recommended Non-Visual Next Actions
+- refactor hardcoded "17.5-year-old" to standard "17-year-old", "18-year-old", or implement a dynamic age calculation if appropriate.
+- update timeline dates in constants.ts to reflect accurate past/present status.
+- remove or update "currently upgrading" phrasing if no longer active.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
