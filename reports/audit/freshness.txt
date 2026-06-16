@@ -1,0 +1,24 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Current year references and graduation dates
+- Why it may be outdated: Many places refer to being a "17.5-year-old", "currently living in Qatar", graduating Jassim Bin Hamad in "June 2025", starting UDST in "Sep 2025", and the robotics instructor role from "09/2025 – 12/2025". The current date is April 2026. This implies graduation has passed, college has started, the robotics role ended, and the user's age should be roughly 18.5 years old.
+- Confidence: High
+- Evidence location(s): `public/LLMs.md`, `public/cv.html`, `llms.txt`, `constants.ts`, `api/genai.js`, `services/gemini.ts`, `components/About.tsx`, `components/guidance/GlobalRobot.tsx`
+
+3. Questions for Owner
+- Is your age still exactly 17.5 years old, or should age references be updated or removed entirely?
+- Did you graduate from Jassim Bin Hamad in June 2025 and start at UDST in Sep 2025 as planned?
+- Is the Robotics Instructor role at Qatar Foundation School now completed, and should it be marked as such?
+- Are the timeline events spanning "2025 - Present" or "2023 - Present" still accurate or have they concluded?
+- Are there any new projects or achievements from late 2025 and early 2026 that should be added?
+
+4. Recommended Non-Visual Next Actions
+- Update biography facts across all files to reflect current age or use date-stable phrasing (e.g. birth year).
+- Replace outdated timeline wording for high school and university to reflect past completion or current active status in 2026.
+- Refresh project and role status text (e.g., mark the 2025 robotics instructor role as completed).
+- Verify the CV dates and stats reflect reality as of April 2026.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
