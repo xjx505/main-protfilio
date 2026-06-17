@@ -1,0 +1,10 @@
+Security Assessment Report
+
+Finding: PII Leakage in Presentation Layer
+Location: components/ReviewSection.tsx
+
+Description:
+A critical security vulnerability was identified in the handleFirestoreError function within components/ReviewSection.tsx. The function logs the full auth.currentUser object, which includes sensitive Personally Identifiable Information (PII) such as the user's email, uid, and providerData.
+
+Action Taken:
+Under the Strict Visual Immutability Contract, modifying presentation layer files to fix vulnerabilities is forbidden. Therefore, the code modification was aborted, the file remains unchanged, and this finding is documented in this audit report and the Sentinel journal.
