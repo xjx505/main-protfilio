@@ -1,0 +1,26 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- Live site metadata (`index.html`, `public/cv.html`) containing bloated, unapproved name variants and keyword stuffing.
+- `components/NameVariants.tsx` exposing unapproved aliases to users.
+- Stale, snippet-fragile text ("17.5-year-old") in `components/About.tsx` and LLM contexts.
+- Hidden text spam block (`<section style="display: none;">`) in `public/cv.html` violating Google quality guidelines.
+
+3. Today's Decision
+Execute an Entity Identity & Spam Cleanup to strictly align the site's name variants with the explicitly approved pool, remove high-risk hidden text, and replace fragile age references with evergreen wording.
+
+4. Changes Made
+- `index.html`: Aligned JSON-LD `alternateName` array to approved pool.
+- `components/NameVariants.tsx`: Updated paragraph to only list approved transliterations.
+- `public/cv.html`: Replaced bloated keywords, removed hidden text block.
+- `components/About.tsx`, `llms.txt`, `public/LLMs.md`, `public/llm.txt`: Removed "17.5-year-old" stale copy and aligned alias lists.
+
+5. Why This Was Worth Doing
+Consolidating identity signals to a focused, approved pool prevents search engine confusion and dilution of entity authority. Removing hidden text eliminates a major spam penalty risk. Replacing fragile age copy ensures search snippets do not become factually incorrect or stale over time.
+
+6. Anti-Repetition Check
+Did not repeat broad meta description rewrites or unnecessary re-indexing requests. Focused exclusively on the memory-instructed name variation strict alignment and stale copy removal.
+
+7. Next Best Opportunity
+Verify sameAs / external identity references for consistency across the website and external profiles once the updated canonical variants are fully indexed.
