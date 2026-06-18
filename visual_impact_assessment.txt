@@ -1,0 +1,8 @@
+Visual Impact Assessment:
+Guaranteed zero user-facing impact
+
+Files intended to touch:
+- api/genai.js
+
+Justification:
+api/genai.js is a serverless backend proxy endpoint; removing the hardcoded fallback API key and throwing a 500 error within the existing try-catch block securely preserves the JSON error response schema without altering any visible client-side behavior.
