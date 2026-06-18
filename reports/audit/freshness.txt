@@ -1,0 +1,35 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Education dates
+- Why it may be outdated: "Sep 2025 - Present" is listed in `constants.ts` and "2025 - Present - UDST" is in `llms.txt`. If the current date is past Sep 2025 or the student status has changed, this is stale. It also says "Pursuing a degree in Information Technology. Focusing on software development, cybersecurity, and AI."
+- Confidence: Medium
+- Evidence location(s): `constants.ts`, `llms.txt`
+
+- Item: Experience timelines
+- Why it may be outdated: "Jassim Bin Hamad (Aug 2023 - June 2025)" in `constants.ts` and `llms.txt`. This has a specific end date (June 2025). If the current date is past June 2025, this is definitely stale.
+- Confidence: Medium
+- Evidence location(s): `constants.ts`, `llms.txt`
+
+- Item: "Currently" statements
+- Why it may be outdated: `about.md` inside `llms.txt` states "CURRENT_STATUS: Student at UDST, building the future of autonomous systems." Depending on current enrollment and project focus, this might be outdated.
+- Confidence: Low
+- Evidence location(s): `llms.txt`
+
+3. Questions for Owner
+- Are you currently studying at UDST (Sep 2025 - Present), and is the specialization (cybersecurity and AI) still accurate?
+- Did your time at Jassim Bin Hamad conclude in June 2025 as stated, and should the language reflect this as a completed milestone?
+- Is the CV/resume file hosted on the site the most up-to-date version?
+- Are the projects listed in the portfolio (like the Autonomous Car) still active, or have they reached new milestones/completion?
+- Are the contact details (email: 60321021@udst.edu.qa, phone: +974 6663 7880) still the preferred methods of contact?
+
+4. Recommended Non-Visual Next Actions
+- Verify and update the current education status in `constants.ts` and `llms.txt`.
+- Confirm the completion of past education experiences and update dates if necessary.
+- Review project statuses and update descriptions to reflect any recent developments or completions.
+- Ensure the downloadable CV/resume file matches the latest information.
+- Confirm contact information is current and functional.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
