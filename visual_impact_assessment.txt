@@ -1,0 +1,3 @@
+Guaranteed zero user-facing impact
+Files touched: api/genai.js
+Justification: This change strictly removes a hardcoded server-side secret and enforces its presence via an environment variable within existing error handling blocks, altering no frontend visuals or fallback schema behaviors.
