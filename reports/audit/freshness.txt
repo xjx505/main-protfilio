@@ -1,0 +1,39 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Age claim ("17.5-year-old")
+- Why it may be outdated: Ages are time-sensitive and naturally become outdated. "17.5" is highly specific and likely needs updating or replacing with a date-stable phrase.
+- Confidence: High
+- Evidence location(s): `services/gemini.ts` (line 6), `api/genai.js` (line 8), `llms.txt` (line 18), `public/LLMs.md` (line 19)
+
+- Item: Future/Ongoing education dates ("Sep 2025 - Present")
+- Why it may be outdated: "Sep 2025" might still be in the future depending on the current date, yet it says "- Present".
+- Confidence: Medium
+- Evidence location(s): `constants.ts` (line 77), `llms.txt` (line 65), `public/LLMs.md` (line 66)
+
+- Item: Project status ("IN_DEVELOPMENT" for autonomous rover)
+- Why it may be outdated: Ongoing/in-development status for projects can quickly become stale as projects are completed, paused, or abandoned.
+- Confidence: Medium
+- Evidence location(s): `llms.txt` (line 162), `public/LLMs.md` (line 163)
+
+- Item: Skill upgrade note ("Note: I am currently upgrading these skills. Work in progress.")
+- Why it may be outdated: "Currently upgrading" is a relative-time phrase that may no longer be accurate if the upgrade is finished or abandoned.
+- Confidence: Medium
+- Evidence location(s): `components/SkillTree.tsx` (line 653)
+
+3. Questions for Owner
+- Is your age still "17.5", or should age references be removed entirely in favor of a birth year or removed completely to avoid needing constant updates?
+- Is the education timeline "Sep 2025 - Present" accurate for UDST, or should the start date or "Present" label be adjusted?
+- Is the "autonomous_rover" project still "IN_DEVELOPMENT", or should its status be updated?
+- Are you still "currently upgrading" the skills mentioned in the Skill Tree, or can that note be removed?
+- Is the CV/resume download (`public/cv.html`) up to date with the latest experiences listed on the site?
+
+4. Recommended Non-Visual Next Actions
+- update biography facts (age)
+- replace outdated timeline wording for education
+- refresh project status text for the rover
+- replace relative-time wording ("currently upgrading")
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
