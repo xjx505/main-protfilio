@@ -1,0 +1,7 @@
+Security Assessment Report
+
+Finding: PII Leak in Error Payload
+File: components/ReviewSection.tsx
+Issue: The `handleFirestoreError` function constructs an error payload containing the complete `auth.currentUser` object (including email, uid, etc.) and throws it, creating a risk of exposing sensitive user data in the client-side environment.
+Status: UNRESOLVED (Code modification blocked by Strict Visual Immutability Contract).
+Recommended Resolution: When visual contract constraints are lifted, replace the error construction logic to exclude the `authInfo` object and throw a generic error message, strictly complying with the rule to not leak full authentication context in error payloads.
