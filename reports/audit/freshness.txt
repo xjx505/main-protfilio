@@ -1,0 +1,34 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Age ("17.5-year-old" / "17 years old")
+  Why it may be outdated: Age is inherently time-sensitive and needs manual updates unless tied to a birthdate calculation.
+  Confidence: High
+  Evidence location(s): `public/LLMs.md`, `services/gemini.ts`, `components/About.tsx`, `components/guidance/GlobalRobot.tsx`
+- Item: Education Status ("2025 - Present - UDST" / "Sep 2025 - Present")
+  Why it may be outdated: Marked as 'Present' starting in Sep 2025 (which may still be upcoming or already passed depending on current actual date).
+  Confidence: Medium
+  Evidence location(s): `public/LLMs.md`, `public/cv.html`, `components/guidance/GlobalRobot.tsx`
+- Item: Project Timelines ("2023 - Present" for Research Paper)
+  Why it may be outdated: The research paper published at QRDI InnoLight/InnoLite is marked as ongoing ("Present"). It may be completed or abandoned.
+  Confidence: Medium
+  Evidence location(s): `public/cv.html`
+- Item: Project Descriptions ("currently upgrading these skills")
+  Why it may be outdated: "Currently" is time-sensitive.
+  Confidence: High
+  Evidence location(s): `components/SkillTree.tsx`
+
+3. Questions for Owner
+- Is your age still 17.5 years old, or should age references be removed entirely to avoid manual updates?
+- Are the start and current dates for your UDST education (Sep 2025 - Present) still accurate?
+- Is the research paper project still actively ongoing ("2023 - Present"), or has it concluded?
+- Are you still "currently upgrading" the skills mentioned in the Skill Tree?
+
+4. Recommended Non-Visual Next Actions
+- Replace age-based wording with date-stable phrasing (e.g., "Information Technology student").
+- Ensure the start date and "Present" status for UDST is correct based on the actual timeline.
+- Update project statuses from "Present" or "Currently" if they are no longer actively being worked on.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
