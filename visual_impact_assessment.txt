@@ -1,0 +1,5 @@
+Guaranteed zero user-facing impact
+Files intended to be touched:
+- visual_impact_assessment.txt: A purely internal documentation artifact.
+- reports/audit/security_assessment.txt: A purely internal security audit report.
+- .jules/sentinel.md: A purely internal developer journal file.

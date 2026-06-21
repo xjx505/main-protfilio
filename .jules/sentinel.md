@@ -1,0 +1,4 @@
+## 2024-06-21 - PII Leakage in Protected Presentation Layer
+**Vulnerability:** The handleFirestoreError function in components/ReviewSection.tsx inadvertently captures the full auth.currentUser object, leaking PII (email, uid, provider details) into browser console logs and thrown error payloads.
+**Learning:** Error handlers in frontend components must be carefully audited to ensure they do not serialize complete authentication contexts or full user objects when logging or throwing errors. In environments with strict visual immutability rules, such presentation layer files cannot be directly altered to fix the leakage.
+**Prevention:** Explicitly pick only necessary, non-sensitive fields (like operationType, path, or a generic error code) when constructing error payloads. Avoid passing raw user objects to logging functions.
