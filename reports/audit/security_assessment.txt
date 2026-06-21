@@ -1,0 +1,7 @@
+# Security Assessment Report
+
+**Vulnerability:** PII Leakage in Error Handler
+**Location:** components/ReviewSection.tsx (handleFirestoreError function)
+**Severity:** CRITICAL
+**Details:** The error handling logic captures the full Firebase authentication context (auth.currentUser), which includes PII such as user ID, email, emailVerified status, and providerData, and includes it in the error payload passed to console.error and thrown as a new Error. This exposes sensitive user data to the browser console and potential remote monitoring tools.
+**Action Taken:** Aborted code modifications and documented the finding to comply with the Strict Visual Immutability Contract. No presentation layer files were modified.
