@@ -1,0 +1,26 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+- Item: Current age listed as "17.5-year-old"
+- Why it may be outdated: Age is inherently time-sensitive. The fractional "17.5" suggests it was written at a specific point in time and will become inaccurate.
+- Confidence: High
+- Evidence location(s): `services/gemini.ts`, `api/genai.js`
+
+- Item: "Currently living in Qatar" / "Present Day. Studying Information Technology at UDST"
+- Why it may be outdated: "Currently" and "Present" are relative timeframes. While it might still be true, it's good to verify if this is still the most up-to-date status.
+- Confidence: Medium
+- Evidence location(s): `public/LLMs.md`, `components/About.tsx`, `constants.ts`, `utils/guidanceData.ts`, `api/genai.js`
+
+3. Questions for Owner
+- Is your age still accurately represented as "17.5-year-old", or should this be updated to a date-stable format (e.g., birth year) or removed entirely to avoid manual updates?
+- Are you still currently living in Qatar and studying Information Technology at UDST?
+- Should the timeline wording in `constants.ts` regarding "2025 - Present" for UDST and "Aug 2023 - June 2025" for Jassim Bin Hamad be adjusted if any of these dates have passed or changed?
+
+4. Recommended Non-Visual Next Actions
+- Replace the static "17.5-year-old" string in `services/gemini.ts` and `api/genai.js` system prompts with a dynamically calculated age or a more general description.
+- Review and confirm the "currently living in Qatar" and "Studying IT at UDST" statements across `public/LLMs.md`, `components/About.tsx`, and `utils/guidanceData.ts`.
+- Verify the dates in `constants.ts` (especially "Aug 2023 - June 2025" and "Sep 2025 - Present") are still accurate based on the current date.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
