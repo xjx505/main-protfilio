@@ -1,0 +1,11 @@
+Guaranteed zero user-facing impact
+
+Files to touch:
+- api/contact.js
+- .jules/sentinel.md
+- reports/audit/visual_impact_assessment.txt
+
+Justifications:
+- api/contact.js: Backend API endpoint. Modifications only affect the content of the outbound email payload and do not alter page delivery, UI, routing, or client runtime execution.
+- .jules/sentinel.md: Internal documentation for Sentinel journal, isolated from the production website.
+- reports/audit/visual_impact_assessment.txt: Internal assessment artifact, isolated from the production website.
