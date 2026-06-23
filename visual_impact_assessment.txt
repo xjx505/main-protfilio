@@ -1,0 +1,3 @@
+Guaranteed zero user-facing impact
+Files touched: api/genai.js
+Justification: This is a backend Vercel serverless function; modifying its internal secret validation logic does not affect frontend UI or browser behavior.
