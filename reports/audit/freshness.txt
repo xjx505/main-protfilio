@@ -1,0 +1,44 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Exact age "17.5-year-old" is hardcoded in multiple places.
+- Why it may be outdated: Age inherently changes over time and 17.5 is highly specific and likely to be stale soon if not already.
+- Confidence: High
+- Evidence location(s): public/LLMs.md, services/gemini.ts, components/About.tsx, api/genai.js, llms.txt
+
+- Item: "Currently living in Qatar" / "Currently working on" phrasing.
+- Why it may be outdated: "Currently" implies a temporal state that may change.
+- Confidence: Medium
+- Evidence location(s): public/LLMs.md, components/About.tsx, api/genai.js, llms.txt, services/gemini.ts
+
+- Item: Expected 2030 Graduation / "In Progress" / "Pending first-term (Jan 2026)"
+- Why it may be outdated: The timeline mentions dates in the future (Jan 2026) that will eventually pass and the current dates may conflict with the "Sep 2025 - Present" timeline in constants.ts.
+- Confidence: Medium
+- Evidence location(s): public/cv.html
+
+- Item: High school timeline "Aug 2023 - June 2025" and "Sep 2025 - Present" for UDST.
+- Why it may be outdated: If we are past June 2025 or Sep 2025, these might become purely historical rather than "current" state transitions.
+- Confidence: Medium
+- Evidence location(s): constants.ts, llms.txt
+
+- Item: "09/2025 – 12/2025" Internship date.
+- Why it may be outdated: If it's currently past 2025, this is no longer an active role.
+- Confidence: Medium
+- Evidence location(s): public/cv.html
+
+3. Questions for Owner
+- Is your age still exactly "17.5", or should we replace this with date-stable phrasing (like a birth year or simply removing the specific decimal age)?
+- Has your "pending first-term (Jan 2026)" in the CV been completed, and should we update your GPA and academic focus?
+- Are you still "currently" living in Qatar and studying at UDST?
+- Is the "09/2025 – 12/2025" Robotics Instructor internship complete, or should it be marked differently?
+- Is the Jassim Bin Hamad high school timeline (Aug 2023 - June 2025) fully completed and correct?
+
+4. Recommended Non-Visual Next Actions
+- Replace the "17.5-year-old" phrasing with a static birth year computation or remove the exact age to prevent it from going stale.
+- Update the public/cv.html to reflect completed first-term GPA and remove "pending (Jan 2026)".
+- Review the use of "currently" across the bio to ensure it remains accurate or replace it with evergreen wording.
+- Update the internship dates and descriptions if they have concluded.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
