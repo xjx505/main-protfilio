@@ -1,0 +1,32 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age phrasing "17.5-year-old"
+  - Why it may be outdated: Temporal phrasing that ages out quickly; likely no longer accurate as time passes.
+  - Confidence: High
+  - Evidence location(s): `services/gemini.ts`, `api/genai.js`
+- Item: Education timeline "Aug 2023 - June 2025" for Jassim Bin Hamad vs "Sep 2025 - Present" for UDST
+  - Why it may be outdated: Contains future end date / transition that needs verifying, and it uses future/ongoing formatting for dates near the current period.
+  - Confidence: Medium
+  - Evidence location(s): `constants.ts`, `llms.txt`, `public/LLMs.md`, `public/cv.html`
+- Item: "currently living in Qatar", "currently upgrading these skills"
+  - Why it may be outdated: The word "currently" is fragile and goes out of date easily if location or status changes.
+  - Confidence: Low
+  - Evidence location(s): `components/About.tsx`, `components/SkillTree.tsx`, `llms.txt`, `public/LLMs.md`
+
+3. Questions for Owner
+- Is your age still "17.5 years old", or should this be replaced with a date-stable phrasing (e.g., year of birth) or removed?
+- Are you still attending Jassim Bin Hamad, or have you officially started at UDST? Should the dates be updated?
+- Is the phrase "currently living in Qatar" still accurate?
+- Are you still actively "upgrading these skills" as mentioned in the Skill Tree?
+- Should the phrase "2024 was the year of hardware" be reframed to avoid being anchored to 2024?
+
+4. Recommended Non-Visual Next Actions
+- Replace "17.5-year-old" with a static birth year or simply remove age and describe current academic standing.
+- Update the transition dates for your education from Jassim Bin Hamad to UDST if the transition has already occurred.
+- Remove "currently" from location details ("based in Qatar" instead of "currently living in Qatar").
+- Remove the "Note: I am currently upgrading these skills. Work in progress." banner if no longer actively true, or replace with a permanent statement.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
