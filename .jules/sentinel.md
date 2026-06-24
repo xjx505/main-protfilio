@@ -1,0 +1,4 @@
+## 2025-06-24 - Rate Limiting Refusal under Strict Visual Immutability
+**Vulnerability:** The api/contact.js endpoint lacked rate limiting, whereas api/genai.js implemented it. This inconsistency exposed the contact endpoint to potential DoS and email spam abuse.
+**Learning:** Adding new server-side error states (like a 429 Too Many Requests response) inherently alters client-side behavior and is forbidden under a Strict Visual Immutability Contract. In-memory rate limiting is also a poor fit for serverless functions due to instance ephemeralness and memory leak potential from unbounded Maps.
+**Prevention:** Rely on infrastructure-level rate limiting (e.g., Vercel Edge Middleware or Web Application Firewalls) rather than application-layer implementations when visual immutability is strictly enforced.
