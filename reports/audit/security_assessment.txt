@@ -1,0 +1,4 @@
+## Security Assessment
+The api/contact.js endpoint lacks rate limiting.
+However, implementing rate limiting would require returning a 429 status code and error message, which violates the Strict Visual Immutability Contract by introducing a new user-facing error state. Furthermore, an in-memory rate limiter is generally ineffective in a serverless environment and could introduce memory leak risks.
+Therefore, no code changes will be made to this endpoint.
