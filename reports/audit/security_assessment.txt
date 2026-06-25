@@ -1,0 +1,7 @@
+Visual Impact Assessment:
+- Cannot guarantee zero user-facing impact; no change made.
+- Intended files to touch: components/ReviewSection.tsx
+- Justification: components/ReviewSection.tsx is a protected presentation layer file. Altering its error handler logic risks unintended behavioral changes to the user interface, violating the Strict Visual Immutability Contract.
+
+Vulnerability Report:
+A CRITICAL vulnerability (PII leakage) was discovered in components/ReviewSection.tsx. The handleFirestoreError function logs the full auth.currentUser object (including uid, email, and providerData) to the browser console when a Firestore error occurs. This exposes sensitive Personally Identifiable Information to the browser console and potentially remote monitoring tools. Due to the visual immutability contract, no code changes were made to fix it.
