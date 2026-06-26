@@ -1,0 +1,35 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age-related claims ("17.5-year-old", "17 years old", "accomplished a lot at 17")
+  Why it may be outdated: Age changes every year. Stating a specific age makes the content immediately stale after a birthday.
+  Confidence: High
+  Evidence location(s): `public/LLMs.md`, `services/gemini.ts`, `components/About.tsx`, `components/guidance/GlobalRobot.tsx`, `api/genai.js`, `llms.txt`
+
+- Item: "Currently living in Qatar", "Currently upgrading these skills"
+  Why it may be outdated: "Currently" is a relative-time phrase that can become stale.
+  Confidence: Medium
+  Evidence location(s): `public/LLMs.md`, `services/gemini.ts`, `components/About.tsx`, `components/SkillTree.tsx`, `api/genai.js`, `llms.txt`
+
+- Item: "Present day" or "2025 - Present" claims
+  Why it may be outdated: Claims tied to the current year or "present" can become stale as time passes.
+  Confidence: Low
+  Evidence location(s): `components/guidance/GlobalRobot.tsx`, `utils/guidanceData.ts`, `constants.ts`, `llms.txt`, `public/cv.html`
+
+3. Questions for Owner
+- Should the specific age references ("17.5-year-old", "17") be removed entirely in favor of date-stable phrasing, or updated?
+- Are you still currently living in Qatar, or should this phrasing be adjusted?
+- Is the status of "currently upgrading these skills" in the SkillTree still accurate, or have they been upgraded?
+- Are you still pursuing the degree in Information Technology at UDST as noted for "2025 - Present"?
+- Is there any recent project or achievement that is missing from the 2024/2025 timeline?
+
+4. Recommended Non-Visual Next Actions
+- Remove age-based wording in favor of date-stable phrasing across all files.
+- Replace relative-time phrases like "currently" with evergreen wording.
+- Ensure all ongoing dates or "Present" statuses reflect the latest timeline reality.
+- Verify that the downloadable CV/resume and links align with the latest facts on the site.
+- Update AI prompts (`services/gemini.ts`, `api/genai.js`) to remove fragile age/time references.
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
