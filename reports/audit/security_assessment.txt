@@ -1,0 +1,14 @@
+Visual Impact Assessment
+Guaranteed zero user-facing impact
+Files touched:
+- .jules/sentinel.md: Safe because it is an internal Sentinel journal.
+- reports/audit/security_assessment.txt: Safe because it is purely an internal audit report.
+
+# Security Assessment Report
+
+## Findings
+- **Vulnerability:** PII Leakage in Presentation Layer
+- **Location:** components/ReviewSection.tsx
+- **Description:** The handleFirestoreError function logs the full auth.currentUser object, including email, uid, and providerData, to the browser console when an error occurs.
+- **Impact:** Medium. Exposes sensitive user data to the browser console or any remote monitoring tools capturing console logs.
+- **Action Taken:** Due to the Strict Visual Immutability Contract, code modifications to presentation layer files are forbidden. The vulnerability has been documented here and in the Sentinel journal instead of being patched.
