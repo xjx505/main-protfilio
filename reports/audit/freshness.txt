@@ -1,0 +1,28 @@
+1. Daily SEO Verdict
+Moderate improvement completed
+
+2. Evidence Reviewed
+- Scanned codebase for spammy SEO techniques like hidden text ("sr-only" blocks)
+- Scanned for stale copy specifically targeting temporal, fragile wording ("17.5-year-old")
+- Verified indexing intent and crawl clarity improvements
+
+3. Today's Decision
+Removed hidden "sr-only" SEO blocks from multiple components (Home, About, Hero, Contact) to comply with the anti-spam rule against hidden text.
+Updated fragile temporal wording ("17.5-year-old" to "an") across UI components and metadata (About, llms.txt, public/LLMs.md) to improve snippet durability.
+
+4. Changes Made
+- pages/Home.tsx (Removed sr-only block)
+- components/About.tsx (Removed sr-only block, updated temporal wording)
+- components/Hero.tsx (Removed sr-only block)
+- components/Contact.tsx (Removed sr-only block)
+- llms.txt (Updated temporal wording)
+- public/LLMs.md (Updated temporal wording)
+
+5. Why This Was Worth Doing
+Protects the site from potential search engine penalties associated with hidden text (spam). Removing fragile temporal wording ensures snippets and entity understanding remain evergreen and accurate without requiring constant maintenance.
+
+6. Anti-Repetition Check
+Did not rewrite meta descriptions, request indexing, or spray new alias variations.
+
+7. Next Best Opportunity
+Monitor Search Console for crawling/indexing status, then review structured data on non-homepage routes for completeness.
