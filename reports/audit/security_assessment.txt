@@ -1,0 +1,6 @@
+Security Assessment: Missing Rate Limiting on Contact API
+
+Vulnerability: The api/contact.js endpoint lacks server-side rate limiting.
+Impact: An attacker could abuse this endpoint to send unlimited emails via the transporter, leading to spam and potential email service suspension or costs.
+Why no code change was made: Implementing standard rate limiting requires returning a new HTTP status code (e.g., 429) or error message, which alters API responses and violates the Strict Visual Immutability Contract by potentially changing client-side rendering or behavior.
+Recommendation: Implement an API gateway or edge-level rate limit (e.g., Vercel Edge Middleware) that intercepts requests before reaching the application logic, or ensure the frontend gracefully ignores 429 errors silently if backend rate limiting is implemented.
