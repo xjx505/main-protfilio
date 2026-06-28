@@ -1,0 +1,4 @@
+## 2025-06-28 - PII Leakage in Error Handling
+**Vulnerability:** The handleFirestoreError function in components/ReviewSection.tsx logs and throws the complete authentication context object (auth.currentUser), which contains Personally Identifiable Information (PII) like email, uid, and providerData, risking exposure in the browser console.
+**Learning:** Found a security vulnerability (PII leakage) in a protected presentation layer file (components/*.tsx). Under the Strict Visual Immutability Contract, I am strictly forbidden from altering the code to fix it.
+**Prevention:** Aborted code modifications, restored the file (conceptually, no edits were made), and documented the finding in an audit report (reports/audit/security_assessment.txt) and this Sentinel journal instead. To avoid this vulnerability in the future, developers should extract only the non-sensitive fields (e.g., just the userId) when constructing error payloads for client-side logging.
