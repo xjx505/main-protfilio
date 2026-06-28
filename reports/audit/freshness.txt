@@ -1,0 +1,35 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Specific age listed as "17.5-year-old"
+  Why it may be outdated: Age changes continuously. Using a specific decimal age is fragile and prone to being instantly outdated.
+  Confidence: High
+  Evidence location(s): public/LLMs.md (line 19), llms.txt (line 18)
+
+- Item: "2025 - Present" education timeframe
+  Why it may be outdated: Needs occasional verification to ensure the student is still enrolled and the status hasn't changed.
+  Confidence: Medium
+  Evidence location(s): constants.ts (line 38), public/LLMs.md (line 58), llms.txt (line 57)
+
+- Item: "Sep 2025 - Present" education timeframe
+  Why it may be outdated: Needs occasional verification to ensure the student is still enrolled and the status hasn't changed.
+  Confidence: Medium
+  Evidence location(s): constants.ts (line 77), public/LLMs.md (line 66), llms.txt (line 65)
+
+- Item: "currently living in Qatar"
+  Why it may be outdated: Uses the temporal word "currently".
+  Confidence: Low
+  Evidence location(s): public/LLMs.md (line 21), llms.txt (line 20)
+
+3. Questions for Owner
+- Is your age still exactly 17.5 years old, or should we replace this with an evergreen phrase?
+- Are you still an IT Student enrolled at UDST as of the current term?
+- Are you still residing in Qatar?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- replace the temporal word "currently" with an evergreen location statement
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
