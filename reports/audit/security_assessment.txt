@@ -1,0 +1,4 @@
+Security Assessment Report
+Finding: PII Leakage in components/ReviewSection.tsx
+Description: The handleFirestoreError function logs and throws the complete authentication context object (auth.currentUser), which contains Personally Identifiable Information (PII) like email, uid, and providerData. This risks exposing sensitive user data to the browser console and any connected monitoring tools.
+Action Taken: No code modification performed. Due to the Strict Visual Immutability Contract, altering protected presentation layer files (components/*.tsx) is forbidden.
