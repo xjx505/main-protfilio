@@ -1,0 +1,7 @@
+Guaranteed zero user-facing impact.
+Files intended to be touched:
+- None (components/ReviewSection.tsx was assessed but not modified)
+Justification: Modifying components/ReviewSection.tsx violates the Strict Visual Immutability Contract.
+
+Security Finding:
+PII leakage vulnerability in components/ReviewSection.tsx. The handleFirestoreError function embeds full authentication context objects (auth.currentUser) in the error payloads and console logs, which exposes PII like email and providerData. Due to the strict visual freeze, no code changes were made to UI components.

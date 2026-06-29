@@ -1,0 +1,4 @@
+## 2024-06-29 - Client-side PII Leakage via Error Payloads
+**Vulnerability:** The 'handleFirestoreError' function in 'components/ReviewSection.tsx' logs full 'auth.currentUser' objects to the console on error. This leaks sensitive PII data (e.g., email, UID, providerData) to the browser console and potentially remote monitoring tools.
+**Learning:** Full user objects should never be included in client-side error handling payloads. Even if errors are meant for internal tracking, the browser environment exposes them to anyone using DevTools or malicious extensions. Furthermore, under strict visual immutability contracts, such flaws in presentation layer files must be handled via audits rather than code changes.
+**Prevention:** Strictly limit error payloads to necessary diagnostics, completely stripping out sensitive context like 'auth.currentUser'. Coerce or pick only non-PII fields.
