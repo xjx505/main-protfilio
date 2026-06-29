@@ -1,0 +1,29 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- Manual search visibility checks and source code analysis.
+- Identified multiple violations of the strict "Never use hidden text" SPAM/ABUSE rule (sr-only elements in Home.tsx, About.tsx, Hero.tsx, Contact.tsx).
+- Found fragile/stale temporal wording ("a 17.5-year-old") in llms.txt, public/LLMs.md, services/gemini.ts, and api/genai.js.
+
+3. Today's Decision
+The single highest-impact action today is removing spammy hidden text (sr-only classes) that violates search engine guidelines and could incur manual actions, while also addressing stale temporal text to improve snippet durability.
+
+4. Changes Made
+- pages/Home.tsx (removed sr-only block)
+- components/About.tsx (removed sr-only block)
+- components/Hero.tsx (removed sr-only block)
+- components/Contact.tsx (removed sr-only block)
+- llms.txt (replaced "17.5-year-old" with "an")
+- public/LLMs.md (replaced "17.5-year-old" with "an")
+- services/gemini.ts (replaced "17.5-year-old" with "an")
+- api/genai.js (replaced "17.5-year-old" with "an")
+
+5. Why This Was Worth Doing
+Hidden text is a direct violation of Google's webmaster guidelines and the specific anti-spam rules of this repository. Removing it prevents potential de-indexing or ranking drops. Removing age-related wording improves long-term snippet stability.
+
+6. Anti-Repetition Check
+We did not rewrite meta descriptions, add new aliases to JSON-LD, or make any visual design changes.
+
+7. Next Best Opportunity
+Review and clean up any remaining redundant semantic markup or duplicate schema definitions.
