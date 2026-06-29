@@ -44,10 +44,6 @@ const Contact: React.FC = () => {
     <footer id="contact" className="relative z-50 pt-16 md:pt-24 pb-12 overflow-hidden w-full bg-black">
       
       {/* Hidden SEO Text */}
-      <span className="sr-only">
-        Official Portfolio of Abedalraheem Alagha - IT Student, Developer, and Researcher.
-      </span>
-
       {/* --- 1. INDUSTRIAL TOP BEAM STRUCTURE --- */}
       <div className="absolute top-0 left-0 w-full h-32 pointer-events-none overflow-hidden z-10">
           <div className="absolute top-0 left-0 w-full h-[1px] bg-white/10"></div>

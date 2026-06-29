@@ -17,8 +17,6 @@ const Hero: React.FC = () => {
       {/* 
         INVISIBLE SEO HEADER 
       */}
-      <h1 className="sr-only">Abedalraheem Alagha | Official Portfolio</h1>
-
       <InteractiveGrid className="z-0" />
 
       <div className="w-full z-10 flex flex-col justify-start pt-32 md:pt-48 lg:pt-44 relative pointer-events-none">
