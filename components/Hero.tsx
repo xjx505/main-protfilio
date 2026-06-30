@@ -14,10 +14,7 @@ const Hero: React.FC = () => {
   return (
     <section id="intro" className="relative flex flex-col justify-start overflow-hidden px-6 md:px-12 lg:px-24 pb-20 border-b border-white/5 min-h-[90vh]">
       
-      {/* 
-        INVISIBLE SEO HEADER 
-      */}
-      <h1 className="sr-only">Abedalraheem Alagha | Official Portfolio</h1>
+
 
       <InteractiveGrid className="z-0" />
 
