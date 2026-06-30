@@ -1,0 +1,4 @@
+## 2025-02-27 - HTML Injection in Contact Email Payload
+**Vulnerability:** Unsanitized user inputs (`name` and `message`) were interpolated directly into the HTML string of the contact form email payload in `api/contact.js`. This allowed HTML injection, which could be exploited to manipulate the email content, embed malicious links, or conduct phishing attacks against the recipient.
+**Learning:** Even internal or non-public facing systems (like notification emails to the site owner) are vulnerable to injection attacks if user input is not sanitized before being rendered as HTML.
+**Prevention:** Always sanitize user input by explicitly coercing inputs to strings and escaping HTML entities (e.g., using a `sanitizeHTML` function) before interpolating them into HTML templates, regardless of the destination context. Ensure `null` or `undefined` inputs are handled early.
