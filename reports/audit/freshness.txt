@@ -1,0 +1,41 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+
+- Item: Age claims
+- Why it may be outdated: The current year is 2026 and the static age claims are mathematically stale.
+- Confidence: High
+- Evidence location(s): "17.5-year-old" in components/About.tsx, llms.txt, public/LLMs.md, api/genai.js, and services/gemini.ts.
+
+- Item: CV End Dates
+- Why it may be outdated: The current date is July 2026, but the Robotics Instructor role ended in December 2025, which may indicate the CV is an older version.
+- Confidence: Medium
+- Evidence location(s): "09/2025 – 12/2025" in public/cv.html.
+
+- Item: Ongoing Project Status
+- Why it may be outdated: It has been years since 2023, the project might now be completed or paused.
+- Confidence: Low
+- Evidence location(s): "2023 – Present" in public/cv.html.
+
+- Item: Relative-time phrases
+- Why it may be outdated: The word "currently" is temporally fragile and the work might be finished.
+- Confidence: Low
+- Evidence location(s): "currently upgrading these skills. Work in progress." in components/SkillTree.tsx.
+
+3. Questions for Owner
+- Is your age still stated correctly anywhere on the site, or should age references be removed entirely in favor of evergreen wording?
+- Is the résumé/CV linked on the site still the latest version, or is there a post-2025 version available?
+- Is the "Social Robotics & Computer Vision" project still ongoing (2023 – Present), or should it be marked completed/paused?
+- Are you still actively upgrading the skills in the Skill Tree, or should the "currently upgrading" note be removed?
+- Are you still in the same IT program listed as "2025 - Present" at UDST?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- update résumé link target
+- refresh project status text
+- replace outdated timeline wording
+- update biography facts
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
