@@ -1,0 +1,3 @@
+Security Assessment Report:
+Found PII leakage in components/ReviewSection.tsx where auth.currentUser (including email, uid, providerData) is logged to the console during Firestore errors.
+No code changes were made to components/ReviewSection.tsx as modifying presentation layer files to fix security vulnerabilities is strictly forbidden under the Strict Visual Immutability Contract.
