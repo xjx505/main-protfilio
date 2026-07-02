@@ -1,0 +1,3 @@
+Security Assessment Report
+1. api/contact.js lacks rate limiting.
+2. api/genai.js uses an in-memory Map for rate limiting, causing a memory leak/DoS vulnerability in Vercel serverless environments.
