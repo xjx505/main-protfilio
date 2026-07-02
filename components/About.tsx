@@ -68,7 +68,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
             <Suckable>
               <RevealText delay={0.1}>
                 <p className="text-sm md:text-xl text-white font-display font-medium leading-relaxed">
-                  I’m Abedalraheem Alagha (عبد الرحيم), a 17.5-year-old Information Technology student at the University of Doha for Science and Technology.
+                  I’m Abedalraheem Alagha (عبد الرحيم), an Information Technology student at the University of Doha for Science and Technology.
                 </p>
               </RevealText>
             </Suckable>
@@ -94,7 +94,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
                     <Suckable>
                     <RevealText delay={0.2}>
                         <p className="text-gray-300 text-xs md:text-base font-light leading-relaxed">
-                        I’m originally from Gaza, Palestine, and currently living in Qatar. I enjoy making art, especially origami and assemblage art, and I’m passionate about coding. I’m mostly into the hacking and problem-solving side of programming, but I also like building websites and working with mini computers and single-board systems (like Arduino and ESP32).
+                        I’m originally from Gaza, Palestine, and based in Qatar. I enjoy making art, especially origami and assemblage art, and I’m passionate about coding. I’m mostly into the hacking and problem-solving side of programming, but I also like building websites and working with mini computers and single-board systems (like Arduino and ESP32).
                         </p>
                     </RevealText>
                     </Suckable>
@@ -105,9 +105,7 @@ const About: React.FC<AboutProps> = ({ onTriggerBlackHole }) => {
                         </p>
                     </RevealText>
                     </Suckable>
-                    <div className="sr-only">
-                        Note: My name is natively written in Arabic as عبد الرحيم, and depending on the platform, you might also see it transliterated as Abdelraheem, Abdul Rahim, Abdulraheem, Abdur Rahim, Abed Alraheem, Abderrahim, and many other variations of Alagha.
-                    </div>
+
                 </>
             )}
 

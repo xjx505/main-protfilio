@@ -26,7 +26,7 @@ const NameVariants: React.FC = () => {
               The Arabic name <strong>عبد الرحيم</strong> (Abd al-Raheem) can be spelled in many ways when transliterated into English. 
             </p>
             <p>
-              Common variants include <strong>Abdelraheem Alagha</strong>, <strong>Abdulraheem Alagha</strong>, <strong>Abdul Rahim Alagha</strong>, <strong>Abdulrahim Alagha</strong>, <strong>Abdel Rahim Alagha</strong>, <strong>Abdelrahim Alagha</strong>, <strong>Abd al Rahim Alagha</strong>, <strong>Abd al-Rahim Alagha</strong>, <strong>Abdur Rahim Alagha</strong>, <strong>Abdurrahim Alagha</strong>, <strong>Abdur Raheem Alagha</strong>, <strong>Abdurraheem Alagha</strong>, <strong>Abdul Raheem Alagha</strong>, <strong>Abdul-Raheem Alagha</strong>, <strong>Abdel Raheem Alagha</strong>, <strong>Abdel-Rahim Alagha</strong>, <strong>Abd al Raheem Alagha</strong>, <strong>Abd al-Raheem Alagha</strong>, and <strong>Abdalraheem Alagha</strong>. All of these refer to the same person.
+              Common variants include <strong>Abedaraheem Alagha</strong>, <strong>Abdul Rahim Alagha</strong>, <strong>Abdulrahim Alagha</strong>, <strong>Abdul Raheem Alagha</strong>, <strong>Abdulraheem Alagha</strong>, <strong>Abdel Rahim Alagha</strong>, <strong>Abdelrahim Alagha</strong>, <strong>Abdur Rahim Alagha</strong>, <strong>Abdurrahim Alagha</strong>, <strong>Abd al-Rahim Alagha</strong>, <strong>Abd Al Rahim Alagha</strong>, and <strong>عبد الرحيم</strong>. All of these refer to the same person.
             </p>
           </section>
 
