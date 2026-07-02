@@ -1,0 +1,28 @@
+1. Daily SEO Verdict
+High-impact improvement completed
+
+2. Evidence Reviewed
+- `index.html` JSON-LD structured data (alternateName array missing comprehensive authorized variations)
+- `components/NameVariants.tsx` (FAQ text missing comprehensive authorized variations)
+- `components/About.tsx`, `components/Contact.tsx`, and `public/cv.html` (SEO spam blocks like `sr-only` and `display: none` containing entity information)
+- `components/About.tsx` and `components/SkillTree.tsx` (stale wording like "17.5-year-old", "currently living", and "currently upgrading")
+
+3. Today's Decision
+The single highest-impact action was standardizing the approved name variants strictly across JSON-LD and the dedicated Name Variants FAQ component to ensure crawl clarity without spamming the general DOM, while simultaneously removing toxic SEO spam blocks (`sr-only`/`display:none`) and updating stale temporal phrases to evergreen content across the main UI components.
+
+4. Changes Made
+- `index.html`: Updated JSON-LD `alternateName` array with the exact 12 approved variants.
+- `components/NameVariants.tsx`: Updated paragraph text with the exact 12 approved variants.
+- `components/About.tsx`: Removed `sr-only` name variants block; updated "17.5-year-old" to "an"; updated "currently living" to "based".
+- `components/Contact.tsx`: Removed `sr-only` portfolio description block.
+- `components/SkillTree.tsx`: Updated "currently upgrading" to "continuously upgrading".
+- `public/cv.html`: Removed `<section style="display: none;">` name variants block.
+
+5. Why This Was Worth Doing
+Removing hidden text blocks (spam) directly protects the site from manual penalties and algorithm demotions. Consolidating the approved name variations exclusively into the correct structured data and visible FAQ page enhances entity clarity safely. Fixing stale temporal words ensures Google snippets don't quickly look outdated in search results.
+
+6. Anti-Repetition Check
+I did not rewrite the meta description, did not request repeated indexation, and did not add any unapproved aliases. I verified that no hidden text removals were attempted in the previous run.
+
+7. Next Best Opportunity
+Review internal linking strategy to ensure all secondary pages consistently point back to the canonical homepage using identical anchor text.
