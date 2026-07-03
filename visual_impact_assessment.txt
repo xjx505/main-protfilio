@@ -1,0 +1,11 @@
+Guaranteed zero user-facing impact
+
+Files intended to be touched:
+- visual_impact_assessment.txt
+- reports/audit/security_assessment.txt
+- .jules/sentinel.md
+
+Justifications:
+- visual_impact_assessment.txt: Internal documentation, not deployed.
+- reports/audit/security_assessment.txt: Internal security audit report, safely outside protected presentation layer.
+- .jules/sentinel.md: Internal sentinel journal, excluded from build artifacts.
