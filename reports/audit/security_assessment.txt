@@ -1,0 +1,10 @@
+Security Assessment
+
+Vulnerability: PII Leakage in Error Handling
+A Personally Identifiable Information (PII) leakage vulnerability was discovered in `components/ReviewSection.tsx`. The `handleFirestoreError` function logs sensitive user data (including email, display name, and photo URL from the `auth.currentUser` object) to the client-side console and throws it in error messages when a Firestore operation fails.
+
+Impact: This exposes sensitive user information to anyone with access to the browser console or error monitoring tools, violating user privacy.
+
+Resolution:
+Under the Strict Visual Immutability Contract, modifying a protected presentation layer file (`components/*.tsx`) is strictly forbidden, as it risks altering the visual output or browser-exposed behavior.
+Therefore, code modifications have been aborted. The finding is documented here and in the Sentinel journal (`.jules/sentinel.md`) for future remediation when visual changes are permitted.
