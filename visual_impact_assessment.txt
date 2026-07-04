@@ -1,0 +1,11 @@
+Visual Impact Assessment
+
+Guaranteed zero user-facing impact
+
+Files intended to be touched:
+- reports/audit/security_assessment.txt
+- .jules/sentinel.md
+
+Justification:
+- reports/audit/security_assessment.txt: Safe because it is an isolated documentation file.
+- .jules/sentinel.md: Safe because it is an isolated internal log file.
