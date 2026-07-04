@@ -1,0 +1,44 @@
+1. Freshness Verdict
+High-confidence outdated info detected. Owner input required before any edits.
+
+2. Top Findings
+- Item: Age-related wording "17.5-year-old"
+- Why it may be outdated: Very specific temporal description of age; dates rapidly.
+- Confidence: High
+- Evidence location(s): `public/LLMs.md`, `components/About.tsx`, `services/gemini.ts`, `api/genai.js`, `llms.txt`
+
+- Item: "09/2025 – 12/2025" and "Sep 2025 - Present" timeline discrepancies
+- Why it may be outdated: Future dates framing internships and university start dates that might be incorrect or have passed depending on current actual time.
+- Confidence: Medium
+- Evidence location(s): `public/cv.html` (Robotics Instructor "09/2025 – 12/2025"), `constants.ts` (UDST "Sep 2025 - Present")
+
+- Item: Robotics Instructor Internship Status
+- Why it may be outdated: Listed in `public/cv.html` as "09/2025 – 12/2025" which may either be incorrectly recorded future dates, or an internship that is over or about to end soon.
+- Confidence: Medium
+- Evidence location(s): `public/cv.html`
+
+- Item: Science Research Group Dates
+- Why it may be outdated: Listed as "04/2024 – 05/2025" in `public/cv.html`. Depending on the current date, this might be outdated or require marking as concluded.
+- Confidence: Medium
+- Evidence location(s): `public/cv.html`
+
+- Item: "Social Robotics & Computer Vision" status
+- Why it may be outdated: Listed as "2023 – Present" in `public/cv.html`. A 2+ year running project without recent specific milestone updates may need freshness check.
+- Confidence: Low
+- Evidence location(s): `public/cv.html`
+
+3. Questions for Owner
+1. Is your age still exactly "17.5-year-old", or should this be changed to an age-neutral, date-stable statement across the site and metadata?
+2. Are the dates "09/2025 – 12/2025" for the Robotics Instructor role in the CV correct, or are they future dates that need updating?
+3. Has the Science Research Group role ("04/2024 – 05/2025") concluded, or should it be extended?
+4. Are you still actively working on "Social Robotics & Computer Vision" ("2023 – Present"), or should it be marked completed?
+5. Is the "Sep 2025 - Present" start date for UDST accurate, or should it be updated?
+
+4. Recommended Non-Visual Next Actions
+- remove age-based wording in favor of date-stable phrasing
+- update timeline dates for roles to correctly reflect past/future accuracy
+- refresh project status text for older "Present" projects
+- update the downloaded résumé dates
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
