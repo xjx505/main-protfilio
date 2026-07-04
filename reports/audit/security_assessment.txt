@@ -1,0 +1,36 @@
+Security Assessment Report
+
+Issue: PII Leak in Client-Side Error Handler
+Location: components/ReviewSection.tsx (handleFirestoreError function)
+
+Description:
+The `handleFirestoreError` function is designed to catch and log errors during Firestore operations. However, it extracts and logs sensitive PII (Personally Identifiable Information) from the `auth.currentUser` object, including the user's email, display name, and photo URL. This information is then stringified and thrown as an Error, which could potentially be intercepted or exposed in client-side logs or UI error boundaries.
+
+Code Context:
+```typescript
+  const handleFirestoreError = (error: unknown, operationType: string, path: string | null) => {
+    const errInfo = {
+      error: error instanceof Error ? error.message : String(error),
+      authInfo: {
+        userId: auth.currentUser?.uid,
+        email: auth.currentUser?.email,
+        emailVerified: auth.currentUser?.emailVerified,
+        isAnonymous: auth.currentUser?.isAnonymous,
+        tenantId: auth.currentUser?.tenantId,
+        providerInfo: auth.currentUser?.providerData.map(provider => ({
+          providerId: provider.providerId,
+          displayName: provider.displayName,
+          email: provider.email,
+          photoUrl: provider.photoURL
+        })) || []
+      },
+      operationType,
+      path
+    };
+    console.error('Firestore Error: ', JSON.stringify(errInfo));
+    throw new Error(JSON.stringify(errInfo));
+  };
+```
+
+Why it cannot be fixed directly:
+Under the Strict Visual Immutability Contract, we cannot alter presentation-layer code (like `components/ReviewSection.tsx`). Fixing this vulnerability would require modifying the `handleFirestoreError` function, which is strictly prohibited as it could potentially alter the client-side behavior or rendering (even if only in error scenarios).
