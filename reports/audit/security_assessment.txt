@@ -1,0 +1,45 @@
+Sentinel Security Assessment Report
+====================================
+
+1. PII Leakage in components/ReviewSection.tsx
+- Description: The `handleFirestoreError` function inadvertently exposes user PII (email, display name, photo URL) from `auth.currentUser` in client-side logs and errors.
+- Action Taken: Aborted code modification due to the Strict Visual Immutability Contract (presentation-layer code).
+- Recommendation: Remove authInfo logging when visual freeze is lifted.
+
+2. Ineffective Rate Limiting / DoS Vulnerability in api/genai.js
+- Description: In-memory rate limiting using a `Map` is implemented in a serverless function, which is ineffective and introduces a memory leak.
+- Action Taken: Aborted code modification due to the Strict Visual Immutability Contract (avoiding backend changes that alter behavior).
+- Recommendation: Replace with Vercel KV or similar distributed store.
+
+3. Missing Rate Limiting in api/contact.js
+- Description: The contact API endpoint lacks any rate limiting.
+- Action Taken: Aborted code modification due to the Strict Visual Immutability Contract (implementing 429 status codes alters API responses).
+- Recommendation: Implement rate limiting once visual freeze is lifted.
+
+4. Hardcoded API Key in services/gemini.ts
+- Description: API key is hardcoded.
+- Action Taken: Aborted code modification due to a developer comment explicitly stating it is required for production functionality without environment variables, which forbids refactoring under the Strict Visual Immutability Contract.
+- Recommendation: Re-evaluate deployment environment capabilities to securely inject secrets.
+
+Code Context from components/ReviewSection.tsx:
+  const handleFirestoreError = (error: unknown, operationType: string, path: string | null) => {
+    const errInfo = {
+      error: error instanceof Error ? error.message : String(error),
+      authInfo: {
+        userId: auth.currentUser?.uid,
+        email: auth.currentUser?.email,
+        emailVerified: auth.currentUser?.emailVerified,
+        isAnonymous: auth.currentUser?.isAnonymous,
+        tenantId: auth.currentUser?.tenantId,
+        providerInfo: auth.currentUser?.providerData.map(provider => ({
+          providerId: provider.providerId,
+          displayName: provider.displayName,
+          email: provider.email,
+          photoUrl: provider.photoURL
+        })) || []
+      },
+      operationType,
+      path
+    };
+    console.error('Firestore Error: ', JSON.stringify(errInfo));
+    throw new Error(JSON.stringify(errInfo));
