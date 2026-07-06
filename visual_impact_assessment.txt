@@ -1,0 +1,3 @@
+Cannot guarantee zero user-facing impact; no change made.
+Files intended to be touched: None.
+Justification: Fixing the identified vulnerabilities (PII exposure in ReviewSection.tsx, rate limiting in contact.js, memory leak in genai.js, hardcoded key in gemini.ts) risks altering client-side presentation, API responses, or breaks explicit production constraints, violating the Strict Visual Immutability Contract.
