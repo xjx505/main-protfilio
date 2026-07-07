@@ -1,0 +1,45 @@
+1. Freshness Verdict
+Possible stale info detected. Review recommended.
+
+2. Top Findings
+
+- Item: "17.5-year-old" (Age claim)
+- Why it may be outdated: It relies on a decimal age ("17.5-year-old") which becomes outdated constantly. Birth date is July 18, 2008, meaning the age is closer to 16.5-17. The codebase has a dynamic age calculator in IdentityPanel.tsx which conflicts with hardcoded "17.5" in llms.txt, public/LLMs.md, and components/About.tsx.
+- Confidence: High
+- Evidence location(s):
+  - llms.txt (line 18)
+  - public/LLMs.md (line 19)
+  - components/About.tsx (line 71)
+
+- Item: "currently living in Qatar" (Status claim)
+- Why it may be outdated: "Currently" is a relative time phrase that becomes fragile over time.
+- Confidence: Low
+- Evidence location(s):
+  - llms.txt (line 20)
+  - public/LLMs.md (line 21)
+  - components/About.tsx (line 97)
+
+- Item: "IT Student" timeframe: "2025 - Present" / "Sep 2025 - Present"
+- Why it may be outdated: 2025 timeline entries in constants.ts may be outdated depending on the current date, especially referring to "Sep 2025" as Present if it's not yet Sep 2025, or if graduation/status has changed.
+- Confidence: Medium
+- Evidence location(s):
+  - constants.ts (line 38, line 77)
+  - components/guidance/GlobalRobot.tsx (line 57 - "Present day: Studying IT at UDST")
+
+3. Questions for Owner
+
+- Is your age still stated correctly as 17.5 anywhere on the site, or should age references be removed entirely in favor of date-stable phrasing?
+- Are you still currently living in Qatar, and should we replace "currently" with evergreen wording?
+- Is the "Sep 2025 - Present" timeframe for your IT studies at UDST still accurate, or has your student status changed?
+- Are there any projects marked as "ongoing" or currently featured that should be updated to completed or paused?
+- Are there any newer achievements, roles, or awards that should be added to your timeline/experiences?
+
+4. Recommended Non-Visual Next Actions
+
+- replace hardcoded "17.5-year-old" with date-stable phrasing or remove it
+- replace "currently living in" with evergreen wording (e.g., "based in")
+- update timeline facts in constants.ts if your student status or current role has changed
+- refresh biography facts in llms.txt and LLMs.md to remove relative time phrases
+
+5. Change Status
+Only internal non-deployed audit notes changed; no user-facing files changed.
